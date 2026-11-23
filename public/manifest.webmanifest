@@ -1,12 +1,18 @@
 {
-  "name": "RECLAIM — Recovery Companion",
+  "name": "RECLAIM — Your journey. Your recovery. Your life.",
   "short_name": "RECLAIM",
-  "description": "A private, supportive space for your recovery journey.",
+  "description": "A serious, privacy-first, AI-assisted recovery ecosystem and life-rebuilding platform developed by ZENITH FLOW Systems t/a Confluence Systems Pvt Ltd.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f8f6",
+  "background_color": "#101b2d",
   "theme_color": "#101b2d",
   "icons": [
+    {
+      "src": "/reclaim-logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
     {
       "src": "/reclaim.svg",
       "sizes": "any",

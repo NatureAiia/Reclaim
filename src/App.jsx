@@ -871,7 +871,11 @@ export default function App() {
   }
 
   if (!authReady) {
-    return <div className="auth-loading" aria-label="Loading RECLAIM"><span className="brand-mark"><Heart size={22} fill="currentColor" /></span></div>
+    return (
+      <div className="auth-loading" aria-label="Loading RECLAIM">
+        <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
+      </div>
+    )
   }
 
   // =========================================================================
@@ -884,7 +888,7 @@ export default function App() {
         <header className="public-nav">
           <div className="public-nav-inner">
             <button className="public-brand" onClick={() => setPublicPage('Home')}>
-              <span className="brand-mark" style={{ background: '#dcefe9', color: '#0d9488' }}><Heart size={20} fill="currentColor" /></span>
+              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }} />
               <span>RECLAIM</span>
             </button>
 
@@ -941,6 +945,13 @@ export default function App() {
 
                 {/* Hero Interactive Showcase Card */}
                 <div className="hero-interactive-card">
+                  <div style={{ textAlign: 'center', marginBottom: 14 }}>
+                    <img
+                      src="/reclaim-logo.jpg"
+                      alt="RECLAIM — Your journey. Your recovery. Your life."
+                      style={{ width: '100%', borderRadius: 14, boxShadow: '0 8px 24px rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.15)' }}
+                    />
+                  </div>
                   <div className="hero-card-header">
                     <strong>RECLAIM LIVE COMPANION</strong>
                     <span className="online-pill"><i></i> 24/7 Available</span>
@@ -1265,8 +1276,8 @@ export default function App() {
         <footer className="public-footer">
           <div className="public-footer-inner">
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#fff', font: '700 20px Manrope', marginBottom: 10 }}>
-                <span className="brand-mark" style={{ width: 28, height: 28 }}><Heart size={16} fill="currentColor" /></span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#fff', font: '700 20px Manrope', marginBottom: 10 }}>
+                <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
                 <span>RECLAIM</span>
               </div>
               <p style={{ margin: '0 0 8px' }}>Your journey. Your recovery. Your life.</p>
@@ -1312,9 +1323,9 @@ export default function App() {
         {/* Login / Register Modal */}
         {viewMode === 'login_modal' && (
           <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setViewMode('public')}>
-            <section className="onboarding-modal" style={{ maxWidth: 480 }} role="dialog" aria-modal="true">
+            <section className="onboarding-modal" style={{ maxWidth: 480, textAlign: 'center' }} role="dialog" aria-modal="true">
               <button className="modal-close" onClick={() => setViewMode('public')}><X size={18} /></button>
-              <div className="brand-mark" style={{ background: '#dcefe9', color: '#0d9488', margin: '0 0 12px' }}><Heart size={20} fill="currentColor" /></div>
+              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 68, height: 68, borderRadius: 16, margin: '0 auto 14px', display: 'block', objectFit: 'cover', boxShadow: '0 6px 18px rgba(0,0,0,0.15)' }} />
               <h2>{authMode === 'register' ? 'Begin Your Recovery Journey' : 'Welcome Back to Yourself'}</h2>
               <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 18px' }}>Your records are kept completely private and confidential.</p>
               <form className="auth-form" onSubmit={submitAuth}>
@@ -1576,7 +1587,7 @@ export default function App() {
       {/* Sidebar Navigation */}
       <aside className="sidebar">
         <button className="brand" aria-label="Reclaim home" onClick={() => setActiveNav('Home')}>
-          <span className="brand-mark"><Heart size={20} fill="currentColor" /></span>
+          <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
           <span>RECLAIM</span>
         </button>
 
@@ -4191,8 +4202,8 @@ export default function App() {
 
             {/* Step 0: Welcome */}
             {onboardingStep === 0 && (
-              <div className="onboarding-step">
-                <div className="onboarding-mark"><Heart size={28} fill="currentColor" /></div>
+              <div className="onboarding-step" style={{ textAlign: 'center' }}>
+                <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 84, height: 84, borderRadius: 20, margin: '0 auto 16px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 24px rgba(0,0,0,0.18)' }} />
                 <p className="card-label">STEP 1 OF 8 · WELCOME TO RECLAIM</p>
                 <h2>A Space for Your Healing</h2>
                 <p>Welcome to RECLAIM. This is a non-judgmental space where you can work toward a healthier, grounded life at your own pace. You are not broken, and you are not judged here.</p>

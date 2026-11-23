@@ -363,19 +363,22 @@ def init_db():
                 except Exception:
                     pass
 
-        # Seed verified support directory if empty
-        provider_count = db.execute("SELECT COUNT(*) FROM providers").fetchone()[0]
-        if provider_count == 0:
+        # Seed verified Zimbabwean support directory
+        db.execute("DELETE FROM providers WHERE location NOT LIKE '%Zimbabwe%' AND location NOT LIKE '%Harare%' AND location NOT LIKE '%Bulawayo%'")
+        zim_count = db.execute("SELECT COUNT(*) FROM providers").fetchone()[0]
+        if zim_count < 8:
+            db.execute("DELETE FROM providers")
             verified_directory = [
-                ("988 Suicide & Crisis Lifeline", "Emergency & Crisis", "US & Canada", "988", "https://988lifeline.org", "24/7/365", 1, "Free, confidential crisis counseling via call or text."),
-                ("SAMHSA National Helpline", "Addiction & Mental Health", "United States", "1-800-662-4357", "https://www.samhsa.gov", "24/7/365", 1, "Confidential treatment referral and information."),
-                ("Crisis Text Line", "Crisis Text Support", "US, UK & Canada", "Text HOME to 741741", "https://www.crisistextline.org", "24/7", 1, "Free text-based crisis intervention."),
-                ("Talk to FRANK", "Substance Information", "United Kingdom", "0300 123 6600", "https://www.talktofrank.com", "24/7", 1, "Honest information about drugs and addiction."),
-                ("Samaritans UK", "Emotional Support", "UK & Ireland", "116 123", "https://www.samaritans.org", "24/7", 1, "Free emotional support hotline."),
-                ("Friendship Bench Zimbabwe", "Community Mental Health", "Zimbabwe (Harare/Bulawayo)", "+263 77 950 0000", "https://www.friendshipbenchzimbabwe.org", "Mon-Fri 8am-5pm", 1, "Evidence-based community mental health & counseling on wooden park benches."),
-                ("Parirenyatwa Hospital Annex", "Psychiatric & Addiction Unit", "Harare, Zimbabwe", "+263 242 701555", "", "24/7 Emergency", 1, "Specialized inpatient/outpatient psychiatric and addiction medical evaluation."),
-                ("SMART Recovery International", "Support Groups", "Global / Online", "Online Meetings", "https://www.smartrecovery.org", "Daily Meetings", 1, "Self-Management and Recovery Training based on science and CBT."),
-                ("Alcoholics Anonymous (AA) World Services", "12-Step Fellowship", "Global", "Local directories", "https://www.aa.org", "24/7 Online", 1, "Worldwide fellowship of peers supporting sobriety."),
+                ("Friendship Bench Zimbabwe", "Community Mental Health", "Harare / Nationwide, Zimbabwe", "+263 77 950 0000", "https://www.friendshipbenchzimbabwe.org", "Mon-Fri 8am-5pm (WhatsApp 24/7)", 1, "Evidence-based community mental health counseling on wooden park benches across Zimbabwe. WhatsApp: +263 78 480 3822."),
+                ("Parirenyatwa Hospital Psychiatric Annex", "Psychiatric & Addiction Unit", "Harare, Zimbabwe", "+263 242 701555", "", "24/7 Emergency", 1, "National referral hospital providing acute inpatient medical detoxification and psychiatric addiction assessment."),
+                ("Ingutsheni Central Hospital", "Specialized Addiction Hospital", "Bulawayo, Zimbabwe", "+263 292 230111", "", "24/7 Emergency", 1, "National psychiatric hospital in Bulawayo offering clinical addiction detox, inpatient rehabilitation, and outpatient support."),
+                ("Sally Mugabe Central Hospital Psychiatric Unit", "Psychiatric Unit", "Southerton, Harare, Zimbabwe", "+263 242 621111", "", "24/7 Emergency", 1, "Acute emergency psychiatric admissions, substance stabilization, and clinical consultation."),
+                ("Zimbabwe Republic Police (ZRP) Emergency", "Emergency Dispatch & Safety", "Zimbabwe (Nationwide)", "999", "", "24/7/365", 1, "National emergency police dispatch. Harare Central: +263 242 777777 / Operations: +263 242 748836."),
+                ("Emergency Medical Services (Ambulance)", "Medical Emergency", "Zimbabwe (Nationwide)", "994", "", "24/7/365", 1, "National ambulance dispatch. Medical Air Rescue Services (MARS): +263 242 771221 / +263 772 235 489."),
+                ("Musasa Project Crisis Helpline", "Crisis & Trauma Counseling", "Harare / Bulawayo / Gweru", "08080074", "https://musasa.co.zw", "24/7 Toll-Free", 1, "Free confidential trauma counseling, GBV crisis response, and family emotional intervention. Mobile: +263 772 177 560."),
+                ("Childline Zimbabwe", "Youth & Adolescent Support", "Zimbabwe (Nationwide)", "116", "https://childline.org.zw", "24/7 Toll-Free", 1, "Free crisis line for young people and families battling substance dependence and emotional crisis."),
+                ("Highlands Halfway Home & Clinic", "Detox & Rehabilitation", "Highlands, Harare, Zimbabwe", "+263 242 744211", "", "Mon-Sun 8am-6pm", 1, "Specialized inpatient medical detoxification and structured psychosocial rehabilitation."),
+                ("Tirivanhu Therapeutic Community", "Substance Rehabilitation", "Ruwa, Mashonaland East, Zimbabwe", "+263 77 223 5702", "", "Mon-Fri 8am-4pm", 1, "Residential long-term therapeutic community and life skills recovery center."),
             ]
             for p in verified_directory:
                 db.execute(
@@ -1245,16 +1248,17 @@ def generate_recovery_ai_response(
     if check_crisis(user_msg):
         return (
             f"I hear how much pain and danger you might be experiencing right now, {first_name}, and your safety is the absolute priority. "
-            "Because I am an AI companion and cannot dispatch help or provide emergency medical care, please connect directly with immediate human crisis assistance:\n\n"
-            "🚨 **Urgent Help Resources (Confidential, 24/7, Free):**\n"
-            "• **Call or text 988** (Suicide & Crisis Lifeline - US & Canada)\n"
-            "• **SAMHSA National Helpline:** 1-800-662-4357 (Free 24/7 treatment guidance)\n"
-            "• **Crisis Text Line:** Text **HOME to 741741**\n"
-            "• **UK:** Call **111** (NHS) or **116 123** (Samaritans)\n"
-            "• **Zimbabwe:** Friendship Bench (+263 77 950 0000) or Parirenyatwa Mental Health Annex (+263 242 701555)\n"
-            "• **Local Emergency Services:** Dial **911 / 999 / 112** or go to the nearest emergency room.\n\n"
-            "If an overdose is suspected, administer Naloxone (Narcan) immediately if available and contact emergency services. "
-            "Please stay close to someone safe. You matter, and you deserve compassionate human care."
+            "Because I am an AI companion and cannot dispatch emergency medical care, please connect immediately with verified Zimbabwean crisis lifelines:\n\n"
+            "🚨 **Zimbabwe Emergency & Crisis Lifelines (24/7):**\n"
+            "• **National Emergency / Police:** Call **999** or Harare Central: **+263 242 777777**\n"
+            "• **Emergency Ambulance:** Call **994** or MARS: **+263 242 771221**\n"
+            "• **Friendship Bench Zimbabwe:** Call or WhatsApp **+263 77 950 0000** (Free nationwide mental health)\n"
+            "• **Parirenyatwa Hospital Psychiatric Annex (Harare):** **+263 242 701555** / **+263 242 791631**\n"
+            "• **Ingutsheni Central Hospital (Bulawayo):** **+263 292 230111** / **+263 292 230114**\n"
+            "• **Musasa Project Crisis & GBV Helpline:** Toll-free **08080074** / Mobile: **+263 772 177 560**\n"
+            "• **Childline Zimbabwe:** Toll-free **116** (Nationwide free youth support)\n\n"
+            "If an acute medical emergency or overdose is suspected, seek immediate clinical evaluation at the nearest hospital. "
+            "Please stay close to someone safe. You matter, your life has value, and you deserve compassionate human support."
         )
 
     # 1. Craving Support Mode
@@ -1805,17 +1809,20 @@ def family_resources():
                 "title": "What to Do in a Crisis",
                 "summary": "If your loved one is in immediate danger, act quickly and without judgment. Your calm response can save a life.",
                 "key_points": [
-                    "Call emergency services (ambulance/police) if there is immediate physical danger",
+                    "Call emergency services: Police (999) or Ambulance (994) if there is immediate physical danger",
                     "Do not leave an intoxicated person alone if unconscious",
-                    "Call 988 (US) or crisis text line (text HOME to 741741) for guidance",
-                    "Narcan/naloxone can reverse opioid overdose — keep it accessible",
+                    "Contact Friendship Bench (+263 77 950 0000) or Parirenyatwa Annex (+263 242 701555) for mental health crisis support",
+                    "Keep airways clear and place in recovery position if unresponsive",
                     "After a crisis: approach with compassion, not blame"
                 ],
                 "emergency_contacts": [
-                    {"name": "988 Suicide & Crisis Lifeline", "contact": "Call or text 988", "region": "US/Canada"},
-                    {"name": "Crisis Text Line", "contact": "Text HOME to 741741", "region": "US/UK/Canada"},
-                    {"name": "SAMHSA Helpline", "contact": "1-800-662-4357", "region": "United States"},
-                    {"name": "Friendship Bench", "contact": "+263 77 950 0000", "region": "Zimbabwe"},
+                    {"name": "Zimbabwe Emergency Police", "contact": "999", "region": "Zimbabwe"},
+                    {"name": "Zimbabwe Emergency Ambulance", "contact": "994", "region": "Zimbabwe"},
+                    {"name": "Friendship Bench Helpline & WhatsApp", "contact": "+263 77 950 0000", "region": "Zimbabwe (Nationwide)"},
+                    {"name": "Parirenyatwa Mental Health Annex", "contact": "+263 242 701555", "region": "Harare, Zimbabwe"},
+                    {"name": "Ingutsheni Central Hospital", "contact": "+263 292 230111", "region": "Bulawayo, Zimbabwe"},
+                    {"name": "Musasa Project Toll-Free Crisis", "contact": "08080074", "region": "Zimbabwe"},
+                    {"name": "Childline Zimbabwe Toll-Free", "contact": "116", "region": "Zimbabwe"}
                 ],
                 "read_time_mins": 5
             },
@@ -1987,9 +1994,11 @@ def workplace_resources():
             }
         ],
         "referral_resources": [
-            {"name": "SAMHSA Workplace Helpline", "contact": "1-800-487-4890", "region": "United States"},
-            {"name": "EAP Institute", "website": "https://www.eapassn.org", "region": "Global"},
-            {"name": "MIND (UK Workplace)", "website": "https://www.mind.org.uk/workplace", "region": "United Kingdom"},
+            {"name": "Zimbabwe Ministry of Health Mental Health Directorate", "contact": "+263 242 798537", "region": "Harare, Zimbabwe"},
+            {"name": "Friendship Bench Workplace Mental Health", "contact": "+263 77 950 0000", "region": "Zimbabwe"},
+            {"name": "Zimbabwe National Council for Mental Health", "contact": "+263 242 747447", "region": "Harare, Zimbabwe"},
+            {"name": "Parirenyatwa Occupational & Mental Health Department", "contact": "+263 242 701555", "region": "Harare, Zimbabwe"},
+            {"name": "Ingutsheni Hospital Workplace Support Unit", "contact": "+263 292 230111", "region": "Bulawayo, Zimbabwe"}
         ]
     }
 

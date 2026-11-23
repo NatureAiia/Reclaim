@@ -10,6 +10,176 @@ import {
 import { api } from './api'
 import './reclaim.css'
 
+// =========================================================================
+// MULTILINGUAL SUPPORT — Shona (sn), Ndebele (nd), Zulu (zu), English (en)
+// =========================================================================
+const TRANSLATIONS = {
+  en: {
+    // Nav / Auth
+    sign_in: 'Sign In',
+    start_recovery: 'Start Recovery',
+    enter_dashboard: 'Enter Dashboard',
+    // Hero
+    hero_badge: 'A Safe Space for Healing',
+    hero_title_1: 'You are more than your',
+    hero_title_2: 'addiction.',
+    hero_subtitle: 'A serious, privacy-first, AI-assisted recovery ecosystem designed to help you regain control, manage cravings without judgment, and rebuild a purposeful life.',
+    hero_cta_start: 'Start Your Free Recovery',
+    hero_cta_sos: 'Test Craving SOS Live',
+    // Check-in
+    checkin_label: "How are you feeling right now?",
+    checkin_subtext: "No judgment — just honesty",
+    // SOS
+    sos_title: 'Emergency SOS',
+    sos_subtitle: 'You are not alone. Help is real and within reach.',
+    // Crisis footer
+    crisis_footer: 'If in immediate danger, call 999 (Police/Emergency) or 994 (Ambulance) or visit your nearest hospital.',
+    // General
+    loading: 'Loading your recovery data…',
+    // Language picker label
+    language: 'Language',
+    // Days sober
+    days_sober: 'Days Sober',
+    keep_going: 'Keep Going',
+    // Onboarding
+    onboard_welcome: 'Welcome to RECLAIM',
+    onboard_subtitle: 'Your journey. Your recovery. Your life.',
+    // Support nav labels
+    nav_home: 'Home',
+    nav_craving: 'Craving Tracker',
+    nav_framework: 'My Framework',
+    nav_ai: 'AI Companion',
+    nav_progress: 'My Progress',
+    nav_community: 'Community',
+    nav_journal: 'Journal',
+    nav_learning: 'Learning',
+    nav_life: 'My Life',
+    nav_family: 'Family Support',
+    nav_workplace: 'Workplace',
+    nav_support: 'Support',
+    nav_privacy: 'Privacy',
+    nav_sos: 'SOS',
+  },
+  sn: {
+    // Shona (chiShona)
+    sign_in: 'Pinda',
+    start_recovery: 'Tanga Kupora',
+    enter_dashboard: 'Pinda Dashboard',
+    hero_badge: 'Nzvimbo Yakachengeteka Yokupora',
+    hero_title_1: 'Uri kupfuura',
+    hero_title_2: 'urwere hwako.',
+    hero_subtitle: 'Nzvimbo isingakuparadziri, ine AI, yakagadzirirwa kukubatsira kuzara simba, kubata kuchiva pasina kutonga, uye kuvaka upenyu hwakakwana.',
+    hero_cta_start: 'Tanga Kupora Mahara',
+    hero_cta_sos: 'Edza SOS Yekuchiva',
+    checkin_label: 'Uri kunzwa sei pari zvino?',
+    checkin_subtext: 'Pasina kutonga — chokwadi chete',
+    sos_title: 'SOS Yekupfirikidza',
+    sos_subtitle: 'Hausi wega. Rubatsiro rwuripo uye ruri pedyo newe.',
+    crisis_footer: 'Kana uri pangozi, daidza 999 (Mapurisa/Zviitiko) kana 994 (Ambulance) kana enda kuchipatara chepedyo.',
+    loading: 'Kutakura dhata rako rekupora…',
+    language: 'Mutauro',
+    days_sober: 'Mazuva Asina Doro',
+    keep_going: 'Ramba Uchiendera',
+    onboard_welcome: 'Wamukirwa kuRECLAIM',
+    onboard_subtitle: 'Rwendo rwako. Kupora kwako. Upenyu hwako.',
+    nav_home: 'Kumba',
+    nav_craving: 'Kutevera Kuchiva',
+    nav_framework: 'Nzira Yangu',
+    nav_ai: 'Shamwari ye-AI',
+    nav_progress: 'Kufambira Kwangu',
+    nav_community: 'Musha',
+    nav_journal: 'Bhuku Remazuva',
+    nav_learning: 'Kudzidza',
+    nav_life: 'Upenyu Hwangu',
+    nav_family: 'Rubatsiro rweRwendo',
+    nav_workplace: 'Pabasa',
+    nav_support: 'Rubatsiro',
+    nav_privacy: 'Kuchengeteka',
+    nav_sos: 'SOS',
+  },
+  nd: {
+    // Ndebele (isiNdebele)
+    sign_in: 'Ngena',
+    start_recovery: 'Qala Ukuphola',
+    enter_dashboard: 'Ngena Dashboard',
+    hero_badge: 'Indawo Ephephile Yokulapa',
+    hero_title_1: 'Ungaphezu',
+    hero_title_2: 'kwethambo lakho.',
+    hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokulahlwa, nokwakha impilo enenjongo.',
+    hero_cta_start: 'Qala Ukuphola Kwamahhala',
+    hero_cta_sos: 'Linga SOS Yokulangazelela',
+    checkin_label: 'Uzwa kanjani njengamanje?',
+    checkin_subtext: 'Ngaphandle kokugxeka — iqiniso nje',
+    sos_title: 'SOS Yesimo Esingelamhlebi',
+    sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze nawe.',
+    crisis_footer: 'Uma usengozini, biza 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
+    loading: 'Ilayisha idatha yakho yokulapa…',
+    language: 'Ulimi',
+    days_sober: 'Izinsuku Zingenadakamizwa',
+    keep_going: 'Qhubeka',
+    onboard_welcome: 'Wamukelwa kuRECLAIM',
+    onboard_subtitle: 'Uhambo lwakho. Ukuphola kwakho. Impilo yakho.',
+    nav_home: 'Ekhaya',
+    nav_craving: 'Ukulandelela Iminyanzo',
+    nav_framework: 'Indlela Yami',
+    nav_ai: 'Umngane we-AI',
+    nav_progress: 'Inqubekela Phambili Yami',
+    nav_community: 'Umphakathi',
+    nav_journal: 'Incwadi Yansuku Zonke',
+    nav_learning: 'Ukufunda',
+    nav_life: 'Impilo Yami',
+    nav_family: 'Usizo Lomndeni',
+    nav_workplace: 'Emsebenzini',
+    nav_support: 'Usizo',
+    nav_privacy: 'Ukuphepha',
+    nav_sos: 'SOS',
+  },
+  zu: {
+    // Zulu (isiZulu)
+    sign_in: 'Ngena',
+    start_recovery: 'Qala Ukululama',
+    enter_dashboard: 'Ngena Ku-Dashboard',
+    hero_badge: 'Indawo Ephephile Yokululama',
+    hero_title_1: 'Ungaphezu',
+    hero_title_2: 'kokuxhomeka kwakho.',
+    hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokugxekwa, nokwakha impilo enenjongo.',
+    hero_cta_start: 'Qala Ukululama Kwamahhala',
+    hero_cta_sos: 'Linga i-SOS Yokulangazelela',
+    checkin_label: 'Uzwa kanjani manje?',
+    checkin_subtext: 'Ngaphandle kokugxeka — iqiniso kuphela',
+    sos_title: 'I-SOS Yesimo Esingelamhlebi',
+    sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze.',
+    crisis_footer: 'Uma usengozini, shayela 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
+    loading: 'Ilayisha idatha yakho yokululama…',
+    language: 'Ulimi',
+    days_sober: 'Izinsuku Zingenadakamizwa',
+    keep_going: 'Qhubeka Phambili',
+    onboard_welcome: 'Wamukelwa kuRECLAIM',
+    onboard_subtitle: 'Uhambo lwakho. Ukululama kwakho. Impilo yakho.',
+    nav_home: 'Ekhaya',
+    nav_craving: 'Ukulandelela Iminyanzo',
+    nav_framework: 'Indlela Yami',
+    nav_ai: 'Umngane we-AI',
+    nav_progress: 'Inqubekela Phambili Yami',
+    nav_community: 'Umphakathi',
+    nav_journal: 'Incwadi Yansuku Zonke',
+    nav_learning: 'Ukufunda',
+    nav_life: 'Impilo Yami',
+    nav_family: 'Usizo Lomndeni',
+    nav_workplace: 'Emsebenzini',
+    nav_support: 'Usizo',
+    nav_privacy: 'Ukuphepha',
+    nav_sos: 'SOS',
+  },
+}
+
+const LANG_OPTIONS = [
+  { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'sn', label: 'chiShona', flag: '🇿🇼' },
+  { code: 'nd', label: 'isiNdebele', flag: '🇿🇼' },
+  { code: 'zu', label: 'isiZulu', flag: '🇿🇦' },
+]
+
 const navItems = [
   { label: 'Home', icon: Home },
   { label: 'Craving Tracker', icon: Flame },
@@ -203,6 +373,11 @@ const calculateDays = (dateStr) => {
 }
 
 export default function App() {
+  // ── Language / i18n ─────────────────────────────────────────────────────
+  const [lang, setLang] = useState(() => localStorage.getItem('rcl_lang') || 'en')
+  const t = (key) => TRANSLATIONS[lang]?.[key] ?? TRANSLATIONS.en[key] ?? key
+  const switchLang = (code) => { setLang(code); localStorage.setItem('rcl_lang', code) }
+
   const [user, setUser] = useState(null)
   const [authReady, setAuthReady] = useState(false)
   const [authMode, setAuthMode] = useState('register')
@@ -881,7 +1056,7 @@ export default function App() {
   // =========================================================================
   // VIEW 1: PUBLIC-FACING WEBSITE
   // =========================================================================
-  if (viewMode === 'public') {
+  if (viewMode === 'public' || viewMode === 'login_modal') {
     return (
       <div className="public-shell">
         {/* Public Header Navigation */}
@@ -904,18 +1079,42 @@ export default function App() {
               ))}
             </nav>
 
-            <div className="public-nav-actions">
+            <div className="public-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              {/* Language Switcher */}
+              <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#f1f5f9', borderRadius: 8, padding: '2px 4px', gap: 2 }}>
+                {LANG_OPTIONS.map((lo) => (
+                  <button
+                    key={lo.code}
+                    onClick={() => switchLang(lo.code)}
+                    title={lo.label}
+                    style={{
+                      border: 'none',
+                      background: lang === lo.code ? '#0d9488' : 'transparent',
+                      color: lang === lo.code ? '#fff' : '#475569',
+                      fontSize: 11,
+                      fontWeight: 700,
+                      padding: '4px 7px',
+                      borderRadius: 6,
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    {lo.flag} {lo.code.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+
               {user ? (
                 <button className="public-btn-cta" onClick={() => setViewMode('app')}>
-                  Enter Dashboard <ChevronRight size={16} />
+                  {t('enter_dashboard')} <ChevronRight size={16} />
                 </button>
               ) : (
                 <>
                   <button className="public-btn-login" onClick={() => { setAuthMode('login'); setViewMode('login_modal') }}>
-                    Sign In
+                    {t('sign_in')}
                   </button>
                   <button className="public-btn-cta" onClick={() => { setAuthMode('register'); setViewMode('login_modal') }}>
-                    Start Recovery <ChevronRight size={16} />
+                    {t('start_recovery')} <ChevronRight size={16} />
                   </button>
                 </>
               )}
@@ -930,15 +1129,15 @@ export default function App() {
             <section className="public-hero">
               <div className="public-hero-inner">
                 <div>
-                  <div className="hero-badge"><Sparkles size={14} /> A Safe Space for Healing</div>
-                  <h1>You are more than your <span>addiction.</span></h1>
-                  <p>A serious, privacy-first, AI-assisted recovery ecosystem designed to help you regain control, manage cravings without judgment, and rebuild a purposeful life.</p>
+                  <div className="hero-badge"><Sparkles size={14} /> {t('hero_badge')}</div>
+                  <h1>{t('hero_title_1')} <span>{t('hero_title_2')}</span></h1>
+                  <p>{t('hero_subtitle')}</p>
                   <div className="hero-cta-group">
                     <button className="hero-btn-primary" onClick={() => { setAuthMode('register'); setViewMode('login_modal') }}>
-                      Start Your Free Recovery <ChevronRight size={17} />
+                      {t('hero_cta_start')} <ChevronRight size={17} />
                     </button>
                     <button className="hero-btn-secondary" onClick={() => setSosOpen(true)}>
-                      <LifeBuoy size={17} color="#5eead4" /> Test Craving SOS Live
+                      <LifeBuoy size={17} color="#5eead4" /> {t('hero_cta_sos')}
                     </button>
                   </div>
                 </div>
@@ -1305,9 +1504,9 @@ export default function App() {
               </div>
             </div>
             <div>
-              <h4>Crisis Assistance</h4>
+              <h4>Crisis Assistance (Zimbabwe)</h4>
               <p style={{ fontSize: 12, color: '#a2b4bd' }}>
-                If in immediate danger, call or text <strong>988</strong> (US/Canada) or contact local emergency services immediately.
+                If in immediate danger, call <strong>999</strong> (Police/Emergency) or <strong>994</strong> (Ambulance), or reach Friendship Bench Zimbabwe at <strong>+263 77 950 0000</strong>.
               </p>
               <button className="hero-btn-secondary" style={{ padding: '8px 14px', fontSize: 12, marginTop: 8 }} onClick={() => setSosOpen(true)}>
                 <LifeBuoy size={14} /> Open 24/7 SOS
@@ -1582,6 +1781,14 @@ export default function App() {
   // =========================================================================
   // VIEW 3: AUTHENTICATED USER RECOVERY COMPANION APP
   // =========================================================================
+  if (!user) {
+    return (
+      <div className="auth-loading" aria-label="Loading RECLAIM">
+        <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
+      </div>
+    )
+  }
+
   return (
     <div className="app-shell">
       {/* Sidebar Navigation */}
@@ -1599,7 +1806,7 @@ export default function App() {
               onClick={() => label === 'SOS' ? setSosOpen(true) : setActiveNav(label)}
             >
               <Icon size={19} strokeWidth={2} />
-              <span>{label}</span>
+              <span>{t('nav_' + label.toLowerCase().replace(/ /g, '')) || label}</span>
               {label === 'SOS' && <span className="nav-dot" />}
             </button>
           ))}
@@ -1621,10 +1828,10 @@ export default function App() {
             <span>Recovery Plan</span>
           </button>
           <div className="profile">
-            <div className="avatar">{user.display_name.slice(0, 2).toUpperCase()}</div>
+            <div className="avatar">{user?.display_name ? user.display_name.slice(0, 2).toUpperCase() : 'RC'}</div>
             <div className="profile-copy">
-              <strong>{user.display_name}</strong>
-              <span>{user.email}</span>
+              <strong>{user?.display_name || 'Member'}</strong>
+              <span>{user?.email || ''}</span>
             </div>
             <button className="profile-menu" aria-label="Sign out" title="Sign out" onClick={async () => { try { await api('/auth/logout', { method: 'POST' }); setUser(null); setViewMode('public') } catch (e) { setDataError(e.message) } }}>
               <MoreHorizontal size={18} />
@@ -1638,9 +1845,33 @@ export default function App() {
         <header className="topbar">
           <div>
             <p className="eyebrow">{currentDateLabel()}</p>
-            <h1>{activeNav === 'Home' ? `Welcome, ${user.display_name.split(' ')[0]}` : activeNav}</h1>
+            <h1>{activeNav === 'Home' ? `Welcome, ${(user?.display_name || 'Friend').split(' ')[0]}` : activeNav}</h1>
           </div>
           <div className="top-actions">
+            {/* Language Switcher in App Topbar */}
+            <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#f1f5f9', borderRadius: 8, padding: '2px 4px', gap: 2 }}>
+              {LANG_OPTIONS.map((lo) => (
+                <button
+                  key={lo.code}
+                  onClick={() => switchLang(lo.code)}
+                  title={lo.label}
+                  style={{
+                    border: 'none',
+                    background: lang === lo.code ? '#0d9488' : 'transparent',
+                    color: lang === lo.code ? '#fff' : '#475569',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    padding: '4px 7px',
+                    borderRadius: 6,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  {lo.flag} {lo.code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
             {user?.role === 'admin' && (
               <button className="icon-button" aria-label="Admin Portal" title="Open Admin Portal" onClick={() => setViewMode('admin')}>
                 <ShieldAlert size={18} color="#0369a1" />
@@ -1655,7 +1886,7 @@ export default function App() {
             <button className="avatar-button" aria-label="Sign out" title="Sign out" onClick={async () => {
               try { await api('/auth/logout', { method: 'POST' }); setUser(null); setViewMode('public') }
               catch (e) { setDataError(e.message) }
-            }}>{user.display_name.slice(0, 2).toUpperCase()}</button>
+            }}>{user?.display_name ? user.display_name.slice(0, 2).toUpperCase() : 'RC'}</button>
           </div>
         </header>
 
@@ -2693,28 +2924,49 @@ export default function App() {
 
               {/* Hotlines info block */}
               <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 22 }}>
-                <p className="card-label">VERIFIED PROFESSIONAL &amp; CRISIS RESOURCES</p>
+                <p className="card-label">ZIMBABWE VERIFIED PROFESSIONAL &amp; CRISIS RESOURCES</p>
                 <div className="hotlines-grid">
                   <div className="hotline-item">
                     <div>
-                      <strong>988 Suicide &amp; Crisis Lifeline (US &amp; Canada)</strong>
-                      <small>24/7 free, confidential support for anyone in distress or crisis.</small>
+                      <strong>National Emergency Services (Zimbabwe)</strong>
+                      <small>999 (Police) · 994 (Ambulance) · 24/7 immediate life rescue &amp; crisis dispatch.</small>
                     </div>
-                    <a href="tel:988" className="hotline-call"><Phone size={13} /> Call/Text 988</a>
+                    <a href="tel:999" className="hotline-call"><Phone size={13} /> Call 999</a>
                   </div>
                   <div className="hotline-item">
                     <div>
-                      <strong>SAMHSA National Helpline</strong>
-                      <small>1-800-662-4357 · 24/7 treatment referral and recovery support.</small>
-                    </div>
-                    <a href="tel:18006624357" className="hotline-call"><Phone size={13} /> Call Helpline</a>
-                  </div>
-                  <div className="hotline-item">
-                    <div>
-                      <strong>Friendship Bench (Zimbabwe)</strong>
-                      <small>+263 77 950 0000 · Evidence-based community counseling.</small>
+                      <strong>Friendship Bench (Zimbabwe Nationwide)</strong>
+                      <small>+263 77 950 0000 · Free community mental health, counselling &amp; WhatsApp support.</small>
                     </div>
                     <a href="tel:+263779500000" className="hotline-call"><Phone size={13} /> Call Bench</a>
+                  </div>
+                  <div className="hotline-item">
+                    <div>
+                      <strong>Parirenyatwa Mental Health Annex (Harare)</strong>
+                      <small>+263 242 701555 · Specialist psychiatric evaluation, detox &amp; addiction care.</small>
+                    </div>
+                    <a href="tel:+263242701555" className="hotline-call"><Phone size={13} /> Call Harare</a>
+                  </div>
+                  <div className="hotline-item">
+                    <div>
+                      <strong>Ingutsheni Central Psychiatric Hospital (Bulawayo)</strong>
+                      <small>+263 292 230111 · Comprehensive psychiatric care &amp; substance rehabilitation.</small>
+                    </div>
+                    <a href="tel:+263292230111" className="hotline-call"><Phone size={13} /> Call Bulawayo</a>
+                  </div>
+                  <div className="hotline-item">
+                    <div>
+                      <strong>Musasa Project Crisis Line (Zimbabwe)</strong>
+                      <small>08080074 (Toll-Free) · Crisis intervention, trauma counselling &amp; survivor support.</small>
+                    </div>
+                    <a href="tel:08080074" className="hotline-call"><Phone size={13} /> Toll-Free</a>
+                  </div>
+                  <div className="hotline-item">
+                    <div>
+                      <strong>Childline Zimbabwe</strong>
+                      <small>116 (Toll-Free) · 24/7 confidential helpline for youth &amp; young adults under 24.</small>
+                    </div>
+                    <a href="tel:116" className="hotline-call"><Phone size={13} /> Call 116</a>
                   </div>
                 </div>
               </div>
@@ -3431,9 +3683,9 @@ export default function App() {
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                       <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff' }}>
-                        <strong style={{ fontSize: 13.5 }}>988 Suicide &amp; Crisis Lifeline</strong>
-                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#64748b' }}>Free, 24/7, confidential support via call or text across the US and Canada.</p>
-                        <a href="tel:988" style={{ color: '#0d9488', fontWeight: 700, fontSize: 12 }}>Call or text 988 →</a>
+                        <strong style={{ fontSize: 13.5 }}>Parirenyatwa Hospital Mental Health Annex</strong>
+                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#64748b' }}>Specialist psychiatric evaluation, acute crisis intervention, and substance rehabilitation in Harare.</p>
+                        <a href="tel:+263242701555" style={{ color: '#0d9488', fontWeight: 700, fontSize: 12 }}>Call +263 242 701555 →</a>
                       </div>
                       <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff' }}>
                         <strong style={{ fontSize: 13.5 }}>Friendship Bench Zimbabwe</strong>
@@ -3823,7 +4075,7 @@ export default function App() {
                     Emergency Safety Plan
                     <textarea
                       rows={3}
-                      placeholder="e.g. If acute danger or overdose occurs, call 988/emergency immediately; have Narcan accessible"
+                      placeholder="e.g. If acute danger or overdose occurs, call 999 (Police) or 994 (Ambulance) immediately; contact Friendship Bench at +263 77 950 0000"
                       value={familyPlanForm.crisis_plan}
                       onChange={(e) => setFamilyPlanForm({ ...familyPlanForm, crisis_plan: e.target.value })}
                       style={{ width: '100%', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 10px', marginTop: 4, fontFamily: 'inherit', fontSize: 12.5 }}
@@ -3903,9 +4155,9 @@ export default function App() {
               <h4 style={{ margin: '0 0 10px', font: '700 16px Manrope' }}>Confidential Workplace Referral Pathways</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
                 <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10 }}>
-                  <strong>SAMHSA Workplace Helpline</strong>
-                  <p style={{ margin: '4px 0', fontSize: 12, color: '#64748b' }}>Guidance for employers and employees on workplace substance use programs.</p>
-                  <a href="tel:18004874890" style={{ color: '#0d9488', fontSize: 12, fontWeight: 700 }}>1-800-487-4890 →</a>
+                  <strong>Zimbabwe Ministry of Health Mental Health Directorate</strong>
+                  <p style={{ margin: '4px 0', fontSize: 12, color: '#64748b' }}>National regulatory authority and workplace psychological support helpline in Zimbabwe.</p>
+                  <a href="tel:+263242798537" style={{ color: '#0d9488', fontSize: 12, fontWeight: 700 }}>+263 242 798537 →</a>
                 </div>
                 <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10 }}>
                   <strong>Employee Assistance Professionals Association (EAPA)</strong>
@@ -4090,24 +4342,45 @@ export default function App() {
               <div className="hotlines-grid">
                 <div className="hotline-item">
                   <div>
-                    <strong>988 Suicide &amp; Crisis Lifeline (US &amp; Canada)</strong>
-                    <small>24/7 free, confidential support for people in crisis.</small>
+                    <strong>National Emergency (Zimbabwe)</strong>
+                    <small>999 (Police) · 994 (Ambulance) · 24/7 immediate emergency response.</small>
                   </div>
-                  <a href="tel:988" className="hotline-call"><Phone size={13} /> Call/Text 988</a>
+                  <a href="tel:999" className="hotline-call"><Phone size={13} /> Call 999</a>
                 </div>
                 <div className="hotline-item">
                   <div>
-                    <strong>SAMHSA National Helpline</strong>
-                    <small>1-800-662-4357 · 24/7 treatment referral and support.</small>
+                    <strong>Friendship Bench Zimbabwe</strong>
+                    <small>+263 77 950 0000 · Evidence-based community counseling &amp; WhatsApp.</small>
                   </div>
-                  <a href="tel:18006624357" className="hotline-call"><Phone size={13} /> 1-800-662-4357</a>
+                  <a href="tel:+263779500000" className="hotline-call"><Phone size={13} /> +263 77 950 0000</a>
                 </div>
                 <div className="hotline-item">
                   <div>
-                    <strong>Crisis Text Line</strong>
-                    <small>Text HOME to 741741 to connect with a crisis counselor.</small>
+                    <strong>Parirenyatwa Mental Health Annex (Harare)</strong>
+                    <small>+263 242 701555 · Specialist psychiatric care &amp; detox support.</small>
                   </div>
-                  <a href="sms:741741?body=HOME" className="hotline-call">Text HOME</a>
+                  <a href="tel:+263242701555" className="hotline-call"><Phone size={13} /> +263 242 701555</a>
+                </div>
+                <div className="hotline-item">
+                  <div>
+                    <strong>Ingutsheni Central Hospital (Bulawayo)</strong>
+                    <small>+263 292 230111 · 24/7 psychiatric emergency services.</small>
+                  </div>
+                  <a href="tel:+263292230111" className="hotline-call"><Phone size={13} /> +263 292 230111</a>
+                </div>
+                <div className="hotline-item">
+                  <div>
+                    <strong>Musasa Project Crisis Helpline</strong>
+                    <small>08080074 (Toll-free in Zimbabwe) · Confidential crisis &amp; trauma counseling.</small>
+                  </div>
+                  <a href="tel:08080074" className="hotline-call"><Phone size={13} /> 08080074</a>
+                </div>
+                <div className="hotline-item">
+                  <div>
+                    <strong>Childline Zimbabwe Helpline</strong>
+                    <small>116 (Toll-free) · 24/7 youth and family emotional support line.</small>
+                  </div>
+                  <a href="tel:116" className="hotline-call"><Phone size={13} /> Call 116</a>
                 </div>
               </div>
             )}

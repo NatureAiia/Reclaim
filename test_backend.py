@@ -177,7 +177,7 @@ def run_tests():
         "mode": "craving"
     }
     status, res = make_req("/ai/chat", method="POST", data=ai_crisis_data, token=token)
-    test("AI Crisis Detection & Hotline Interception (Critical)", status == 200 and res.get("crisis_escalation") is True and "988" in res.get("content", ""), str(res))
+    test("AI Crisis Detection & Hotline Interception (Critical)", status == 200 and res.get("crisis_escalation") is True and ("999" in res.get("content", "") or "+263" in res.get("content", "")), str(res))
 
     # 13. Data Export
     status, res = make_req("/privacy/export", token=token)

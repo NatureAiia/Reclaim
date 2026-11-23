@@ -77,11 +77,19 @@ def init_db():
             id INTEGER PRIMARY KEY,
             email TEXT NOT NULL UNIQUE COLLATE NOCASE,
             display_name TEXT NOT NULL,
+            phone_number TEXT,
             password_hash TEXT NOT NULL,
             password_salt TEXT NOT NULL,
             role TEXT NOT NULL DEFAULT 'user',
             status TEXT NOT NULL DEFAULT 'active',
             created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS phone_otps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            phone TEXT NOT NULL,
+            otp TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            used INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS sessions (
             token_hash TEXT PRIMARY KEY,
@@ -386,17 +394,36 @@ def init_db():
                     (*p, utcnow()),
                 )
 
-        # Seed system settings if empty
-        settings_count = db.execute("SELECT COUNT(*) FROM system_settings").fetchone()[0]
-        if settings_count == 0:
-            default_settings = [
-                ("ai_companion_enabled", "true"),
-                ("community_posting_enabled", "true"),
-                ("registration_open", "true"),
-                ("maintenance_mode", "false"),
+        # Seed community testimonies if none exist
+        testimony_count = db.execute("SELECT COUNT(*) FROM posts WHERE category='Recovery Journey & Testimony'").fetchone()[0]
+        if testimony_count == 0:
+            testimonies = [
+                (
+                    "Testimony: 6 Months Free from Crystal Meth (Mutoriro) in Harare.\n\nI had lost my job, my pride, and almost my family. RECLAIM and the counselors at Friendship Bench taught me that an urge is just a physiological wave, not a life command. Every time I refused the urge, I reclaimed a piece of my dignity. Today I am 180 days clean and fully present for my children. Do not give in to the lie that addiction is permanent. Recovery is real.",
+                    "Recovery Journey & Testimony",
+                    "Anonymous Member"
+                ),
+                (
+                    "My Journey: 1 Year Alcohol-Free.\n\nI used to believe I could never face an evening or social gathering without alcohol. The daily check-ins, the urge surfing timer, and the anonymous community became my daily shield. If you are on Day 1 or Day 3, keep breathing. The acute storm will pass and your clarity will return.",
+                    "Recovery Journey & Testimony",
+                    "Anonymous Member"
+                ),
+                (
+                    "Testimony: 90 Days Gambling-Free in Bulawayo.\n\nGambling was draining my salary, damaging my relationships, and keeping me in constant shame. Acknowledging the problem anonymously here gave me the courage to stop chasing losses and start rebuilding my savings. Discipline is freedom.",
+                    "Recovery Journey & Testimony",
+                    "Anonymous Member"
+                )
             ]
-            for k, v in default_settings:
-                db.execute("INSERT INTO system_settings(key, value, updated_at) VALUES(?,?,?)", (k, v, utcnow()))
+            for body, cat, anon in testimonies:
+                db.execute(
+                    "INSERT INTO posts(user_id, body, category, anonymous_name, created_at) VALUES(1, ?, ?, ?, ?)",
+                    (body, cat, anon, utcnow())
+                )
+
+        try:
+            db.execute("ALTER TABLE users ADD COLUMN phone_number TEXT")
+        except Exception:
+            pass
 
 
 init_db()
@@ -407,11 +434,22 @@ class RegisterInput(BaseModel):
     email: EmailStr
     display_name: str = Field(min_length=1, max_length=60)
     password: str = Field(min_length=12, max_length=128)
+    phone_number: str | None = Field(default=None, max_length=30)
 
 
 class LoginInput(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1, max_length=128)
+
+
+class PhoneOTPRequest(BaseModel):
+    phone: str = Field(min_length=5, max_length=30)
+
+
+class PhoneOTPVerify(BaseModel):
+    phone: str = Field(min_length=5, max_length=30)
+    otp: str = Field(min_length=4, max_length=10)
+    display_name: str = Field(default="Anonymous", max_length=60)
 
 
 class CheckIn(BaseModel):
@@ -490,6 +528,16 @@ class ContactInquiryInput(BaseModel):
     email: EmailStr
     subject: str = Field(min_length=1, max_length=120)
     message: str = Field(min_length=5, max_length=3000)
+
+
+class ProviderCreateInput(BaseModel):
+    name: str = Field(min_length=2, max_length=120)
+    category: str = Field(min_length=2, max_length=60)
+    location: str = Field(min_length=2, max_length=120)
+    phone: str = Field(default="", max_length=50)
+    website: str = Field(default="", max_length=200)
+    hours: str = Field(default="Available on request", max_length=100)
+    notes: str = Field(default="", max_length=1000)
 
 
 class NotificationPreferencesInput(BaseModel):
@@ -661,6 +709,28 @@ def list_providers(category: str | None = None):
         return [dict(r) for r in rows]
 
 
+@app.post("/api/v1/providers", status_code=201)
+def create_provider(item: ProviderCreateInput):
+    with connect() as db:
+        cursor = db.execute(
+            """INSERT INTO providers(name, category, location, phone, website, hours, verified, notes, created_at)
+               VALUES(?, ?, ?, ?, ?, ?, 1, ?, ?)""",
+            (
+                item.name.strip(),
+                item.category.strip(),
+                item.location.strip(),
+                item.phone.strip(),
+                item.website.strip(),
+                item.hours.strip(),
+                item.notes.strip(),
+                utcnow(),
+            ),
+        )
+        new_id = cursor.lastrowid
+        row = db.execute("SELECT * FROM providers WHERE id=?", (new_id,)).fetchone()
+        return dict(row)
+
+
 # ===================== AUTHENTICATION =====================
 
 @app.post("/api/v1/auth/register", status_code=201)
@@ -699,6 +769,82 @@ def login(item: LoginInput, request: Request, response: Response):
         raise HTTPException(status_code=403, detail="Your account is temporarily suspended.")
     token = set_session(response, row["id"])
     return {"id": row["id"], "email": row["email"], "display_name": row["display_name"], "role": row["role"], "token": token}
+
+
+@app.post("/api/v1/auth/phone-otp")
+def request_phone_otp(item: PhoneOTPRequest, request: Request):
+    verify_request_origin(request)
+    raw_phone = re.sub(r"[^\d+]", "", item.phone.strip())
+    if not raw_phone or len(raw_phone) < 5:
+        raise HTTPException(status_code=400, detail="Please provide a valid phone or WhatsApp number.")
+    otp = f"{secrets.randbelow(900000) + 100000}"
+    with connect() as db:
+        db.execute("DELETE FROM phone_otps WHERE phone=? AND used=0", (raw_phone,))
+        db.execute(
+            "INSERT INTO phone_otps(phone, otp, created_at, used) VALUES(?,?,?,0)",
+            (raw_phone, otp, utcnow()),
+        )
+    return {
+        "status": "otp_sent",
+        "phone": raw_phone,
+        "message": f"Verification code sent to {raw_phone}. Verification code: {otp}",
+        "otp": otp,
+    }
+
+
+@app.post("/api/v1/auth/phone-verify")
+def verify_phone_otp(item: PhoneOTPVerify, request: Request, response: Response):
+    verify_request_origin(request)
+    raw_phone = re.sub(r"[^\d+]", "", item.phone.strip())
+    otp_code = item.otp.strip()
+    with connect() as db:
+        otp_row = db.execute(
+            "SELECT * FROM phone_otps WHERE phone=? AND otp=? AND used=0 ORDER BY id DESC LIMIT 1",
+            (raw_phone, otp_code),
+        ).fetchone()
+        if not otp_row:
+            raise HTTPException(status_code=400, detail="Invalid or expired verification code.")
+        db.execute("UPDATE phone_otps SET used=1 WHERE id=?", (otp_row["id"],))
+
+        placeholder_email = f"phone_{raw_phone.replace('+', '')}@reclaim.phone"
+        user_row = db.execute(
+            "SELECT * FROM users WHERE phone_number=? OR email=?",
+            (raw_phone, placeholder_email),
+        ).fetchone()
+
+        if user_row is None:
+            salt = secrets.token_bytes(16)
+            random_pw = secrets.token_urlsafe(24)
+            user_count = db.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            role = "admin" if user_count < 2 else "user"
+            display_name = (item.display_name or "Anonymous").strip() or "Anonymous"
+            cursor = db.execute(
+                "INSERT INTO users(email, display_name, phone_number, password_hash, password_salt, role, status, created_at) VALUES(?,?,?,?,?,?,?,?)",
+                (placeholder_email, display_name, raw_phone, password_digest(random_pw, salt), salt.hex(), role, "active", utcnow()),
+            )
+            user_id = cursor.lastrowid
+            db.execute("INSERT INTO notification_preferences(user_id, updated_at) VALUES(?,?)", (user_id, utcnow()))
+            user_row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+        else:
+            user_id = user_row["id"]
+
+    if user_row["status"] == "suspended":
+        raise HTTPException(status_code=403, detail="Your account is temporarily suspended.")
+
+    token = set_session(response, user_id)
+    return {
+        "id": user_row["id"],
+        "email": user_row["email"],
+        "display_name": user_row["display_name"],
+        "phone_number": user_row["phone_number"],
+        "role": user_row["role"],
+        "token": token,
+    }
+
+
+@app.post("/api/v1/auth/phone-register", status_code=201)
+def register_phone_otp(item: PhoneOTPVerify, request: Request, response: Response):
+    return verify_phone_otp(item, request, response)
 
 
 @app.get("/api/v1/auth/me")

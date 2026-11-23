@@ -70,6 +70,19 @@ def run_tests():
     status, res = make_req("/providers")
     test("Support Providers Directory", status == 200 and len(res) >= 5, f"Found {len(res)} providers")
 
+    # 4b. Register Volunteer / Counselor Profile
+    prov_payload = {
+        "name": "Dr. T. Moyo & Volunteers",
+        "category": "Professional Counselor",
+        "location": "Avenues, Harare, Zimbabwe",
+        "phone": "+263 77 123 4567",
+        "website": "https://example.com/counseling",
+        "hours": "Mon-Fri 9am-4pm",
+        "notes": "Certified addiction recovery therapist and voluntary peer mentor."
+    }
+    status, res = make_req("/providers", method="POST", data=prov_payload)
+    test("Volunteer / Counselor Profile Creation", status == 201 and res.get("name") == prov_payload["name"], str(res))
+
     # 5. User Registration & Auth
     test_email = f"auto.tester.{int(time.time())}@example.com"
     reg_data = {

@@ -27,8 +27,13 @@ const TRANSLATIONS = {
     hero_cta_start: 'Start Your Free Recovery',
     hero_cta_sos: 'Test Craving SOS Live',
     // Check-in
+    checkin_title: "Today's Recovery Check-in",
     checkin_label: "How are you feeling right now?",
     checkin_subtext: "No judgment — just honesty",
+    craving_level: "Craving Intensity",
+    stress_level: "Stress Level",
+    sleep_quality: "Sleep Quality",
+    save_checkin: "Save Today's Check-in",
     // SOS
     sos_title: 'Emergency SOS',
     sos_subtitle: 'You are not alone. Help is real and within reach.',
@@ -59,6 +64,26 @@ const TRANSLATIONS = {
     nav_support: 'Support',
     nav_privacy: 'Privacy',
     nav_sos: 'SOS',
+    // Motivational quote modal
+    quote_badge: 'DAILY ARMOR • STRICT ANTI-ADDICTION CONVICTION',
+    quote_title: 'Interrupt the Cycle • Stand Resolute',
+    quote_pledge: 'I Choose Recovery Today • Stand Strong',
+    quote_next: 'Next Conviction →',
+    // Volunteer / Provider profile
+    volunteer_btn: '+ Volunteer / Register Support Profile',
+    volunteer_title: 'Register as Volunteer Supporter or Care Provider',
+    volunteer_desc: 'Are you a counselor, peer volunteer, doctor, or organization? Join our verified Zimbabwe support network.',
+    submit_profile: 'Submit Support Profile',
+    // Community
+    community_title: 'Anonymous Community Sanctuary',
+    community_safety: 'Safe peer sanctuary: Everyone here shares the recovery path. All posts and comments are 100% Anonymous. Your real identity is never exposed. Celebrate milestones and share life-changing testimonies.',
+    share_testimony: 'Share Your Recovery Journey, Testimony, or Daily Victory',
+    post_anonymously: 'Post Anonymously',
+    cat_all: 'All Posts',
+    cat_testimony: '🌟 Journeys & Testimonies',
+    cat_milestones: '🏆 Milestones & Wins',
+    cat_cravings: '🛡️ Overcoming Cravings',
+    cat_support: '🤝 Mutual Support',
   },
   sn: {
     // Shona (chiShona)
@@ -71,14 +96,19 @@ const TRANSLATIONS = {
     hero_subtitle: 'Nzvimbo isingakuparadziri, ine AI, yakagadzirirwa kukubatsira kuzara simba, kubata kuchiva pasina kutonga, uye kuvaka upenyu hwakakwana.',
     hero_cta_start: 'Tanga Kupora Mahara',
     hero_cta_sos: 'Edza SOS Yekuchiva',
+    checkin_title: 'Ongororo yeZuva reKupora',
     checkin_label: 'Uri kunzwa sei pari zvino?',
     checkin_subtext: 'Pasina kutonga — chokwadi chete',
+    craving_level: 'Mwero weKuchiva',
+    stress_level: 'Kushushikana Kwepfungwa',
+    sleep_quality: 'Kurara Zvakanaka',
+    save_checkin: 'Chengetedza Ongororo yeNhasi',
     sos_title: 'SOS Yekupfirikidza',
     sos_subtitle: 'Hausi wega. Rubatsiro rwuripo uye ruri pedyo newe.',
     crisis_footer: 'Kana uri pangozi, daidza 999 (Mapurisa/Zviitiko) kana 994 (Ambulance) kana enda kuchipatara chepedyo.',
     loading: 'Kutakura dhata rako rekupora…',
     language: 'Mutauro',
-    days_sober: 'Mazuva Asina Doro',
+    days_sober: 'Mazuva Asina Doro/Zvinodhaka',
     keep_going: 'Ramba Uchiendera',
     onboard_welcome: 'Wamukirwa kuRECLAIM',
     onboard_subtitle: 'Rwendo rwako. Kupora kwako. Upenyu hwako.',
@@ -91,11 +121,28 @@ const TRANSLATIONS = {
     nav_journal: 'Bhuku Remazuva',
     nav_learning: 'Kudzidza',
     nav_life: 'Upenyu Hwangu',
-    nav_family: 'Rubatsiro rweRwendo',
+    nav_family: 'Rubatsiro rweMhuri',
     nav_workplace: 'Pabasa',
     nav_support: 'Rubatsiro',
     nav_privacy: 'Kuchengeteka',
     nav_sos: 'SOS',
+    quote_badge: 'NHODZI YEZUVA • KURAMBA KUPINDWA MUROPA',
+    quote_title: 'Misa Denderedzwa • Mira Zvakasimba',
+    quote_pledge: 'Ndinosarudza Kupora Nhasi • Mira Zvakasimba',
+    quote_next: 'Chirevo Chinotevera →',
+    volunteer_btn: '+ Zvipire / Nyoresa Mubatsiri',
+    volunteer_title: 'Nyoresa seMubatsiri weKuzvipira kana Chiremba',
+    volunteer_desc: 'Uri mupi wemazano, mukoti, kana sangano? Batana netiweki yerubatsiro muZimbabwe.',
+    submit_profile: 'Tumira Nhoroondo yeRubatsiro',
+    community_title: 'Musha weChakavanzika weKupora',
+    community_safety: 'Musha wakachengeteka: Vose vari pano vari murwendo rwekupora. Zvese zvinotumirwa zvakavanzika 100%. Zita rako harina kumbobvira raburitswa. Goverana zvipupuriro nezvakakunda.',
+    share_testimony: 'Goverana Rwendo Rwako, Chipupuriro kana Kukunda Kwenhasi',
+    post_anonymously: 'Tumira Zvakavanzika',
+    cat_all: 'Zvese Zvakanyorwa',
+    cat_testimony: '🌟 Nzendo neZvipupuriro',
+    cat_milestones: '🏆 Kukunda Kwemazuva',
+    cat_cravings: '🛡️ Kukunda Kuchiva',
+    cat_support: '🤝 Rubatsiro rweVamwe',
   },
   nd: {
     // Ndebele (isiNdebele)
@@ -108,8 +155,13 @@ const TRANSLATIONS = {
     hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokulahlwa, nokwakha impilo enenjongo.',
     hero_cta_start: 'Qala Ukuphola Kwamahhala',
     hero_cta_sos: 'Linga SOS Yokulangazelela',
+    checkin_title: 'Ukuzihlola Kwansuku Zonke Kokuphola',
     checkin_label: 'Uzwa kanjani njengamanje?',
     checkin_subtext: 'Ngaphandle kokugxeka — iqiniso nje',
+    craving_level: 'Izinga Leminyanzo',
+    stress_level: 'Ukukhathazeka Kwengqondo',
+    sleep_quality: 'Ukulala Kuhle',
+    save_checkin: 'Londoloza Ukuzihlola Kwalamuhla',
     sos_title: 'SOS Yesimo Esingelamhlebi',
     sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze nawe.',
     crisis_footer: 'Uma usengozini, biza 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
@@ -133,6 +185,23 @@ const TRANSLATIONS = {
     nav_support: 'Usizo',
     nav_privacy: 'Ukuphepha',
     nav_sos: 'SOS',
+    quote_badge: 'ISIVIKELO SOSUKU • UKUNQOBA IZIDAKAMIZWA',
+    quote_title: 'Nquma Isiyingi • Yima Uqinile',
+    quote_pledge: 'Ngikhetha Ukuphola Lamuhla • Yima Uqinile',
+    quote_next: 'Ivesi Elilandelayo →',
+    volunteer_btn: '+ Zinikele / Bhalisa Umsizi',
+    volunteer_title: 'Bhalisa Njengomsizi Wokuzinikela Kumbe Umeluleki',
+    volunteer_desc: 'Ungumeluleki, umelaphi kumbe inhlangano? Joyina inethiwekhi yosizo eZimbabwe.',
+    submit_profile: 'Thumela Iphrofayili Yosizo',
+    community_title: 'Indawo Yomphakathi Engaziwa',
+    community_safety: 'Indawo ephephile: Wonke umuntu lapha usohambweni lokuphola. Konke okubhaliwe kuyimfihlo 100%. Igama lakho alisoze lavezwa. Yabelana ngobufakazi lokunqoba.',
+    share_testimony: 'Yabelana Ngohambo Lwakho, Ubufakazi kumbe Ukunqoba Kwalamuhla',
+    post_anonymously: 'Thumela Ngokungaziwa',
+    cat_all: 'Konke Okubhaliwe',
+    cat_testimony: '🌟 Uhambo Lobufakazi',
+    cat_milestones: '🏆 Ukunqoba Kwamalanga',
+    cat_cravings: '🛡️ Ukunqoba Iminyanzo',
+    cat_support: '🤝 Usizo Lokusekelana',
   },
   zu: {
     // Zulu (isiZulu)
@@ -145,8 +214,13 @@ const TRANSLATIONS = {
     hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokugxekwa, nokwakha impilo enenjongo.',
     hero_cta_start: 'Qala Ukululama Kwamahhala',
     hero_cta_sos: 'Linga i-SOS Yokulangazelela',
+    checkin_title: 'Ukuzihlola Kwansuku Zonke Kokululama',
     checkin_label: 'Uzwa kanjani manje?',
     checkin_subtext: 'Ngaphandle kokugxeka — iqiniso kuphela',
+    craving_level: 'Izinga Lokulangazelela',
+    stress_level: 'Ukucindezeleka Kwengqondo',
+    sleep_quality: 'Ikhwalithi Yokulala',
+    save_checkin: 'Gcina Ukuzihlola Kwanamuhla',
     sos_title: 'I-SOS Yesimo Esingelamhlebi',
     sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze.',
     crisis_footer: 'Uma usengozini, shayela 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
@@ -170,6 +244,23 @@ const TRANSLATIONS = {
     nav_support: 'Usizo',
     nav_privacy: 'Ukuphepha',
     nav_sos: 'SOS',
+    quote_badge: 'ISIVIKELO SOSUKU • UKUNQOBA IZIDAKAMIZWA',
+    quote_title: 'Nqamula Umjikelezo • Yima Uqine',
+    quote_pledge: 'Ngikhetha Ukululama Namuhla • Yima Uqine',
+    quote_next: 'Ivesi Elilandelayo →',
+    volunteer_btn: '+ Zinikele / Bhalisa Umsizi',
+    volunteer_title: 'Bhalisa Njengomsizi Wokuzinikela Noma Umeluleki',
+    volunteer_desc: 'Ungumeluleki, umelaphi noma inhlangano? Joyina inethiwekhi yosizo eZimbabwe.',
+    submit_profile: 'Thumela Iphrofayili Yosizo',
+    community_title: 'Indawo Yomphakathi Engaziwa',
+    community_safety: 'Indawo ephephile: Wonke umuntu lapha usohambweni lokululama. Konke okuthunyelwe kuyimfihlo 100%. Igama lakho alisoze lavezwa. Yabelana ngobufakazi nokunqoba.',
+    share_testimony: 'Yabelana Ngohambo Lwakho, Ubufakazi noma Ukunqoba Kwanamuhla',
+    post_anonymously: 'Thumela Ngokungaziwa',
+    cat_all: 'Konke Okuthunyelwe',
+    cat_testimony: '🌟 Uhambo Nobufakazi',
+    cat_milestones: '🏆 Ukunqoba Kwamalanga',
+    cat_cravings: '🛡️ Ukunqoba Ukulangazelela',
+    cat_support: '🤝 Usizo Lokwesekana',
   },
 }
 
@@ -178,6 +269,40 @@ const LANG_OPTIONS = [
   { code: 'sn', label: 'chiShona', flag: '🇿🇼' },
   { code: 'nd', label: 'isiNdebele', flag: '🇿🇼' },
   { code: 'zu', label: 'isiZulu', flag: '🇿🇦' },
+]
+
+// =========================================================================
+// ANTI-ADDICTION CONVICTION QUOTES (shown as modal on every login)
+// =========================================================================
+const ANTI_ADDICTION_QUOTES = [
+  {
+    en: "Addiction is not a lifestyle — it is a thief. It steals your time, your relationships, your body, and your future. RECLAIM is your stand. Every craving you refuse today is a brick in the wall that keeps that thief out permanently.",
+    sn: "Kupindwa muropa hakusi upenyu — ndimwana. Inotora nguva yako, ukama hwako, muviri wako, neramangwana rako. Kuchiva kwese kwaunoramba nhasi chidhuri chimwe chemusha wauchavaka. Mira. Pfugama. Tora upenyu hwako.",
+    nd: "Ukubanjwa yizidakamizwa akusiso indlela yokuphila — kuyisela. Ikhipha isikhathi sakho, ubudlelwano bakho, umzimba wakho, lekusasa lakho. Yonke iminyanzo oyinqobayo lamuhla iyithambo elinye lesakhiwo sakho sokhululeko. Yima.",
+    zu: "Ukuxhomeka ezidakamizweni akusilo ixhegu — yisela. Iphuca isikhathi sakho, ubudlelwano bakho, umzimba wakho, nekusasa lakho. Wonke umlangazelelo owanqobayo namuhla uyithambo elilodwa lamagagasi okhululeko lwakho. Yima uqine.",
+    author: "RECLAIM — Core Intervention Standard"
+  },
+  {
+    en: "Recovery is not weakness — it is the most courageous thing a human being can do. You are choosing to fight for your life every single day. That is not failure. That is extraordinary strength.",
+    sn: "Kupora hakusi kusava — ndiko kuva nesimba kukuru kwose kwaangaita munhu. Iwe unosarudza kurwa upenyu hwako zuva nezuva. Uko hakusi kukundwa. Iko isimba rinoshamisa.",
+    nd: "Ukuphola akusukho ubuthakathaka — yinto enesibindi kakhulu umuntu angayenza. Uyasarudza ukulwa impilo yakho nsuku zonke. Lokho akusiko ukuhluleka. Yiwo amandla amangalisayo.",
+    zu: "Ukululama akusilo ubuthaka — yinto esidinga isibindi kakhulu umuntu angayenza. Uyakhetha ukulwa ngempilo yakho nsuku zonke. Lokho akusilo ukwehluleka. Yiwo amandla amangalisayo.",
+    author: "Recovery Is Strength — RECLAIM"
+  },
+  {
+    en: "To any substance: 'You do not own me. You never owned me. I am not my cravings. I am not my setbacks. I am a human being in recovery — and today I choose freedom.' Say it. Mean it. Live it.",
+    sn: "Kune chero chinodhaka: 'Haunditengesi. Hauna wanditengesa. Handisi kuchiva kwangu. Handisi kudonha kwangu. Ndiri munhu uri kupora — uye nhasi ndinosarudza rusununguko.' Ritaure. Rireve. Rarama.",
+    nd: "Kuyiphi noma iyiphi into: 'Awungibusi. Awukaze ungibuse. Angiyiwo iminyanzo yami. Angiyiwo ukuwa kwami. Ngumuntu oyelaphayo — futhi lamuhla ngikhetha inkululeko.' Sho. Kushilo. Phila ngakho.",
+    zu: "Nganoma yiluphi utshwala noma izidakamizwa: 'Awubusi impilo yami. Awukaze ubuse. Angilona ilangazelelo lami. Angilona ukuwa kwami. Ngumuntu okhululekayo — futhi namuhla ngikhetha inkululeko.' Sho. Kushilo. Phila.",
+    author: "Personal Declaration of Recovery — RECLAIM"
+  },
+  {
+    en: "One more craving resisted. One more day reclaimed. One more brick in your sober foundation. This is not a small thing — this is you, rebuilding a life that addiction tried to demolish.",
+    sn: "Kuchiva kumwe kwakudziviswa. Zuva rimwe rinotorwa back. Chidhuri chimwe chega chimwe chemusha wako wechokwadi. Ichi hachisi chinhu chidiki — ici ndiwe, achivaka upenyu hwaaida kuparadza.",
+    nd: "Iminyanzo elinye elinqobiwe. Usuku olulodwa oluphindwe. Ithambo elilodwa elingeziwe endlini yakho yobuqotho. Loku akusiko into encane — uku nguwe, wakha kabusha impilo ukulimaza okwazama ukwenza.",
+    zu: "Ukulangazelela okunye okunqobiwe. Usuku olulodwa oluphindiswe. Ithambo elilodwa alisemisiwe emzini wakho wobuqotho. Lokhu akusinto encane — lokhu nguwe, owakha kabusha impilo ukulimaza okwazama ukwenza.",
+    author: "Daily Reclamation — RECLAIM"
+  }
 ]
 
 const navItems = [
@@ -454,13 +579,35 @@ export default function App() {
   const [newGoalCategory, setNewGoalCategory] = useState('Personal growth')
   const [newContact, setNewContact] = useState({ name: '', relation: '', phone: '', consent: false })
   const [newPost, setNewPost] = useState('')
-  const [newPostCategory, setNewPostCategory] = useState('General')
+  const [newPostCategory, setNewPostCategory] = useState('Recovery Journey & Testimony')
   const [communityFilter, setCommunityFilter] = useState('All')
   const [postCommentsMap, setPostCommentsMap] = useState({})
   const [openCommentsPostId, setOpenCommentsPostId] = useState(null)
   const [commentInput, setCommentInput] = useState('')
   const [reportingPost, setReportingPost] = useState(null)
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+
+  // Modals for Auth, Anti-Addiction Conviction & Volunteer Profiles
+  const [authModalOpen, setAuthModalOpen] = useState(false)
+  const [motivationalModalOpen, setMotivationalModalOpen] = useState(false)
+  const [quoteIndex, setQuoteIndex] = useState(0)
+  const [volunteerModalOpen, setVolunteerModalOpen] = useState(false)
+  const [volunteerForm, setVolunteerForm] = useState({
+    name: '',
+    category: 'Volunteer Supporter',
+    location: 'Harare, Zimbabwe',
+    phone: '',
+    website: '',
+    hours: 'Available on request',
+    notes: '',
+  })
+
+  // Phone / WhatsApp / SMS Login state
+  const [authTab, setAuthTab] = useState('email')   // 'email' | 'phone'
+  const [phoneForm, setPhoneForm] = useState({ phone: '', otp: '', display_name: '' })
+  const [phoneStep, setPhoneStep] = useState('enter')  // 'enter' | 'verify'
+  const [phoneError, setPhoneError] = useState('')
+  const [expandedPostId, setExpandedPostId] = useState(null)
 
   // Admin Dashboard State
   const [adminTab, setAdminTab] = useState('overview')
@@ -680,11 +827,76 @@ export default function App() {
       setUser(signedIn)
       setAuthForm({ email: '', password: '', display_name: '' })
       setViewMode('app')
+      // Show anti-addiction conviction quote on every login
+      setQuoteIndex(Math.floor(Math.random() * ANTI_ADDICTION_QUOTES.length))
+      setMotivationalModalOpen(true)
       if (authMode === 'register') {
         setOnboardingOpen(true)
       }
     } catch (err) {
       setAuthError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Submit volunteer / counselor profile
+  const submitVolunteerProfile = async (e) => {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      await api('/providers', { method: 'POST', body: volunteerForm })
+      setVolunteerModalOpen(false)
+      setVolunteerForm({ name: '', category: 'Volunteer Supporter', location: 'Harare, Zimbabwe', phone: '', website: '', hours: 'Available on request', notes: '' })
+      showToast('Support profile submitted! It will appear in the directory.')
+      api('/providers').then(setProviders).catch(() => {})
+    } catch (err) {
+      setDataError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Phone / WhatsApp OTP Login
+  const requestPhoneOTP = async (e) => {
+    e.preventDefault()
+    if (!phoneForm.phone.trim()) return setPhoneError('Please enter your WhatsApp/phone number.')
+    setBusy(true)
+    setPhoneError('')
+    try {
+      await api('/auth/phone-otp', { method: 'POST', body: { phone: phoneForm.phone.trim() } })
+      setPhoneStep('verify')
+    } catch (err) {
+      setPhoneError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const verifyPhoneOTP = async (e) => {
+    e.preventDefault()
+    if (!phoneForm.otp.trim()) return setPhoneError('Please enter the OTP sent to your number.')
+    setBusy(true)
+    setPhoneError('')
+    try {
+      const endpoint = authMode === 'register' ? '/auth/phone-register' : '/auth/phone-verify'
+      const signedIn = await api(endpoint, {
+        method: 'POST',
+        body: {
+          phone: phoneForm.phone.trim(),
+          otp: phoneForm.otp.trim(),
+          display_name: phoneForm.display_name.trim() || 'Anonymous',
+        },
+      })
+      setUser(signedIn)
+      setPhoneForm({ phone: '', otp: '', display_name: '' })
+      setPhoneStep('enter')
+      setViewMode('app')
+      setQuoteIndex(Math.floor(Math.random() * ANTI_ADDICTION_QUOTES.length))
+      setMotivationalModalOpen(true)
+      if (authMode === 'register') setOnboardingOpen(true)
+    } catch (err) {
+      setPhoneError(err.message)
     } finally {
       setBusy(false)
     }
@@ -1045,6 +1257,380 @@ export default function App() {
     }
   }
 
+  // -------------------------------------------------------------------------
+  // SHARED MODAL RENDERERS
+  // -------------------------------------------------------------------------
+  const renderMotivationalModal = () => {
+    if (!motivationalModalOpen) return null
+    const currentQuote = ANTI_ADDICTION_QUOTES[quoteIndex] || ANTI_ADDICTION_QUOTES[0]
+    const quoteText = currentQuote[lang] || currentQuote.en
+    return (
+      <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setMotivationalModalOpen(false)}>
+        <section
+          className="onboarding-modal"
+          style={{
+            maxWidth: 540,
+            textAlign: 'center',
+            background: 'linear-gradient(135deg, #09131d 0%, #102434 50%, #17384a 100%)',
+            color: '#fff',
+            border: '1px solid rgba(94, 234, 212, 0.3)',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)'
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button className="modal-close" onClick={() => setMotivationalModalOpen(false)} style={{ color: '#94a3b8', background: 'rgba(255,255,255,0.08)' }}>
+            <X size={18} />
+          </button>
+          <div style={{ background: 'rgba(94, 234, 212, 0.15)', border: '1px solid rgba(94, 234, 212, 0.4)', borderRadius: 20, padding: '6px 16px', display: 'inline-block', marginBottom: 18, fontSize: 11, fontWeight: 800, color: '#5eead4', letterSpacing: 1 }}>
+            {t('quote_badge')}
+          </div>
+          <h2 style={{ fontSize: 22, color: '#fff', margin: '0 0 16px', fontWeight: 800 }}>
+            {t('quote_title')}
+          </h2>
+          <div style={{ background: 'rgba(255, 255, 255, 0.05)', borderRadius: 14, padding: '20px 24px', margin: '0 0 18px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+            <p style={{ fontSize: 16.5, lineHeight: 1.7, color: '#f0fdfa', fontStyle: 'italic', margin: 0 }}>
+              "{quoteText}"
+            </p>
+          </div>
+          <small style={{ color: '#5eead4', fontWeight: 700, display: 'block', fontSize: 12 }}>
+            — {currentQuote.author}
+          </small>
+          <div style={{ marginTop: 24, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => setQuoteIndex((quoteIndex + 1) % ANTI_ADDICTION_QUOTES.length)}
+              style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', borderRadius: 10, padding: '10px 18px', cursor: 'pointer', fontSize: 13, fontWeight: 700 }}
+            >
+              {t('quote_next')}
+            </button>
+            <button
+              className="hero-btn-primary"
+              onClick={() => setMotivationalModalOpen(false)}
+              style={{ padding: '10px 22px', fontSize: 13, fontWeight: 700 }}
+            >
+              {t('quote_pledge')} ✊
+            </button>
+          </div>
+        </section>
+      </div>
+    )
+  }
+
+  const renderVolunteerModal = () => {
+    if (!volunteerModalOpen) return null
+    return (
+      <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setVolunteerModalOpen(false)}>
+        <section className="onboarding-modal" style={{ maxWidth: 540 }} role="dialog" aria-modal="true">
+          <button className="modal-close" onClick={() => setVolunteerModalOpen(false)}><X size={18} /></button>
+          <h2>{t('volunteer_title')}</h2>
+          <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 18px', lineHeight: 1.5 }}>
+            {t('volunteer_desc')}
+          </p>
+          <form onSubmit={submitVolunteerProfile} style={{ display: 'grid', gap: 12 }}>
+            <label>
+              Full Name / Organization
+              <input
+                required
+                maxLength="120"
+                value={volunteerForm.name}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, name: e.target.value })}
+                placeholder="e.g. Dr. T. Moyo / Zimbabwe Hope Fellowship"
+              />
+            </label>
+            <label>
+              Category / Role
+              <select
+                value={volunteerForm.category}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, category: e.target.value })}
+              >
+                <option value="Volunteer Supporter">Volunteer Supporter</option>
+                <option value="Professional Counselor">Professional Counselor</option>
+                <option value="Psychiatrist / Psychologist">Psychiatrist / Psychologist</option>
+                <option value="Peer Recovery Mentor">Peer Recovery Mentor</option>
+                <option value="Community Organization">Community Organization</option>
+                <option value="Rehabilitation Center">Rehabilitation Center</option>
+                <option value="Religious / Faith Community">Religious / Faith Community</option>
+                <option value="Family Support Group">Family Support Group</option>
+              </select>
+            </label>
+            <label>
+              Location (City, Province, Zimbabwe)
+              <input
+                required
+                maxLength="120"
+                value={volunteerForm.location}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, location: e.target.value })}
+                placeholder="e.g. Avenues, Harare or Bulawayo Central"
+              />
+            </label>
+            <label>
+              WhatsApp / Phone Number
+              <input
+                maxLength="50"
+                value={volunteerForm.phone}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, phone: e.target.value })}
+                placeholder="+263 77 123 4567"
+              />
+            </label>
+            <label>
+              Website or Social / Directory Link (Optional)
+              <input
+                maxLength="200"
+                value={volunteerForm.website}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, website: e.target.value })}
+                placeholder="https://..."
+              />
+            </label>
+            <label>
+              Available Hours
+              <input
+                maxLength="100"
+                value={volunteerForm.hours}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, hours: e.target.value })}
+                placeholder="e.g. Mon-Fri 9am-5pm / 24/7 on WhatsApp"
+              />
+            </label>
+            <label>
+              Description of Care &amp; Services Offered
+              <textarea
+                rows={3}
+                maxLength="1000"
+                value={volunteerForm.notes}
+                onChange={(e) => setVolunteerForm({ ...volunteerForm, notes: e.target.value })}
+                placeholder="Briefly describe your services, specializations (e.g. alcohol, crystal meth, gambling), languages spoken (Shona, Ndebele, English), and how members can reach you..."
+              />
+            </label>
+            {dataError && <p className="global-error">{dataError}</p>}
+            <button className="auth-submit" disabled={busy}>
+              {busy ? 'Submitting…' : t('submit_profile')} <ChevronRight size={17} />
+            </button>
+          </form>
+        </section>
+      </div>
+    )
+  }
+
+  const renderSOSModal = () => {
+    if (!sosOpen) return null
+    return (
+      <div className="sos-overlay" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setSosOpen(false)}>
+        <section className="sos-hub" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+          <button className="modal-close" aria-label="Close" onClick={() => setSosOpen(false)}><X size={18} /></button>
+
+          <div className="sos-hub-header">
+            <div className="sos-hub-icon"><LifeBuoy size={30} /></div>
+            <div>
+              <p className="card-label" style={{ color: '#c85a49' }}>IMMEDIATE RECOVERY INTERVENTION</p>
+              <h2 id="sos-modal-title">Take a breath. You are safe.</h2>
+              <p>Cravings feel intense, but they are just biological waves that peak and fade. Let’s get through these 10 minutes together safely.</p>
+            </div>
+          </div>
+
+          <div className="sos-urgent" style={{ marginBottom: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <AlertCircle size={15} color="#c85a49" />
+              <strong style={{ fontSize: 12, color: '#984f41' }}>Medical Emergency &amp; Safety Warning</strong>
+            </div>
+            <p style={{ margin: '4px 0 0', fontSize: 11.5, color: '#825a50' }}>
+              If you suspect an overdose or have severe physical withdrawal tremors or seizures, call <strong>999</strong> (Police) or <strong>994</strong> (Ambulance) in Zimbabwe immediately. RECLAIM cannot contact emergency dispatch for you.
+            </p>
+          </div>
+
+          {profile && profile.why_reclaim && (
+            <div style={{ background: '#f5faf4', border: '1px solid #d4ebd2', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
+              <p className="card-label" style={{ color: 'var(--sage-dark)', margin: '0 0 3px' }}>YOUR PERSONAL ANCHOR MANIFESTO</p>
+              <p style={{ margin: 0, fontStyle: 'italic', fontSize: 13, color: '#314e3e' }}>"{profile.why_reclaim}"</p>
+            </div>
+          )}
+
+          <div className="sos-tabs">
+            <button className={`sos-tab ${sosTab === 'breathing' ? 'active' : ''}`} onClick={() => setSosTab('breathing')}>
+              <Wind size={14} style={{ display: 'inline', marginRight: 4 }} /> Box Breathing
+            </button>
+            <button className={`sos-tab ${sosTab === 'grounding' ? 'active' : ''}`} onClick={() => setSosTab('grounding')}>
+              <Eye size={14} style={{ display: 'inline', marginRight: 4 }} /> 5-4-3-2-1 Grounding
+            </button>
+            <button className={`sos-tab ${sosTab === 'urgesurfing' ? 'active' : ''}`} onClick={() => setSosTab('urgesurfing')}>
+              🌊 Urge Surfing
+            </button>
+            <button className={`sos-tab ${sosTab === 'contacts' ? 'active' : ''}`} onClick={() => setSosTab('contacts')}>
+              <Phone size={14} style={{ display: 'inline', marginRight: 4 }} /> Trusted Contacts ({contacts.length})
+            </button>
+            <button className={`sos-tab ${sosTab === 'hotlines' ? 'active' : ''}`} onClick={() => setSosTab('hotlines')}>
+              🚨 Hotlines
+            </button>
+          </div>
+
+          {sosTab === 'breathing' && (
+            <div className="breathing-tool-container">
+              <div className={`breathing-orb-large ${breathingPhase}`}>
+                {breathingSeconds}s
+              </div>
+              <div className="breathing-instruction">
+                {breathingPhase === 'inhale' && 'Inhale gently through your nose…'}
+                {breathingPhase === 'hold1' && 'Hold gently with lungs full…'}
+                {breathingPhase === 'exhale' && 'Exhale slowly through your mouth…'}
+                {breathingPhase === 'hold2' && 'Hold gently with lungs empty…'}
+              </div>
+              <div className="breathing-subtext">
+                Box breathing activates the vagus nerve and lowers acute physical panic within 2 minutes.
+              </div>
+              <div className="breathing-controls">
+                <button className="primary" onClick={() => setBreathingRunning(!breathingRunning)}>
+                  {breathingRunning ? 'Pause Exercise' : 'Resume Exercise'}
+                </button>
+                <button className="secondary" onClick={() => { setSosTab('grounding') }}>
+                  Next: Sensory Grounding →
+                </button>
+              </div>
+            </div>
+          )}
+
+          {sosTab === 'grounding' && (
+            <div className="grounding-tool">
+              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 8px' }}>
+                Tap each step as you notice it around you to bring your prefrontal cortex back online:
+              </p>
+              {[
+                { n: 5, label: '5 things you can SEE', desc: 'Look around and name 5 specific objects in your surroundings.' },
+                { n: 4, label: '4 things you can physically TOUCH', desc: 'Feel the texture of your shirt, the table, your chair, or the floor.' },
+                { n: 3, label: '3 things you can HEAR', desc: 'Listen carefully to ambient sounds: traffic, clock ticking, humming fan.' },
+                { n: 2, label: '2 things you can SMELL', desc: 'Notice the air, a cup of coffee, lotion, or clothing.' },
+                { n: 1, label: '1 thing you can TASTE', desc: 'Sip cold water, notice the taste of mint or your mouth.' },
+              ].map((step, idx) => (
+                <div
+                  key={step.n}
+                  className={`grounding-step ${groundingState[idx] ? 'done' : ''}`}
+                  onClick={() => {
+                    const updated = [...groundingState]
+                    updated[idx] = !updated[idx]
+                    setGroundingState(updated)
+                  }}
+                >
+                  <div className="grounding-num">{groundingState[idx] ? '✓' : step.n}</div>
+                  <div>
+                    <strong>{step.label}</strong>
+                    <small>{step.desc}</small>
+                  </div>
+                </div>
+              ))}
+              {groundingState.every(Boolean) && (
+                <div style={{ padding: 12, background: '#edf7ee', borderRadius: 10, textAlign: 'center', fontSize: 13, fontWeight: 700, color: 'var(--sage-dark)', marginTop: 8 }}>
+                  ✨ You completed all 5 grounding steps! Notice how your nervous system has slowed down.
+                </div>
+              )}
+            </div>
+          )}
+
+          {sosTab === 'urgesurfing' && (
+            <div className="urge-surfing-box">
+              <h3 style={{ margin: 0, fontSize: 17, color: '#693226' }}>The 5-Minute Urge Wave</h3>
+              <p style={{ margin: 0, fontSize: 12.5, color: '#855348', lineHeight: 1.55 }}>
+                Research shows that acute cravings resemble ocean waves: they crest within 5 to 10 minutes and then naturally decline if not reinforced. Commit to riding this timer without taking any impulsive action.
+              </p>
+              <div className="wave-timer">
+                <strong>{Math.floor(urgeSeconds / 60)}:{(urgeSeconds % 60).toString().padStart(2, '0')}</strong>
+                <span>remaining on this wave</span>
+              </div>
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+                <button
+                  className="checkin-button"
+                  style={{ width: 'auto', padding: '0 20px', background: '#c85a49' }}
+                  onClick={() => setUrgeTimerRunning(!urgeTimerRunning)}
+                >
+                  {urgeTimerRunning ? 'Pause Wave Timer' : 'Start 5-Minute Wave Timer'}
+                </button>
+                <button
+                  style={{ border: '1px solid var(--line)', background: '#fff', borderRadius: 8, padding: '0 14px', fontSize: 12, cursor: 'pointer' }}
+                  onClick={() => { setUrgeSeconds(300); setUrgeTimerRunning(false) }}
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          )}
+
+          {sosTab === 'contacts' && (
+            <div className="sos-contact-list">
+              {contacts.length ? (
+                contacts.map((c) => (
+                  <div key={c.id} className="sos-contact-item">
+                    <div>
+                      <strong>{c.name}</strong>
+                      <small>{c.relation || 'Trusted Ally'}{c.phone ? ` · ${c.phone}` : ''}</small>
+                    </div>
+                    <div className="sos-contact-actions">
+                      <button className="sos-btn-sms" onClick={() => sendPrecomposedSMS(c)}>
+                        <Send size={12} /> Send SOS SMS
+                      </button>
+                      {c.phone && (
+                        <a href={`tel:${c.phone}`} className="sos-btn-call">
+                          <Phone size={12} /> Call
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="empty-state">
+                  You haven’t added trusted contacts yet. You can add a sponsor, friend, or partner in the <strong>Support</strong> section.
+                </div>
+              )}
+            </div>
+          )}
+
+          {sosTab === 'hotlines' && (
+            <div className="hotlines-grid">
+              <div className="hotline-item">
+                <div>
+                  <strong>National Emergency (Zimbabwe)</strong>
+                  <small>999 (Police) · 994 (Ambulance) · 24/7 immediate emergency response.</small>
+                </div>
+                <a href="tel:999" className="hotline-call"><Phone size={13} /> Call 999</a>
+              </div>
+              <div className="hotline-item">
+                <div>
+                  <strong>Friendship Bench Zimbabwe</strong>
+                  <small>+263 77 950 0000 · Evidence-based community counseling &amp; WhatsApp.</small>
+                </div>
+                <a href="tel:+263779500000" className="hotline-call"><Phone size={13} /> +263 77 950 0000</a>
+              </div>
+              <div className="hotline-item">
+                <div>
+                  <strong>Parirenyatwa Mental Health Annex (Harare)</strong>
+                  <small>+263 242 701555 · Specialist psychiatric care &amp; detox support.</small>
+                </div>
+                <a href="tel:+263242701555" className="hotline-call"><Phone size={13} /> +263 242 701555</a>
+              </div>
+              <div className="hotline-item">
+                <div>
+                  <strong>Ingutsheni Central Hospital (Bulawayo)</strong>
+                  <small>+263 292 230111 · 24/7 psychiatric emergency services.</small>
+                </div>
+                <a href="tel:+263292230111" className="hotline-call"><Phone size={13} /> +263 292 230111</a>
+              </div>
+              <div className="hotline-item">
+                <div>
+                  <strong>Musasa Project Crisis Helpline</strong>
+                  <small>08080074 (Toll-free in Zimbabwe) · Confidential crisis &amp; trauma counseling.</small>
+                </div>
+                <a href="tel:08080074" className="hotline-call"><Phone size={13} /> 08080074</a>
+              </div>
+              <div className="hotline-item">
+                <div>
+                  <strong>Childline Zimbabwe Helpline</strong>
+                  <small>116 (Toll-free) · 24/7 youth and family emotional support line.</small>
+                </div>
+                <a href="tel:116" className="hotline-call"><Phone size={13} /> Call 116</a>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+    )
+  }
+
   if (!authReady) {
     return (
       <div className="auth-loading" aria-label="Loading RECLAIM">
@@ -1348,6 +1934,15 @@ export default function App() {
                 <p className="card-label">VERIFIED RESOURCES</p>
                 <h2>Professional &amp; Community Directory</h2>
                 <p>Verified crisis lines, treatment facilities, and community programs checked for safety.</p>
+                <div style={{ marginTop: 14 }}>
+                  <button
+                    className="hero-btn-primary"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 20px', fontSize: 13, fontWeight: 700 }}
+                    onClick={() => setVolunteerModalOpen(true)}
+                  >
+                    <Plus size={16} /> {t('volunteer_btn')}
+                  </button>
+                </div>
               </div>
               <div style={{ display: 'grid', gap: 14 }}>
                 {providers.map((p) => (
@@ -1522,26 +2117,113 @@ export default function App() {
         {/* Login / Register Modal */}
         {viewMode === 'login_modal' && (
           <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setViewMode('public')}>
-            <section className="onboarding-modal" style={{ maxWidth: 480, textAlign: 'center' }} role="dialog" aria-modal="true">
+            <section className="onboarding-modal" style={{ maxWidth: 490, textAlign: 'center' }} role="dialog" aria-modal="true">
               <button className="modal-close" onClick={() => setViewMode('public')}><X size={18} /></button>
-              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 68, height: 68, borderRadius: 16, margin: '0 auto 14px', display: 'block', objectFit: 'cover', boxShadow: '0 6px 18px rgba(0,0,0,0.15)' }} />
-              <h2>{authMode === 'register' ? 'Begin Your Recovery Journey' : 'Welcome Back to Yourself'}</h2>
-              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 18px' }}>Your records are kept completely private and confidential.</p>
-              <form className="auth-form" onSubmit={submitAuth}>
-                {authMode === 'register' && (
-                  <label>Your Name<input required maxLength="60" value={authForm.display_name} onChange={(e) => setAuthForm({ ...authForm, display_name: e.target.value })} placeholder="e.g. Alex" /></label>
-                )}
-                <label>Email<input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder="name@example.com" /></label>
-                <label>Password<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />{authMode === 'register' && <small>At least 12 characters.</small>}</label>
-                {authError && <p className="global-error">{authError}</p>}
-                <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'register' ? 'Create Account' : 'Sign In'} <ChevronRight size={17} /></button>
-              </form>
-              <button className="auth-switch" onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setAuthError('') }}>
-                {authMode === 'register' ? 'Already have an account? Sign in' : 'New to RECLAIM? Create an account'}
-              </button>
+              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 68, height: 68, borderRadius: 16, margin: '0 auto 12px', display: 'block', objectFit: 'cover', boxShadow: '0 6px 18px rgba(0,0,0,0.15)' }} />
+              <h2 style={{ marginBottom: 4 }}>{authMode === 'register' ? 'Begin Your Recovery Journey' : 'Welcome Back to Yourself'}</h2>
+              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 14px' }}>Your records are kept completely private and confidential.</p>
+
+              {/* Login method tabs */}
+              <div style={{ display: 'flex', gap: 6, background: '#f1f5f9', borderRadius: 10, padding: 4, marginBottom: 16 }}>
+                <button
+                  type="button"
+                  onClick={() => { setAuthTab('email'); setPhoneStep('enter'); setPhoneError('') }}
+                  style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: 13,
+                    background: authTab === 'email' ? '#fff' : 'transparent',
+                    color: authTab === 'email' ? '#0f172a' : '#64748b',
+                    boxShadow: authTab === 'email' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
+                >
+                  📧 Email
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setAuthTab('phone'); setPhoneStep('enter'); setPhoneError('') }}
+                  style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: 13,
+                    background: authTab === 'phone' ? '#fff' : 'transparent',
+                    color: authTab === 'phone' ? '#0f172a' : '#64748b',
+                    boxShadow: authTab === 'phone' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
+                >
+                  📱 WhatsApp / SMS
+                </button>
+              </div>
+
+              {authTab === 'email' ? (
+                <>
+                  <form className="auth-form" onSubmit={submitAuth}>
+                    {authMode === 'register' && (
+                      <label>Your Name<input required maxLength="60" value={authForm.display_name} onChange={(e) => setAuthForm({ ...authForm, display_name: e.target.value })} placeholder="e.g. Alex (or leave blank for Anonymous)" /></label>
+                    )}
+                    <label>Email<input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder="name@example.com" /></label>
+                    <label>Password<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />{authMode === 'register' && <small>At least 12 characters.</small>}</label>
+                    {authError && <p className="global-error">{authError}</p>}
+                    <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'register' ? 'Create Account' : 'Sign In'} <ChevronRight size={17} /></button>
+                  </form>
+                  <button className="auth-switch" onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setAuthError('') }}>
+                    {authMode === 'register' ? 'Already have an account? Sign in' : 'New to RECLAIM? Create an account'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {phoneStep === 'enter' ? (
+                    <form className="auth-form" onSubmit={requestPhoneOTP}>
+                      {authMode === 'register' && (
+                        <label>Your Name (Optional)<input maxLength="60" value={phoneForm.display_name} onChange={(e) => setPhoneForm({ ...phoneForm, display_name: e.target.value })} placeholder="e.g. Tariro (or Anonymous)" /></label>
+                      )}
+                      <label>
+                        WhatsApp / Mobile Number
+                        <input
+                          type="tel"
+                          required
+                          value={phoneForm.phone}
+                          onChange={(e) => setPhoneForm({ ...phoneForm, phone: e.target.value })}
+                          placeholder="+263 77 123 4567"
+                        />
+                        <small>Use Zimbabwe format: +263 7X XXX XXXX</small>
+                      </label>
+                      {phoneError && <p className="global-error">{phoneError}</p>}
+                      <button className="auth-submit" disabled={busy}>
+                        {busy ? 'Sending OTP…' : 'Get Verification Code'} <ChevronRight size={17} />
+                      </button>
+                    </form>
+                  ) : (
+                    <form className="auth-form" onSubmit={verifyPhoneOTP}>
+                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 10, padding: '10px 14px', marginBottom: 12, fontSize: 13, color: '#166534', textAlign: 'left' }}>
+                        📲 A verification code has been sent to <strong>{phoneForm.phone}</strong>. Enter it below to sign in.
+                        <br/><small style={{ color: '#16a34a', marginTop: 4, display: 'block' }}>For testing: check the server console or API response for the OTP code.</small>
+                      </div>
+                      <label>
+                        6-Digit Verification Code
+                        <input
+                          type="text"
+                          required
+                          maxLength="6"
+                          value={phoneForm.otp}
+                          onChange={(e) => setPhoneForm({ ...phoneForm, otp: e.target.value.replace(/\D/g, '') })}
+                          placeholder="Enter 6-digit code"
+                          style={{ letterSpacing: '0.3em', textAlign: 'center', fontSize: 22, fontWeight: 700 }}
+                        />
+                      </label>
+                      {phoneError && <p className="global-error">{phoneError}</p>}
+                      <button className="auth-submit" disabled={busy}>
+                        {busy ? 'Verifying…' : 'Verify & Sign In'} <ChevronRight size={17} />
+                      </button>
+                      <button type="button" className="auth-switch" style={{ marginTop: 8 }} onClick={() => { setPhoneStep('enter'); setPhoneError('') }}>
+                        ← Use a different number
+                      </button>
+                    </form>
+                  )}
+                  <button className="auth-switch" style={{ marginTop: 6 }} onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setPhoneStep('enter'); setPhoneError('') }}>
+                    {authMode === 'register' ? 'Already registered? Sign in' : 'New to RECLAIM? Register'}
+                  </button>
+                </>
+              )}
             </section>
           </div>
         )}
+
+        {/* Modals rendered on public site */}
+        {renderSOSModal()}
+        {renderVolunteerModal()}
       </div>
     )
   }
@@ -2352,33 +3034,38 @@ export default function App() {
         {activeNav === 'Community' && (
           <section className="feature-page">
             <div className="community-layout">
-              <p className="community-safety">
-                <strong>Safe peer community:</strong> Everyone here shares the recovery path. Posts are anonymous by default. Give and receive kindness, celebrate small wins, and maintain mutual safety. Never share identifying personal information.
-              </p>
+              <div style={{ background: 'linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)', borderRadius: 14, padding: '14px 18px', marginBottom: 18, color: '#e2f8f4' }}>
+                <strong style={{ color: '#5eead4', fontSize: 14 }}>🛡️ 100% Anonymous Community</strong>
+                <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#cbd5e1' }}>
+                  Every person here shares the same path. <strong style={{ color: '#fff' }}>All posts and replies are completely anonymous</strong> — your name is never shown. Share your recovery journey, testify to your wins, encourage others in their struggles, and receive kindness in return. This is a safe space: not for judgment, only for growth.
+                </p>
+              </div>
 
               <form className="community-compose" onSubmit={publishCommunityPost}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <label htmlFor="community-post" style={{ fontWeight: 700, fontSize: 13 }}>Share an anonymous reflection or win</label>
+                  <label htmlFor="community-post" style={{ fontWeight: 700, fontSize: 13 }}>📖 {t('share_testimony')}</label>
                   <select
                     value={newPostCategory}
                     onChange={(e) => setNewPostCategory(e.target.value)}
                     style={{ fontSize: 11, padding: '4px 8px', borderRadius: 8, border: '1px solid var(--line)' }}
                   >
-                    <option value="General">General Reflection</option>
-                    <option value="Milestones">Milestone / Win</option>
-                    <option value="Cravings">Craving &amp; Struggle</option>
-                    <option value="Advice">Advice &amp; Hope</option>
+                    <option value="Recovery Journey &amp; Testimony">Recovery Journey &amp; Testimony</option>
+                    <option value="Milestones &amp; Wins">Milestones &amp; Wins 🏆</option>
+                    <option value="Overcoming Cravings &amp; Struggles">Overcoming Cravings &amp; Struggles 💪</option>
+                    <option value="Mutual Support &amp; Advice">Mutual Support &amp; Advice 🤝</option>
+                    <option value="Hope &amp; Inspiration">Hope &amp; Inspiration ✨</option>
                   </select>
                 </div>
                 <textarea
                   id="community-post"
                   value={newPost}
                   onChange={(e) => setNewPost(e.target.value)}
-                  maxLength="2000"
-                  placeholder="Share a thought, a small victory, or encouragement for someone having a tough day…"
+                  maxLength="3000"
+                  rows={5}
+                  placeholder="Share your recovery journey, a testimony of change, a small victory, words of encouragement for someone having a tough day, or simply how you are feeling today…"
                 />
                 <div>
-                  <small>{newPost.length}/2000 · Posting as Anonymous</small>
+                  <small>{newPost.length}/3000 · 🔒 Posting as Anonymous — your identity is fully protected</small>
                   <button className="new-post" disabled={busy || !newPost.trim()}>
                     <Plus size={16} /> Post Anonymously
                   </button>
@@ -2386,20 +3073,23 @@ export default function App() {
               </form>
 
               <div className="community-filter-bar">
-                {['All', 'General', 'Milestones', 'Cravings', 'Advice'].map((filter) => (
+                {['All', 'Recovery Journey & Testimony', 'Milestones & Wins', 'Overcoming Cravings & Struggles', 'Mutual Support & Advice', 'Hope & Inspiration'].map((filter) => (
                   <button
                     key={filter}
                     className={`filter-chip ${communityFilter === filter ? 'active' : ''}`}
                     onClick={() => setCommunityFilter(filter)}
                   >
-                    {filter}
+                    {filter === 'All' ? 'All' : filter === 'Recovery Journey & Testimony' ? '📖 Journeys' : filter === 'Milestones & Wins' ? '🏆 Wins' : filter === 'Overcoming Cravings & Struggles' ? '💪 Struggles' : filter === 'Mutual Support & Advice' ? '🤝 Support' : '✨ Hope'}
                   </button>
                 ))}
               </div>
 
               {posts
-                .filter((p) => communityFilter === 'All' || (p.category || 'General').toLowerCase() === communityFilter.toLowerCase())
-                .map((post) => (
+                .filter((p) => communityFilter === 'All' || (p.category || 'Recovery Journey & Testimony') === communityFilter)
+                .map((post) => {
+                  const isLong = post.body && post.body.length > 350
+                  const isExpanded = expandedPostId === post.id
+                  return (
                   <article className="community-post-card" key={post.id}>
                     <div className="post-header">
                       <div className="post-author-box">
@@ -2409,10 +3099,20 @@ export default function App() {
                           <span style={{ fontSize: 10.5, color: 'var(--muted)', display: 'block' }}>{new Date(post.created_at).toLocaleString()}</span>
                         </div>
                       </div>
-                      <span className="post-tag">{post.category || 'General'}</span>
+                      <span className="post-tag">{post.category || 'Recovery Journey & Testimony'}</span>
                     </div>
 
-                    <p className="post-body-text">{post.body}</p>
+                    <p className="post-body-text" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
+                      {isLong && !isExpanded ? post.body.slice(0, 350) + '…' : post.body}
+                    </p>
+                    {isLong && (
+                      <button
+                        onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
+                        style={{ background: 'none', border: 'none', color: 'var(--teal)', fontWeight: 700, fontSize: 12.5, cursor: 'pointer', padding: '2px 0 8px' }}
+                      >
+                        {isExpanded ? '▲ Show less' : '▼ Read full testimony'}
+                      </button>
+                    )}
 
                     <div className="post-footer-bar">
                       <div className="post-interactions">
@@ -2477,7 +3177,8 @@ export default function App() {
                       </form>
                     )}
                   </article>
-                ))}
+                  )
+                })}
             </div>
           </section>
         )}
@@ -2979,6 +3680,13 @@ export default function App() {
                     <h3 style={{ margin: 0, font: '700 18px Manrope' }}>Professional Treatment &amp; Recovery Providers</h3>
                     <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>Search certified inpatient clinics, psychiatrists, therapists, and regional support desks.</p>
                   </div>
+                  <button
+                    className="hero-btn-primary"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', fontSize: 12.5, fontWeight: 700 }}
+                    onClick={() => setVolunteerModalOpen(true)}
+                  >
+                    <Plus size={15} /> {t('volunteer_btn')}
+                  </button>
                 </div>
 
                 <div className="provider-search-bar">
@@ -4171,222 +4879,7 @@ export default function App() {
       </main>
 
       {/* SOS EMERGENCY RECOVERY MODAL */}
-      {sosOpen && (
-        <div className="sos-overlay" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setSosOpen(false)}>
-          <section className="sos-hub" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
-            <button className="modal-close" aria-label="Close" onClick={() => setSosOpen(false)}><X size={18} /></button>
-
-            <div className="sos-hub-header">
-              <div className="sos-hub-icon"><LifeBuoy size={30} /></div>
-              <div>
-                <p className="card-label" style={{ color: '#c85a49' }}>IMMEDIATE RECOVERY INTERVENTION</p>
-                <h2 id="sos-modal-title">Take a breath. You are safe.</h2>
-                <p>Cravings feel intense, but they are just biological waves that peak and fade. Let’s get through these 10 minutes together safely.</p>
-              </div>
-            </div>
-
-            <div className="sos-urgent" style={{ marginBottom: 16 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <AlertCircle size={15} color="#c85a49" />
-                <strong style={{ fontSize: 12, color: '#984f41' }}>Medical Emergency &amp; Safety Warning</strong>
-              </div>
-              <p style={{ margin: '4px 0 0', fontSize: 11.5, color: '#825a50' }}>
-                If you suspect an overdose (administer Naloxone/Narcan if available) or have severe physical withdrawal tremors or seizures, call 911/999/112 immediately. RECLAIM cannot contact emergency dispatch for you.
-              </p>
-            </div>
-
-            {profile.why_reclaim && (
-              <div style={{ background: '#f5faf4', border: '1px solid #d4ebd2', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
-                <p className="card-label" style={{ color: 'var(--sage-dark)', margin: '0 0 3px' }}>YOUR PERSONAL ANCHOR MANIFESTO</p>
-                <p style={{ margin: 0, fontStyle: 'italic', fontSize: 13, color: '#314e3e' }}>"{profile.why_reclaim}"</p>
-              </div>
-            )}
-
-            <div className="sos-tabs">
-              <button className={`sos-tab ${sosTab === 'breathing' ? 'active' : ''}`} onClick={() => setSosTab('breathing')}>
-                <Wind size={14} style={{ display: 'inline', marginRight: 4 }} /> Box Breathing
-              </button>
-              <button className={`sos-tab ${sosTab === 'grounding' ? 'active' : ''}`} onClick={() => setSosTab('grounding')}>
-                <Eye size={14} style={{ display: 'inline', marginRight: 4 }} /> 5-4-3-2-1 Grounding
-              </button>
-              <button className={`sos-tab ${sosTab === 'urgesurfing' ? 'active' : ''}`} onClick={() => setSosTab('urgesurfing')}>
-                🌊 Urge Surfing
-              </button>
-              <button className={`sos-tab ${sosTab === 'contacts' ? 'active' : ''}`} onClick={() => setSosTab('contacts')}>
-                <Phone size={14} style={{ display: 'inline', marginRight: 4 }} /> Trusted Contacts ({contacts.length})
-              </button>
-              <button className={`sos-tab ${sosTab === 'hotlines' ? 'active' : ''}`} onClick={() => setSosTab('hotlines')}>
-                🚨 Hotlines
-              </button>
-            </div>
-
-            {sosTab === 'breathing' && (
-              <div className="breathing-tool-container">
-                <div className={`breathing-orb-large ${breathingPhase}`}>
-                  {breathingSeconds}s
-                </div>
-                <div className="breathing-instruction">
-                  {breathingPhase === 'inhale' && 'Inhale gently through your nose…'}
-                  {breathingPhase === 'hold1' && 'Hold gently with lungs full…'}
-                  {breathingPhase === 'exhale' && 'Exhale slowly through your mouth…'}
-                  {breathingPhase === 'hold2' && 'Hold gently with lungs empty…'}
-                </div>
-                <div className="breathing-subtext">
-                  Box breathing activates the vagus nerve and lowers acute physical panic within 2 minutes.
-                </div>
-                <div className="breathing-controls">
-                  <button className="primary" onClick={() => setBreathingRunning(!breathingRunning)}>
-                    {breathingRunning ? 'Pause Exercise' : 'Resume Exercise'}
-                  </button>
-                  <button className="secondary" onClick={() => { setSosTab('grounding') }}>
-                    Next: Sensory Grounding →
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {sosTab === 'grounding' && (
-              <div className="grounding-tool">
-                <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 8px' }}>
-                  Tap each step as you notice it around you to bring your prefrontal cortex back online:
-                </p>
-                {[
-                  { n: 5, label: '5 things you can SEE', desc: 'Look around and name 5 specific objects in your surroundings.' },
-                  { n: 4, label: '4 things you can physically TOUCH', desc: 'Feel the texture of your shirt, the table, your chair, or the floor.' },
-                  { n: 3, label: '3 things you can HEAR', desc: 'Listen carefully to ambient sounds: traffic, clock ticking, humming fan.' },
-                  { n: 2, label: '2 things you can SMELL', desc: 'Notice the air, a cup of coffee, lotion, or clothing.' },
-                  { n: 1, label: '1 thing you can TASTE', desc: 'Sip cold water, notice the taste of mint or your mouth.' },
-                ].map((step, idx) => (
-                  <div
-                    key={step.n}
-                    className={`grounding-step ${groundingState[idx] ? 'done' : ''}`}
-                    onClick={() => {
-                      const updated = [...groundingState]
-                      updated[idx] = !updated[idx]
-                      setGroundingState(updated)
-                    }}
-                  >
-                    <div className="grounding-num">{groundingState[idx] ? '✓' : step.n}</div>
-                    <div>
-                      <strong>{step.label}</strong>
-                      <small>{step.desc}</small>
-                    </div>
-                  </div>
-                ))}
-                {groundingState.every(Boolean) && (
-                  <div style={{ padding: 12, background: '#edf7ee', borderRadius: 10, textAlign: 'center', fontSize: 13, fontWeight: 700, color: 'var(--sage-dark)', marginTop: 8 }}>
-                    ✨ You completed all 5 grounding steps! Notice how your nervous system has slowed down.
-                  </div>
-                )}
-              </div>
-            )}
-
-            {sosTab === 'urgesurfing' && (
-              <div className="urge-surfing-box">
-                <h3 style={{ margin: 0, fontSize: 17, color: '#693226' }}>The 5-Minute Urge Wave</h3>
-                <p style={{ margin: 0, fontSize: 12.5, color: '#855348', lineHeight: 1.55 }}>
-                  Research shows that acute cravings resemble ocean waves: they crest within 5 to 10 minutes and then naturally decline if not reinforced. Commit to riding this timer without taking any impulsive action.
-                </p>
-                <div className="wave-timer">
-                  <strong>{Math.floor(urgeSeconds / 60)}:{(urgeSeconds % 60).toString().padStart(2, '0')}</strong>
-                  <span>remaining on this wave</span>
-                </div>
-                <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-                  <button
-                    className="checkin-button"
-                    style={{ width: 'auto', padding: '0 20px', background: '#c85a49' }}
-                    onClick={() => setUrgeTimerRunning(!urgeTimerRunning)}
-                  >
-                    {urgeTimerRunning ? 'Pause Wave Timer' : 'Start 5-Minute Wave Timer'}
-                  </button>
-                  <button
-                    style={{ border: '1px solid var(--line)', background: '#fff', borderRadius: 8, padding: '0 14px', fontSize: 12, cursor: 'pointer' }}
-                    onClick={() => { setUrgeSeconds(300); setUrgeTimerRunning(false) }}
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {sosTab === 'contacts' && (
-              <div className="sos-contact-list">
-                {contacts.length ? (
-                  contacts.map((c) => (
-                    <div key={c.id} className="sos-contact-item">
-                      <div>
-                        <strong>{c.name}</strong>
-                        <small>{c.relation || 'Trusted Ally'}{c.phone ? ` · ${c.phone}` : ''}</small>
-                      </div>
-                      <div className="sos-contact-actions">
-                        <button className="sos-btn-sms" onClick={() => sendPrecomposedSMS(c)}>
-                          <Send size={12} /> Send SOS SMS
-                        </button>
-                        {c.phone && (
-                          <a href={`tel:${c.phone}`} className="sos-btn-call">
-                            <Phone size={12} /> Call
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="empty-state">
-                    You haven’t added trusted contacts yet. You can add a sponsor, friend, or partner in the <strong>Support</strong> section.
-                  </div>
-                )}
-              </div>
-            )}
-
-            {sosTab === 'hotlines' && (
-              <div className="hotlines-grid">
-                <div className="hotline-item">
-                  <div>
-                    <strong>National Emergency (Zimbabwe)</strong>
-                    <small>999 (Police) · 994 (Ambulance) · 24/7 immediate emergency response.</small>
-                  </div>
-                  <a href="tel:999" className="hotline-call"><Phone size={13} /> Call 999</a>
-                </div>
-                <div className="hotline-item">
-                  <div>
-                    <strong>Friendship Bench Zimbabwe</strong>
-                    <small>+263 77 950 0000 · Evidence-based community counseling &amp; WhatsApp.</small>
-                  </div>
-                  <a href="tel:+263779500000" className="hotline-call"><Phone size={13} /> +263 77 950 0000</a>
-                </div>
-                <div className="hotline-item">
-                  <div>
-                    <strong>Parirenyatwa Mental Health Annex (Harare)</strong>
-                    <small>+263 242 701555 · Specialist psychiatric care &amp; detox support.</small>
-                  </div>
-                  <a href="tel:+263242701555" className="hotline-call"><Phone size={13} /> +263 242 701555</a>
-                </div>
-                <div className="hotline-item">
-                  <div>
-                    <strong>Ingutsheni Central Hospital (Bulawayo)</strong>
-                    <small>+263 292 230111 · 24/7 psychiatric emergency services.</small>
-                  </div>
-                  <a href="tel:+263292230111" className="hotline-call"><Phone size={13} /> +263 292 230111</a>
-                </div>
-                <div className="hotline-item">
-                  <div>
-                    <strong>Musasa Project Crisis Helpline</strong>
-                    <small>08080074 (Toll-free in Zimbabwe) · Confidential crisis &amp; trauma counseling.</small>
-                  </div>
-                  <a href="tel:08080074" className="hotline-call"><Phone size={13} /> 08080074</a>
-                </div>
-                <div className="hotline-item">
-                  <div>
-                    <strong>Childline Zimbabwe Helpline</strong>
-                    <small>116 (Toll-free) · 24/7 youth and family emotional support line.</small>
-                  </div>
-                  <a href="tel:116" className="hotline-call"><Phone size={13} /> Call 116</a>
-                </div>
-              </div>
-            )}
-          </section>
-        </div>
-      )}
+      {renderSOSModal()}
 
       {/* COMPASSIONATE SETBACK MODAL */}
       {setbackModalOpen && (
@@ -4770,6 +5263,10 @@ export default function App() {
           <span>More</span>
         </button>
       </nav>
+
+      {/* Shared Modals for App */}
+      {renderVolunteerModal()}
+      {renderMotivationalModal()}
     </div>
   )
 }

@@ -1,0 +1,211 @@
+# RECLAIM — Production Deployment & DevOps Architecture
+
+## 1. Deployment Topology
+RECLAIM is architected for zero-downtime, containerized deployment using Docker, Docker Compose, Nginx reverse proxy, and PostgreSQL.
+
+```
+                    Internet (HTTPS 443)
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │  Nginx Gateway   │
+                    │  TLS Termination │
+                    └────────┬─────────┘
+                             │
+             ┌───────────────┴───────────────┐
+             ▼                               ▼
+    ┌─────────────────┐             ┌─────────────────┐
+    │  Frontend Web   │             │  FastAPI Server │
+    │  (Static/Vite)  │             │  (Port 8000)    │
+    └─────────────────┘             └────────┬────────┘
+                                             │
+                                             ▼
+                                    ┌─────────────────┐
+                                    │ PostgreSQL 16   │
+                                    │ Primary Cluster │
+                                    └─────────────────┘
+```
+
+---
+
+## 2. Docker Compose Configuration (`docker-compose.yml`)
+
+```yaml
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: reclaim_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: reclaim_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secure_recovery_password_2026}
+      POSTGRES_DB: reclaim_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - reclaim_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reclaim_admin -d reclaim_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    container_name: reclaim_api
+    restart: always
+    environment:
+      DATABASE_URL: postgresql+asyncpg://reclaim_admin:${DB_PASSWORD:-secure_recovery_password_2026}@db:5432/reclaim_db
+      SECRET_KEY: ${SECRET_KEY}
+      ENVIRONMENT: production
+      PORT: 8000
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - reclaim_net
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    container_name: reclaim_web
+    restart: always
+    networks:
+      - reclaim_net
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:alpine
+    container_name: reclaim_gateway
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - reclaim_net
+
+volumes:
+  pgdata:
+
+networks:
+  reclaim_net:
+    driver: bridge
+```
+
+---
+
+## 3. Nginx Reverse Proxy Configuration (`nginx.conf`)
+
+```nginx
+events { worker_connections 1024; }
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+    sendfile      on;
+    keepalive_timeout 65;
+
+    # Rate limiting zone for auth endpoints
+    limit_req_zone $binary_remote_addr zone=auth_limit:10m rate=5r/m;
+    limit_req_zone $binary_remote_addr zone=api_limit:10m rate=30r/s;
+
+    server {
+        listen 80;
+        server_name reclaim.yourdomain.com;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl http2;
+        server_name reclaim.yourdomain.com;
+
+        ssl_certificate /etc/letsencrypt/live/reclaim.yourdomain.com/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/reclaim.yourdomain.com/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ciphers HIGH:!aNULL:!MD5;
+
+        # Security Headers
+        add_header X-Frame-Options "DENY" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "no-referrer-when-downgrade" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+        # API Proxy
+        location /api/ {
+            limit_req zone=api_limit burst=20 nodelay;
+            proxy_pass http://backend:8000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        # Auth Rate Limiting
+        location /api/v1/auth/login {
+            limit_req zone=auth_limit burst=3 nodelay;
+            proxy_pass http://backend:8000;
+        }
+
+        # Static Frontend & PWA
+        location / {
+            proxy_pass http://frontend:80;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }
+}
+```
+
+---
+
+## 4. Environment Variables Specification (`.env.example`)
+
+```ini
+# Application Core
+ENVIRONMENT=production
+DEBUG=false
+APP_NAME=RECLAIM
+APP_URL=https://reclaim.yourdomain.com
+
+# Database Connection
+# PostgreSQL for production, or SQLite fallback for local quick-start:
+DATABASE_URL=postgresql://reclaim_admin:secure_password@localhost:5432/reclaim_db
+
+# Security & Sessions
+SECRET_KEY=generate_with_openssl_rand_hex_32
+TOKEN_EXPIRE_DAYS=30
+
+# External AI Service (Optional - system includes built-in offline recovery engine)
+AI_PROVIDER=built-in # or openai, anthropic, groq, ollama
+AI_API_KEY=your_api_key_here
+AI_MODEL_NAME=default
+```
+
+---
+
+## 5. Local Development Execution Guide
+1. **Backend:**
+   ```bash
+   python -m uvicorn backend:app --host 127.0.0.1 --port 8000 --reload
+   ```
+2. **Frontend:**
+   ```bash
+   npm run dev
+   ```
+3. Open `http://127.0.0.1:5173` in your browser.

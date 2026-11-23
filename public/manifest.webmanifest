@@ -1,0 +1,17 @@
+{
+  "name": "RECLAIM — Recovery Companion",
+  "short_name": "RECLAIM",
+  "description": "A private, supportive space for your recovery journey.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#101b2d",
+  "icons": [
+    {
+      "src": "/reclaim.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

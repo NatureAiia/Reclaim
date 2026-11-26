@@ -9,267 +9,18 @@ import {
 } from 'lucide-react'
 import { api } from './api'
 import './reclaim.css'
-
-// =========================================================================
-// MULTILINGUAL SUPPORT — Shona (sn), Ndebele (nd), Zulu (zu), English (en)
-// =========================================================================
-const TRANSLATIONS = {
-  en: {
-    // Nav / Auth
-    sign_in: 'Sign In',
-    start_recovery: 'Start Recovery',
-    enter_dashboard: 'Enter Dashboard',
-    // Hero
-    hero_badge: 'A Safe Space for Healing',
-    hero_title_1: 'You are more than your',
-    hero_title_2: 'addiction.',
-    hero_subtitle: 'A serious, privacy-first, AI-assisted recovery ecosystem designed to help you regain control, manage cravings without judgment, and rebuild a purposeful life.',
-    hero_cta_start: 'Start Your Free Recovery',
-    hero_cta_sos: 'Test Craving SOS Live',
-    // Check-in
-    checkin_title: "Today's Recovery Check-in",
-    checkin_label: "How are you feeling right now?",
-    checkin_subtext: "No judgment — just honesty",
-    craving_level: "Craving Intensity",
-    stress_level: "Stress Level",
-    sleep_quality: "Sleep Quality",
-    save_checkin: "Save Today's Check-in",
-    // SOS
-    sos_title: 'Emergency SOS',
-    sos_subtitle: 'You are not alone. Help is real and within reach.',
-    // Crisis footer
-    crisis_footer: 'If in immediate danger, call 999 (Police/Emergency) or 994 (Ambulance) or visit your nearest hospital.',
-    // General
-    loading: 'Loading your recovery data…',
-    // Language picker label
-    language: 'Language',
-    // Days sober
-    days_sober: 'Days Sober',
-    keep_going: 'Keep Going',
-    // Onboarding
-    onboard_welcome: 'Welcome to RECLAIM',
-    onboard_subtitle: 'Your journey. Your recovery. Your life.',
-    // Support nav labels
-    nav_home: 'Home',
-    nav_craving: 'Craving Tracker',
-    nav_framework: 'My Framework',
-    nav_ai: 'AI Companion',
-    nav_progress: 'My Progress',
-    nav_community: 'Community',
-    nav_journal: 'Journal',
-    nav_learning: 'Learning',
-    nav_life: 'My Life',
-    nav_family: 'Family Support',
-    nav_workplace: 'Workplace',
-    nav_support: 'Support',
-    nav_privacy: 'Privacy',
-    nav_sos: 'SOS',
-    // Motivational quote modal
-    quote_badge: 'DAILY ARMOR • STRICT ANTI-ADDICTION CONVICTION',
-    quote_title: 'Interrupt the Cycle • Stand Resolute',
-    quote_pledge: 'I Choose Recovery Today • Stand Strong',
-    quote_next: 'Next Conviction →',
-    // Volunteer / Provider profile
-    volunteer_btn: '+ Volunteer / Register Support Profile',
-    volunteer_title: 'Register as Volunteer Supporter or Care Provider',
-    volunteer_desc: 'Are you a counselor, peer volunteer, doctor, or organization? Join our verified Zimbabwe support network.',
-    submit_profile: 'Submit Support Profile',
-    // Community
-    community_title: 'Anonymous Community Sanctuary',
-    community_safety: 'Safe peer sanctuary: Everyone here shares the recovery path. All posts and comments are 100% Anonymous. Your real identity is never exposed. Celebrate milestones and share life-changing testimonies.',
-    share_testimony: 'Share Your Recovery Journey, Testimony, or Daily Victory',
-    post_anonymously: 'Post Anonymously',
-    cat_all: 'All Posts',
-    cat_testimony: '🌟 Journeys & Testimonies',
-    cat_milestones: '🏆 Milestones & Wins',
-    cat_cravings: '🛡️ Overcoming Cravings',
-    cat_support: '🤝 Mutual Support',
-  },
-  sn: {
-    // Shona (chiShona)
-    sign_in: 'Pinda',
-    start_recovery: 'Tanga Kupora',
-    enter_dashboard: 'Pinda Dashboard',
-    hero_badge: 'Nzvimbo Yakachengeteka Yokupora',
-    hero_title_1: 'Uri kupfuura',
-    hero_title_2: 'urwere hwako.',
-    hero_subtitle: 'Nzvimbo isingakuparadziri, ine AI, yakagadzirirwa kukubatsira kuzara simba, kubata kuchiva pasina kutonga, uye kuvaka upenyu hwakakwana.',
-    hero_cta_start: 'Tanga Kupora Mahara',
-    hero_cta_sos: 'Edza SOS Yekuchiva',
-    checkin_title: 'Ongororo yeZuva reKupora',
-    checkin_label: 'Uri kunzwa sei pari zvino?',
-    checkin_subtext: 'Pasina kutonga — chokwadi chete',
-    craving_level: 'Mwero weKuchiva',
-    stress_level: 'Kushushikana Kwepfungwa',
-    sleep_quality: 'Kurara Zvakanaka',
-    save_checkin: 'Chengetedza Ongororo yeNhasi',
-    sos_title: 'SOS Yekupfirikidza',
-    sos_subtitle: 'Hausi wega. Rubatsiro rwuripo uye ruri pedyo newe.',
-    crisis_footer: 'Kana uri pangozi, daidza 999 (Mapurisa/Zviitiko) kana 994 (Ambulance) kana enda kuchipatara chepedyo.',
-    loading: 'Kutakura dhata rako rekupora…',
-    language: 'Mutauro',
-    days_sober: 'Mazuva Asina Doro/Zvinodhaka',
-    keep_going: 'Ramba Uchiendera',
-    onboard_welcome: 'Wamukirwa kuRECLAIM',
-    onboard_subtitle: 'Rwendo rwako. Kupora kwako. Upenyu hwako.',
-    nav_home: 'Kumba',
-    nav_craving: 'Kutevera Kuchiva',
-    nav_framework: 'Nzira Yangu',
-    nav_ai: 'Shamwari ye-AI',
-    nav_progress: 'Kufambira Kwangu',
-    nav_community: 'Musha',
-    nav_journal: 'Bhuku Remazuva',
-    nav_learning: 'Kudzidza',
-    nav_life: 'Upenyu Hwangu',
-    nav_family: 'Rubatsiro rweMhuri',
-    nav_workplace: 'Pabasa',
-    nav_support: 'Rubatsiro',
-    nav_privacy: 'Kuchengeteka',
-    nav_sos: 'SOS',
-    quote_badge: 'NHODZI YEZUVA • KURAMBA KUPINDWA MUROPA',
-    quote_title: 'Misa Denderedzwa • Mira Zvakasimba',
-    quote_pledge: 'Ndinosarudza Kupora Nhasi • Mira Zvakasimba',
-    quote_next: 'Chirevo Chinotevera →',
-    volunteer_btn: '+ Zvipire / Nyoresa Mubatsiri',
-    volunteer_title: 'Nyoresa seMubatsiri weKuzvipira kana Chiremba',
-    volunteer_desc: 'Uri mupi wemazano, mukoti, kana sangano? Batana netiweki yerubatsiro muZimbabwe.',
-    submit_profile: 'Tumira Nhoroondo yeRubatsiro',
-    community_title: 'Musha weChakavanzika weKupora',
-    community_safety: 'Musha wakachengeteka: Vose vari pano vari murwendo rwekupora. Zvese zvinotumirwa zvakavanzika 100%. Zita rako harina kumbobvira raburitswa. Goverana zvipupuriro nezvakakunda.',
-    share_testimony: 'Goverana Rwendo Rwako, Chipupuriro kana Kukunda Kwenhasi',
-    post_anonymously: 'Tumira Zvakavanzika',
-    cat_all: 'Zvese Zvakanyorwa',
-    cat_testimony: '🌟 Nzendo neZvipupuriro',
-    cat_milestones: '🏆 Kukunda Kwemazuva',
-    cat_cravings: '🛡️ Kukunda Kuchiva',
-    cat_support: '🤝 Rubatsiro rweVamwe',
-  },
-  nd: {
-    // Ndebele (isiNdebele)
-    sign_in: 'Ngena',
-    start_recovery: 'Qala Ukuphola',
-    enter_dashboard: 'Ngena Dashboard',
-    hero_badge: 'Indawo Ephephile Yokulapa',
-    hero_title_1: 'Ungaphezu',
-    hero_title_2: 'kwethambo lakho.',
-    hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokulahlwa, nokwakha impilo enenjongo.',
-    hero_cta_start: 'Qala Ukuphola Kwamahhala',
-    hero_cta_sos: 'Linga SOS Yokulangazelela',
-    checkin_title: 'Ukuzihlola Kwansuku Zonke Kokuphola',
-    checkin_label: 'Uzwa kanjani njengamanje?',
-    checkin_subtext: 'Ngaphandle kokugxeka — iqiniso nje',
-    craving_level: 'Izinga Leminyanzo',
-    stress_level: 'Ukukhathazeka Kwengqondo',
-    sleep_quality: 'Ukulala Kuhle',
-    save_checkin: 'Londoloza Ukuzihlola Kwalamuhla',
-    sos_title: 'SOS Yesimo Esingelamhlebi',
-    sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze nawe.',
-    crisis_footer: 'Uma usengozini, biza 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
-    loading: 'Ilayisha idatha yakho yokulapa…',
-    language: 'Ulimi',
-    days_sober: 'Izinsuku Zingenadakamizwa',
-    keep_going: 'Qhubeka',
-    onboard_welcome: 'Wamukelwa kuRECLAIM',
-    onboard_subtitle: 'Uhambo lwakho. Ukuphola kwakho. Impilo yakho.',
-    nav_home: 'Ekhaya',
-    nav_craving: 'Ukulandelela Iminyanzo',
-    nav_framework: 'Indlela Yami',
-    nav_ai: 'Umngane we-AI',
-    nav_progress: 'Inqubekela Phambili Yami',
-    nav_community: 'Umphakathi',
-    nav_journal: 'Incwadi Yansuku Zonke',
-    nav_learning: 'Ukufunda',
-    nav_life: 'Impilo Yami',
-    nav_family: 'Usizo Lomndeni',
-    nav_workplace: 'Emsebenzini',
-    nav_support: 'Usizo',
-    nav_privacy: 'Ukuphepha',
-    nav_sos: 'SOS',
-    quote_badge: 'ISIVIKELO SOSUKU • UKUNQOBA IZIDAKAMIZWA',
-    quote_title: 'Nquma Isiyingi • Yima Uqinile',
-    quote_pledge: 'Ngikhetha Ukuphola Lamuhla • Yima Uqinile',
-    quote_next: 'Ivesi Elilandelayo →',
-    volunteer_btn: '+ Zinikele / Bhalisa Umsizi',
-    volunteer_title: 'Bhalisa Njengomsizi Wokuzinikela Kumbe Umeluleki',
-    volunteer_desc: 'Ungumeluleki, umelaphi kumbe inhlangano? Joyina inethiwekhi yosizo eZimbabwe.',
-    submit_profile: 'Thumela Iphrofayili Yosizo',
-    community_title: 'Indawo Yomphakathi Engaziwa',
-    community_safety: 'Indawo ephephile: Wonke umuntu lapha usohambweni lokuphola. Konke okubhaliwe kuyimfihlo 100%. Igama lakho alisoze lavezwa. Yabelana ngobufakazi lokunqoba.',
-    share_testimony: 'Yabelana Ngohambo Lwakho, Ubufakazi kumbe Ukunqoba Kwalamuhla',
-    post_anonymously: 'Thumela Ngokungaziwa',
-    cat_all: 'Konke Okubhaliwe',
-    cat_testimony: '🌟 Uhambo Lobufakazi',
-    cat_milestones: '🏆 Ukunqoba Kwamalanga',
-    cat_cravings: '🛡️ Ukunqoba Iminyanzo',
-    cat_support: '🤝 Usizo Lokusekelana',
-  },
-  zu: {
-    // Zulu (isiZulu)
-    sign_in: 'Ngena',
-    start_recovery: 'Qala Ukululama',
-    enter_dashboard: 'Ngena Ku-Dashboard',
-    hero_badge: 'Indawo Ephephile Yokululama',
-    hero_title_1: 'Ungaphezu',
-    hero_title_2: 'kokuxhomeka kwakho.',
-    hero_subtitle: 'Indawo engakujezisi, enayo AI, eyenziwe ukukusiza ukuphola, ukulawula iminyanzo ngaphandle kokugxekwa, nokwakha impilo enenjongo.',
-    hero_cta_start: 'Qala Ukululama Kwamahhala',
-    hero_cta_sos: 'Linga i-SOS Yokulangazelela',
-    checkin_title: 'Ukuzihlola Kwansuku Zonke Kokululama',
-    checkin_label: 'Uzwa kanjani manje?',
-    checkin_subtext: 'Ngaphandle kokugxeka — iqiniso kuphela',
-    craving_level: 'Izinga Lokulangazelela',
-    stress_level: 'Ukucindezeleka Kwengqondo',
-    sleep_quality: 'Ikhwalithi Yokulala',
-    save_checkin: 'Gcina Ukuzihlola Kwanamuhla',
-    sos_title: 'I-SOS Yesimo Esingelamhlebi',
-    sos_subtitle: 'Awuphela wedwa. Usizo lukhona futhi luseduze.',
-    crisis_footer: 'Uma usengozini, shayela 999 (Amaphoyisa/Izimo) noma 994 (Ambulensi) noma hamba esibhedlela esiseduze.',
-    loading: 'Ilayisha idatha yakho yokululama…',
-    language: 'Ulimi',
-    days_sober: 'Izinsuku Zingenadakamizwa',
-    keep_going: 'Qhubeka Phambili',
-    onboard_welcome: 'Wamukelwa kuRECLAIM',
-    onboard_subtitle: 'Uhambo lwakho. Ukululama kwakho. Impilo yakho.',
-    nav_home: 'Ekhaya',
-    nav_craving: 'Ukulandelela Iminyanzo',
-    nav_framework: 'Indlela Yami',
-    nav_ai: 'Umngane we-AI',
-    nav_progress: 'Inqubekela Phambili Yami',
-    nav_community: 'Umphakathi',
-    nav_journal: 'Incwadi Yansuku Zonke',
-    nav_learning: 'Ukufunda',
-    nav_life: 'Impilo Yami',
-    nav_family: 'Usizo Lomndeni',
-    nav_workplace: 'Emsebenzini',
-    nav_support: 'Usizo',
-    nav_privacy: 'Ukuphepha',
-    nav_sos: 'SOS',
-    quote_badge: 'ISIVIKELO SOSUKU • UKUNQOBA IZIDAKAMIZWA',
-    quote_title: 'Nqamula Umjikelezo • Yima Uqine',
-    quote_pledge: 'Ngikhetha Ukululama Namuhla • Yima Uqine',
-    quote_next: 'Ivesi Elilandelayo →',
-    volunteer_btn: '+ Zinikele / Bhalisa Umsizi',
-    volunteer_title: 'Bhalisa Njengomsizi Wokuzinikela Noma Umeluleki',
-    volunteer_desc: 'Ungumeluleki, umelaphi noma inhlangano? Joyina inethiwekhi yosizo eZimbabwe.',
-    submit_profile: 'Thumela Iphrofayili Yosizo',
-    community_title: 'Indawo Yomphakathi Engaziwa',
-    community_safety: 'Indawo ephephile: Wonke umuntu lapha usohambweni lokululama. Konke okuthunyelwe kuyimfihlo 100%. Igama lakho alisoze lavezwa. Yabelana ngobufakazi nokunqoba.',
-    share_testimony: 'Yabelana Ngohambo Lwakho, Ubufakazi noma Ukunqoba Kwanamuhla',
-    post_anonymously: 'Thumela Ngokungaziwa',
-    cat_all: 'Konke Okuthunyelwe',
-    cat_testimony: '🌟 Uhambo Nobufakazi',
-    cat_milestones: '🏆 Ukunqoba Kwamalanga',
-    cat_cravings: '🛡️ Ukunqoba Ukulangazelela',
-    cat_support: '🤝 Usizo Lokwesekana',
-  },
-}
-
-const LANG_OPTIONS = [
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'sn', label: 'chiShona', flag: '🇿🇼' },
-  { code: 'nd', label: 'isiNdebele', flag: '🇿🇼' },
-  { code: 'zu', label: 'isiZulu', flag: '🇿🇦' },
-]
+import {
+  TRANSLATIONS,
+  LANG_OPTIONS,
+  PILLARS_BY_LANG,
+  FAQ_BY_LANG,
+  MILESTONES_BY_LANG,
+  AI_MODES_BY_LANG,
+  PUBLIC_PAGES_LIST,
+  HOW_IT_WORKS_BY_LANG,
+  FEATURES_BY_LANG,
+  ADDICTION_CATEGORIES_BY_LANG,
+} from './translations'
 
 // =========================================================================
 // ANTI-ADDICTION CONVICTION QUOTES (shown as modal on every login)
@@ -306,32 +57,20 @@ const ANTI_ADDICTION_QUOTES = [
 ]
 
 const navItems = [
-  { label: 'Home', icon: Home },
-  { label: 'Craving Tracker', icon: Flame },
-  { label: 'My Framework', icon: Target },
-  { label: 'AI Companion', icon: MessageCircle },
-  { label: 'My Progress', icon: ChartNoAxesCombined },
-  { label: 'Community', icon: Users },
-  { label: 'Journal', icon: BookOpen },
-  { label: 'Learning', icon: BookOpen },
-  { label: 'My Life', icon: Compass },
-  { label: 'Family Support', icon: Heart },
-  { label: 'Workplace', icon: Globe },
-  { label: 'Support', icon: ShieldCheck },
-  { label: 'Privacy', icon: Settings },
-  { label: 'SOS', icon: LifeBuoy },
-]
-
-const MILESTONES = [
-  { days: 1, label: 'First Day', desc: 'The brave first step of freedom', icon: '🌱' },
-  { days: 3, label: '72 Hours', desc: 'Overcoming the acute physical storm', icon: '🔥' },
-  { days: 7, label: '1 Week', desc: 'One full week of renewed clarity', icon: '✨' },
-  { days: 14, label: '2 Weeks', desc: 'New neural routines forming', icon: '🌿' },
-  { days: 30, label: '1 Month', desc: 'Dopamine reward circuits resetting', icon: '🏆' },
-  { days: 60, label: '60 Days', desc: 'Resilience and emotional grounding', icon: '💎' },
-  { days: 90, label: '90 Days', desc: 'A solidified sober foundation', icon: '🛡️' },
-  { days: 180, label: '6 Months', desc: 'Deep transformation and self-trust', icon: '🦅' },
-  { days: 365, label: '1 Year', desc: 'A completely reclaimed life', icon: '👑' },
+  { id: 'Home', labelKey: 'nav_home', label: 'Home', icon: Home },
+  { id: 'Craving Tracker', labelKey: 'nav_craving', label: 'Craving Tracker', icon: Flame },
+  { id: 'My Framework', labelKey: 'nav_framework', label: 'My Framework', icon: Target },
+  { id: 'AI Companion', labelKey: 'nav_ai', label: 'AI Companion', icon: MessageCircle },
+  { id: 'My Progress', labelKey: 'nav_progress', label: 'My Progress', icon: ChartNoAxesCombined },
+  { id: 'Community', labelKey: 'nav_community', label: 'Community', icon: Users },
+  { id: 'Journal', labelKey: 'nav_journal', label: 'Journal', icon: BookOpen },
+  { id: 'Learning', labelKey: 'nav_learning', label: 'Learning', icon: BookOpen },
+  { id: 'My Life', labelKey: 'nav_life', label: 'My Life', icon: Compass },
+  { id: 'Family Support', labelKey: 'nav_family', label: 'Family Support', icon: Heart },
+  { id: 'Workplace', labelKey: 'nav_workplace', label: 'Workplace', icon: Globe },
+  { id: 'Support', labelKey: 'nav_support', label: 'Support', icon: ShieldCheck },
+  { id: 'Privacy', labelKey: 'nav_privacy', label: 'Privacy', icon: Settings },
+  { id: 'SOS', labelKey: 'nav_sos', label: 'SOS', icon: LifeBuoy },
 ]
 
 const LEARNING_MODULES = [
@@ -457,37 +196,24 @@ const LEARNING_MODULES = [
   }
 ]
 
-const AI_MODES = [
-  { id: 'craving', label: 'Craving Support', icon: '🌊', desc: 'Urge surfing & immediate de-escalation' },
-  { id: 'daily', label: 'Daily Companion', icon: '☀️', desc: 'Warm everyday check-in & listening' },
-  { id: 'coach', label: 'Recovery Coach', icon: '🎯', desc: 'CBT reframing & structured goal steps' },
-  { id: 'journal', label: 'Journal Companion', icon: '📖', desc: 'Reflective prompts & emotional processing' },
-  { id: 'learning', label: 'Learning Companion', icon: '💡', desc: 'Neuroscience & addiction science' },
-  { id: 'relapse', label: 'Relapse Support', icon: '🛡️', desc: 'Compassionate post-setback safety reset' },
-]
+const PILLAR_ICONS = [Flame, Heart, Users, BookOpen, Compass, LifeBuoy]
 
-const PILLARS = [
-  { title: 'Recovery', desc: 'Track progress, manage cravings with science-backed tools, and follow personalized recovery plans.', icon: Flame },
-  { title: 'Mind', desc: 'Daily emotional awareness, non-judgmental check-ins, and 24/7 AI-assisted supportive reflection.', icon: Heart },
-  { title: 'Connection', desc: 'Trusted support circles, anonymous peer discussions, and verified clinical resource directories.', icon: Users },
-  { title: 'Education', desc: 'Evidence-based courses explaining addiction neurobiology, triggers, and DBT/CBT coping skills.', icon: BookOpen },
-  { title: 'Purpose', desc: 'Rebuilding routines, habit streaks, financial recovery, career, and personal vision statements.', icon: Compass },
-  { title: 'Support', desc: '1-tap Craving SOS, crisis de-escalation, professional directory, and harm reduction safety.', icon: LifeBuoy },
-]
-
-const FAQ_ITEMS = [
-  { q: 'Is RECLAIM a substitute for medical detoxification or psychiatric care?', a: 'No. RECLAIM is a psychoeducational and habit-rebuilding companion. It does not provide medical detox supervision, prescriptions, or emergency dispatch. Withdrawal from heavy alcohol or sedatives can be medically dangerous; always seek qualified clinical evaluation.' },
-  { q: 'Who can see my private journals and AI conversations?', a: 'Only you. Records are strictly isolated to your account ID. We do not sell data, share with employers or insurance, or display your identity to contacts or administrators.' },
-  { q: 'How does the Craving SOS button work?', a: 'Pressing SOS launches an immediate calming hub: Box Breathing with synchronized timers, 5-4-3-2-1 sensory grounding checkpoints, a 5-minute Urge Surfing timer, and 1-tap pre-composed SOS messages for your trusted contacts.' },
-  { q: 'What happens if I experience a setback or slip?', a: 'RECLAIM never punishes or shames you. A setback is treated as data pointing to an unaddressed vulnerability. You can log it compassionately, preserve your past milestones, and resume your recovery plan.' },
-  { q: 'Is the platform accessible on low-cost devices and slow networks?', a: 'Yes. RECLAIM is engineered as an ultra-fast, lightweight Progressive Web App (PWA) with minimal payload size, zero heavy bloat, and offline caching for static guides.' },
-]
-
-const currentDateLabel = () => new Intl.DateTimeFormat(undefined, {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-}).format(new Date()).toUpperCase()
+const currentDateLabel = (langCode = 'en') => {
+  const localeMap = { en: 'en-ZW', sn: 'sn-ZW', nd: 'nd-ZW', zu: 'zu-ZA' }
+  try {
+    return new Intl.DateTimeFormat(localeMap[langCode] || 'en-ZW', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+    }).format(new Date()).toUpperCase()
+  } catch {
+    return new Intl.DateTimeFormat('en-ZW', {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+    }).format(new Date()).toUpperCase()
+  }
+}
 
 const calculateDays = (dateStr) => {
   if (!dateStr) return null
@@ -500,8 +226,16 @@ const calculateDays = (dateStr) => {
 export default function App() {
   // ── Language / i18n ─────────────────────────────────────────────────────
   const [lang, setLang] = useState(() => localStorage.getItem('rcl_lang') || 'en')
-  const t = (key) => TRANSLATIONS[lang]?.[key] ?? TRANSLATIONS.en[key] ?? key
+  const t = (key, fallback) => TRANSLATIONS[lang]?.[key] ?? TRANSLATIONS.en[key] ?? fallback ?? key
   const switchLang = (code) => { setLang(code); localStorage.setItem('rcl_lang', code) }
+
+  const pillars = (PILLARS_BY_LANG[lang] || PILLARS_BY_LANG.en).map((p, idx) => ({ ...p, icon: PILLAR_ICONS[idx] || Flame }))
+  const faqItems = FAQ_BY_LANG[lang] || FAQ_BY_LANG.en
+  const milestones = MILESTONES_BY_LANG[lang] || MILESTONES_BY_LANG.en
+  const aiModes = AI_MODES_BY_LANG[lang] || AI_MODES_BY_LANG.en
+  const howItWorks = HOW_IT_WORKS_BY_LANG[lang] || HOW_IT_WORKS_BY_LANG.en
+  const featuresList = FEATURES_BY_LANG[lang] || FEATURES_BY_LANG.en
+  const addictionCategories = ADDICTION_CATEGORIES_BY_LANG[lang] || ADDICTION_CATEGORIES_BY_LANG.en
 
   const [user, setUser] = useState(null)
   const [authReady, setAuthReady] = useState(false)
@@ -1096,7 +830,7 @@ export default function App() {
   const recoveryDays = calculateDays(profile.recovery_start)
   const moneySaved = recoveryDays !== null ? (recoveryDays * (profile.daily_cost || 0)).toFixed(2) : 0
   const hoursReclaimed = recoveryDays !== null ? (recoveryDays * (profile.daily_hours || 0)).toFixed(1) : 0
-  const nextMilestone = recoveryDays === null ? null : MILESTONES.find((m) => m.days > recoveryDays) || null
+  const nextMilestone = recoveryDays === null ? null : milestones.find((m) => m.days > recoveryDays) || null
   const daysToNextMilestone = nextMilestone && recoveryDays !== null ? nextMilestone.days - recoveryDays : null
   const todayCheckin = checkins.find((c) => new Date(c.created_at).toDateString() === new Date().toDateString())
 
@@ -1329,17 +1063,17 @@ export default function App() {
           </p>
           <form onSubmit={submitVolunteerProfile} style={{ display: 'grid', gap: 12 }}>
             <label>
-              Full Name / Organization
+              {t('volunteer_name')}
               <input
                 required
                 maxLength="120"
                 value={volunteerForm.name}
                 onChange={(e) => setVolunteerForm({ ...volunteerForm, name: e.target.value })}
-                placeholder="e.g. Dr. T. Moyo / Zimbabwe Hope Fellowship"
+                placeholder={t('volunteer_name_placeholder')}
               />
             </label>
             <label>
-              Category / Role
+              {t('volunteer_category')}
               <select
                 value={volunteerForm.category}
                 onChange={(e) => setVolunteerForm({ ...volunteerForm, category: e.target.value })}
@@ -1355,17 +1089,17 @@ export default function App() {
               </select>
             </label>
             <label>
-              Location (City, Province, Zimbabwe)
+              {t('volunteer_location')}
               <input
                 required
                 maxLength="120"
                 value={volunteerForm.location}
                 onChange={(e) => setVolunteerForm({ ...volunteerForm, location: e.target.value })}
-                placeholder="e.g. Avenues, Harare or Bulawayo Central"
+                placeholder={t('volunteer_location_placeholder')}
               />
             </label>
             <label>
-              WhatsApp / Phone Number
+              {t('volunteer_phone')}
               <input
                 maxLength="50"
                 value={volunteerForm.phone}
@@ -1374,7 +1108,7 @@ export default function App() {
               />
             </label>
             <label>
-              Website or Social / Directory Link (Optional)
+              {t('volunteer_website')}
               <input
                 maxLength="200"
                 value={volunteerForm.website}
@@ -1383,27 +1117,27 @@ export default function App() {
               />
             </label>
             <label>
-              Available Hours
+              {t('volunteer_hours')}
               <input
                 maxLength="100"
                 value={volunteerForm.hours}
                 onChange={(e) => setVolunteerForm({ ...volunteerForm, hours: e.target.value })}
-                placeholder="e.g. Mon-Fri 9am-5pm / 24/7 on WhatsApp"
+                placeholder={t('volunteer_hours_placeholder')}
               />
             </label>
             <label>
-              Description of Care &amp; Services Offered
+              {t('volunteer_notes')}
               <textarea
                 rows={3}
                 maxLength="1000"
                 value={volunteerForm.notes}
                 onChange={(e) => setVolunteerForm({ ...volunteerForm, notes: e.target.value })}
-                placeholder="Briefly describe your services, specializations (e.g. alcohol, crystal meth, gambling), languages spoken (Shona, Ndebele, English), and how members can reach you..."
+                placeholder={t('volunteer_notes_placeholder')}
               />
             </label>
             {dataError && <p className="global-error">{dataError}</p>}
             <button className="auth-submit" disabled={busy}>
-              {busy ? 'Submitting…' : t('submit_profile')} <ChevronRight size={17} />
+              {busy ? t('submitting') : t('submit_profile')} <ChevronRight size={17} />
             </button>
           </form>
         </section>
@@ -1421,44 +1155,44 @@ export default function App() {
           <div className="sos-hub-header">
             <div className="sos-hub-icon"><LifeBuoy size={30} /></div>
             <div>
-              <p className="card-label" style={{ color: '#c85a49' }}>IMMEDIATE RECOVERY INTERVENTION</p>
-              <h2 id="sos-modal-title">Take a breath. You are safe.</h2>
-              <p>Cravings feel intense, but they are just biological waves that peak and fade. Let’s get through these 10 minutes together safely.</p>
+              <p className="card-label" style={{ color: '#c85a49' }}>{t('sos_kicker')}</p>
+              <h2 id="sos-modal-title">{t('sos_title')}</h2>
+              <p>{t('sos_sub')}</p>
             </div>
           </div>
 
           <div className="sos-urgent" style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <AlertCircle size={15} color="#c85a49" />
-              <strong style={{ fontSize: 12, color: '#984f41' }}>Medical Emergency &amp; Safety Warning</strong>
+              <strong style={{ fontSize: 12, color: '#984f41' }}>{t('sos_medical_title')}</strong>
             </div>
             <p style={{ margin: '4px 0 0', fontSize: 11.5, color: '#825a50' }}>
-              If you suspect an overdose or have severe physical withdrawal tremors or seizures, call <strong>999</strong> (Police) or <strong>994</strong> (Ambulance) in Zimbabwe immediately. RECLAIM cannot contact emergency dispatch for you.
+              {t('sos_warning')}
             </p>
           </div>
 
           {profile && profile.why_reclaim && (
             <div style={{ background: '#f5faf4', border: '1px solid #d4ebd2', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
-              <p className="card-label" style={{ color: 'var(--sage-dark)', margin: '0 0 3px' }}>YOUR PERSONAL ANCHOR MANIFESTO</p>
+              <p className="card-label" style={{ color: 'var(--sage-dark)', margin: '0 0 3px' }}>{t('sos_manifesto_kicker')}</p>
               <p style={{ margin: 0, fontStyle: 'italic', fontSize: 13, color: '#314e3e' }}>"{profile.why_reclaim}"</p>
             </div>
           )}
 
           <div className="sos-tabs">
             <button className={`sos-tab ${sosTab === 'breathing' ? 'active' : ''}`} onClick={() => setSosTab('breathing')}>
-              <Wind size={14} style={{ display: 'inline', marginRight: 4 }} /> Box Breathing
+              <Wind size={14} style={{ display: 'inline', marginRight: 4 }} /> {t('sos_tab_breathing')}
             </button>
             <button className={`sos-tab ${sosTab === 'grounding' ? 'active' : ''}`} onClick={() => setSosTab('grounding')}>
-              <Eye size={14} style={{ display: 'inline', marginRight: 4 }} /> 5-4-3-2-1 Grounding
+              <Eye size={14} style={{ display: 'inline', marginRight: 4 }} /> {t('sos_tab_grounding')}
             </button>
             <button className={`sos-tab ${sosTab === 'urgesurfing' ? 'active' : ''}`} onClick={() => setSosTab('urgesurfing')}>
-              🌊 Urge Surfing
+              {t('sos_tab_urgesurfing')}
             </button>
             <button className={`sos-tab ${sosTab === 'contacts' ? 'active' : ''}`} onClick={() => setSosTab('contacts')}>
-              <Phone size={14} style={{ display: 'inline', marginRight: 4 }} /> Trusted Contacts ({contacts.length})
+              <Phone size={14} style={{ display: 'inline', marginRight: 4 }} /> {t('sos_tab_contacts')} ({contacts.length})
             </button>
             <button className={`sos-tab ${sosTab === 'hotlines' ? 'active' : ''}`} onClick={() => setSosTab('hotlines')}>
-              🚨 Hotlines
+              {t('sos_tab_hotlines')}
             </button>
           </div>
 
@@ -1468,20 +1202,20 @@ export default function App() {
                 {breathingSeconds}s
               </div>
               <div className="breathing-instruction">
-                {breathingPhase === 'inhale' && 'Inhale gently through your nose…'}
-                {breathingPhase === 'hold1' && 'Hold gently with lungs full…'}
-                {breathingPhase === 'exhale' && 'Exhale slowly through your mouth…'}
-                {breathingPhase === 'hold2' && 'Hold gently with lungs empty…'}
+                {breathingPhase === 'inhale' && t('sos_inhale')}
+                {breathingPhase === 'hold1' && t('sos_hold1')}
+                {breathingPhase === 'exhale' && t('sos_exhale')}
+                {breathingPhase === 'hold2' && t('sos_hold2')}
               </div>
               <div className="breathing-subtext">
-                Box breathing activates the vagus nerve and lowers acute physical panic within 2 minutes.
+                {t('sos_breathing_sub')}
               </div>
               <div className="breathing-controls">
                 <button className="primary" onClick={() => setBreathingRunning(!breathingRunning)}>
-                  {breathingRunning ? 'Pause Exercise' : 'Resume Exercise'}
+                  {breathingRunning ? t('sos_pause') : t('sos_resume')}
                 </button>
                 <button className="secondary" onClick={() => { setSosTab('grounding') }}>
-                  Next: Sensory Grounding →
+                  {t('sos_next_grounding')}
                 </button>
               </div>
             </div>
@@ -1490,14 +1224,14 @@ export default function App() {
           {sosTab === 'grounding' && (
             <div className="grounding-tool">
               <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 8px' }}>
-                Tap each step as you notice it around you to bring your prefrontal cortex back online:
+                {t('sos_grounding_intro')}
               </p>
               {[
-                { n: 5, label: '5 things you can SEE', desc: 'Look around and name 5 specific objects in your surroundings.' },
-                { n: 4, label: '4 things you can physically TOUCH', desc: 'Feel the texture of your shirt, the table, your chair, or the floor.' },
-                { n: 3, label: '3 things you can HEAR', desc: 'Listen carefully to ambient sounds: traffic, clock ticking, humming fan.' },
-                { n: 2, label: '2 things you can SMELL', desc: 'Notice the air, a cup of coffee, lotion, or clothing.' },
-                { n: 1, label: '1 thing you can TASTE', desc: 'Sip cold water, notice the taste of mint or your mouth.' },
+                { n: 5, label: t('sos_ground_5_t'), desc: t('sos_ground_5_d') },
+                { n: 4, label: t('sos_ground_4_t'), desc: t('sos_ground_4_d') },
+                { n: 3, label: t('sos_ground_3_t'), desc: t('sos_ground_3_d') },
+                { n: 2, label: t('sos_ground_2_t'), desc: t('sos_ground_2_d') },
+                { n: 1, label: t('sos_ground_1_t'), desc: t('sos_ground_1_d') },
               ].map((step, idx) => (
                 <div
                   key={step.n}
@@ -1517,7 +1251,7 @@ export default function App() {
               ))}
               {groundingState.every(Boolean) && (
                 <div style={{ padding: 12, background: '#edf7ee', borderRadius: 10, textAlign: 'center', fontSize: 13, fontWeight: 700, color: 'var(--sage-dark)', marginTop: 8 }}>
-                  ✨ You completed all 5 grounding steps! Notice how your nervous system has slowed down.
+                  {t('sos_grounding_complete')}
                 </div>
               )}
             </div>
@@ -1525,13 +1259,13 @@ export default function App() {
 
           {sosTab === 'urgesurfing' && (
             <div className="urge-surfing-box">
-              <h3 style={{ margin: 0, fontSize: 17, color: '#693226' }}>The 5-Minute Urge Wave</h3>
+              <h3 style={{ margin: 0, fontSize: 17, color: '#693226' }}>{t('sos_wave_title')}</h3>
               <p style={{ margin: 0, fontSize: 12.5, color: '#855348', lineHeight: 1.55 }}>
-                Research shows that acute cravings resemble ocean waves: they crest within 5 to 10 minutes and then naturally decline if not reinforced. Commit to riding this timer without taking any impulsive action.
+                {t('sos_wave_desc')}
               </p>
               <div className="wave-timer">
                 <strong>{Math.floor(urgeSeconds / 60)}:{(urgeSeconds % 60).toString().padStart(2, '0')}</strong>
-                <span>remaining on this wave</span>
+                <span>{t('sos_wave_remaining')}</span>
               </div>
               <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
                 <button
@@ -1539,13 +1273,13 @@ export default function App() {
                   style={{ width: 'auto', padding: '0 20px', background: '#c85a49' }}
                   onClick={() => setUrgeTimerRunning(!urgeTimerRunning)}
                 >
-                  {urgeTimerRunning ? 'Pause Wave Timer' : 'Start 5-Minute Wave Timer'}
+                  {urgeTimerRunning ? t('sos_wave_pause') : t('sos_wave_start')}
                 </button>
                 <button
                   style={{ border: '1px solid var(--line)', background: '#fff', borderRadius: 8, padding: '0 14px', fontSize: 12, cursor: 'pointer' }}
                   onClick={() => { setUrgeSeconds(300); setUrgeTimerRunning(false) }}
                 >
-                  Reset
+                  {t('sos_wave_reset')}
                 </button>
               </div>
             </div>
@@ -1558,15 +1292,15 @@ export default function App() {
                   <div key={c.id} className="sos-contact-item">
                     <div>
                       <strong>{c.name}</strong>
-                      <small>{c.relation || 'Trusted Ally'}{c.phone ? ` · ${c.phone}` : ''}</small>
+                      <small>{c.relation || t('sos_trusted_ally')}{c.phone ? ` · ${c.phone}` : ''}</small>
                     </div>
                     <div className="sos-contact-actions">
                       <button className="sos-btn-sms" onClick={() => sendPrecomposedSMS(c)}>
-                        <Send size={12} /> Send SOS SMS
+                        <Send size={12} /> {t('sos_sms_btn')}
                       </button>
                       {c.phone && (
                         <a href={`tel:${c.phone}`} className="sos-btn-call">
-                          <Phone size={12} /> Call
+                          <Phone size={12} /> {t('support_call')}
                         </a>
                       )}
                     </div>
@@ -1574,7 +1308,7 @@ export default function App() {
                 ))
               ) : (
                 <div className="empty-state">
-                  You haven’t added trusted contacts yet. You can add a sponsor, friend, or partner in the <strong>Support</strong> section.
+                  {t('sos_contacts_empty')}
                 </div>
               )}
             </div>
@@ -1654,13 +1388,13 @@ export default function App() {
             </button>
 
             <nav className="public-nav-links">
-              {['Home', 'How It Works', 'Features', 'Addiction Support', 'Find Support', 'Safety & Privacy', 'Contact'].map((page) => (
+              {PUBLIC_PAGES_LIST.map((page) => (
                 <button
-                  key={page}
-                  className={`public-nav-link ${publicPage === page ? 'active' : ''}`}
-                  onClick={() => setPublicPage(page)}
+                  key={page.id}
+                  className={`public-nav-link ${publicPage === page.id ? 'active' : ''}`}
+                  onClick={() => setPublicPage(page.id)}
                 >
-                  {page}
+                  {t(page.key, page.id)}
                 </button>
               ))}
             </nav>
@@ -1738,23 +1472,23 @@ export default function App() {
                     />
                   </div>
                   <div className="hero-card-header">
-                    <strong>RECLAIM LIVE COMPANION</strong>
-                    <span className="online-pill"><i></i> 24/7 Available</span>
+                    <strong>{t('hero_live_title')}</strong>
+                    <span className="online-pill"><i></i> {t('hero_live_avail')}</span>
                   </div>
                   <div className="hero-demo-box">
-                    <small style={{ color: '#5eead4', fontSize: 11, fontWeight: 700 }}>SAMPLE CONVERSATION</small>
+                    <small style={{ color: '#5eead4', fontSize: 11, fontWeight: 700 }}>{t('hero_sample_label')}</small>
                     <p style={{ margin: '8px 0 0', fontSize: 13, color: '#e2f1ec', lineHeight: 1.55 }}>
-                      "A craving is not an instruction; it is a 10-minute biological wave. Let's move away from the cue and breathe through it together."
+                      {t('hero_sample_quote')}
                     </p>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                     <div style={{ background: 'rgba(255,255,255,0.08)', padding: 12, borderRadius: 10, textAlign: 'center' }}>
                       <strong style={{ display: 'block', fontSize: 18, color: '#5eead4' }}>{publicStats.members_helped}+</strong>
-                      <small style={{ fontSize: 11, color: '#b9d2cb' }}>Members Rebuilding</small>
+                      <small style={{ fontSize: 11, color: '#b9d2cb' }}>{t('hero_members_rebuilding')}</small>
                     </div>
                     <div style={{ background: 'rgba(255,255,255,0.08)', padding: 12, borderRadius: 10, textAlign: 'center' }}>
                       <strong style={{ display: 'block', fontSize: 18, color: '#5eead4' }}>{publicStats.checkins_recorded}+</strong>
-                      <small style={{ fontSize: 11, color: '#b9d2cb' }}>Private Check-ins</small>
+                      <small style={{ fontSize: 11, color: '#b9d2cb' }}>{t('hero_private_checkins')}</small>
                     </div>
                   </div>
                 </div>
@@ -1766,19 +1500,19 @@ export default function App() {
               <div className="impact-strip-inner">
                 <div className="impact-item">
                   <strong>{publicStats.members_helped}+</strong>
-                  <span>Members Healing</span>
+                  <span>{t('impact_members')}</span>
                 </div>
                 <div className="impact-item">
                   <strong>{publicStats.checkins_recorded}+</strong>
-                  <span>Private Check-ins</span>
+                  <span>{t('impact_checkins')}</span>
                 </div>
                 <div className="impact-item">
                   <strong>{publicStats.habit_anchors_built}+</strong>
-                  <span>Healthy Habit Streaks</span>
+                  <span>{t('impact_habits')}</span>
                 </div>
                 <div className="impact-item">
                   <strong>100%</strong>
-                  <span>Account Privacy</span>
+                  <span>{t('impact_privacy')}</span>
                 </div>
               </div>
             </div>
@@ -1787,12 +1521,12 @@ export default function App() {
             <section className="public-section light">
               <div className="public-container">
                 <div className="section-header">
-                  <p className="card-label">OUR CORE FOUNDATION</p>
-                  <h2>The Six Pillars of Rebuilding Life</h2>
-                  <p>Recovery is not just habit tracking. It requires addressing the emotional, psychological, social, and practical foundations of your life.</p>
+                  <p className="card-label">{t('pillars_kicker')}</p>
+                  <h2>{t('pillars_title')}</h2>
+                  <p>{t('pillars_sub')}</p>
                 </div>
                 <div className="pillars-grid">
-                  {PILLARS.map((p) => {
+                  {pillars.map((p) => {
                     const Icon = p.icon
                     return (
                       <article className="pillar-card" key={p.title}>
@@ -1810,12 +1544,12 @@ export default function App() {
             <section className="public-section">
               <div className="public-container">
                 <div className="section-header">
-                  <p className="card-label">FREQUENTLY ASKED QUESTIONS</p>
-                  <h2>Transparent, Honest Answers</h2>
-                  <p>Everything you need to know about safety, privacy, and our recovery philosophy.</p>
+                  <p className="card-label">{t('faq_kicker')}</p>
+                  <h2>{t('faq_title')}</h2>
+                  <p>{t('faq_sub')}</p>
                 </div>
                 <div className="faq-list">
-                  {FAQ_ITEMS.map((item, idx) => (
+                  {faqItems.map((item, idx) => (
                     <div key={idx} className="faq-item" onClick={() => setOpenFaq(openFaq === idx ? null : idx)}>
                       <div className="faq-question">
                         <span>{item.q}</span>
@@ -1835,17 +1569,12 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container">
               <div className="section-header">
-                <p className="card-label">THE RECLAIM METHOD</p>
-                <h2>A Non-Judgmental 4-Phase System</h2>
-                <p>Designed by evidence-based behavioral psychology, CBT, and clinical harm reduction principles.</p>
+                <p className="card-label">{t('how_kicker')}</p>
+                <h2>{t('sec_how_title')}</h2>
+                <p>{t('sec_how_sub')}</p>
               </div>
               <div style={{ display: 'grid', gap: 24, maxWidth: 840, margin: '0 auto' }}>
-                {[
-                  { step: '01', title: 'Personal Assessment & Goal Discovery', desc: 'Identify the behaviors you want to change without shame. Set custom milestones based on complete abstinence, harm reduction, or craving management.' },
-                  { step: '02', title: 'Daily Grounding & Emotional Check-ins', desc: 'Spend 2 minutes each day logging mood, craving intensity, sleep quality, and active triggers. The AI Companion surfaces patterns over time.' },
-                  { step: '03', title: 'Immediate Craving SOS Intervention', desc: 'When an urge peaks, press I NEED HELP NOW to launch Box Breathing, 5-4-3-2-1 Sensory Grounding, the 5-Minute Urge Surfing timer, and 1-tap trusted contacts.' },
-                  { step: '04', title: 'Reconstructing Your Purpose & Routines', desc: 'Fill the vacuum left by addiction with keystone daily habits, fitness, relationship repair, financial recovery, and education.' }
-                ].map((item) => (
+                {howItWorks.map((item) => (
                   <div key={item.step} style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: '24px 28px', display: 'flex', gap: 20, alignItems: 'flex-start' }}>
                     <div style={{ background: 'var(--renewal)', color: 'var(--teal)', font: '700 24px Manrope', width: 56, height: 56, borderRadius: 12, display: 'grid', placeItems: 'center', flex: 'none' }}>{item.step}</div>
                     <div>
@@ -1864,21 +1593,11 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container">
               <div className="section-header">
-                <p className="card-label">FULL APPLICATION ECOSYSTEM</p>
-                <h2>Engineered for Deep, Lasting Transformation</h2>
+                <p className="card-label">{t('feat_kicker')}</p>
+                <h2>{t('sec_feat_title')}</h2>
               </div>
               <div className="pillars-grid">
-                {[
-                  { title: 'Personal Recovery Dashboard', desc: 'Real-time consecutive recovery days, financial savings calculator, and 7-day consistency heatmap.' },
-                  { title: '24/7 Context-Aware AI Companion', desc: '6 support modes including Craving Support, Recovery Coach, Journal Reflection, and Relapse Support.' },
-                  { title: 'Craving SOS Intervention', desc: 'Evidence-based tools: animated Box Breathing, sensory grounding, urge surfing, and pre-composed SMS.' },
-                  { title: 'Milestones & Badges Wall', desc: 'Celebrate 1 day, 72 hours, 1 week, 1 month, 90 days, and 1 year with non-punitive progress preservation.' },
-                  { title: 'Private Recovery Journal', desc: 'Encrypted reflection space with 8 specialized journal templates and somatic prompts.' },
-                  { title: 'Anonymous Peer Community', desc: 'Share encouragement, discuss cravings, and exchange strength in safe topic-based feeds.' },
-                  { title: 'Evidence-Based Learning Centre', desc: '10 modules explaining dopamine downregulation, HALT cues, DBT TIPP skills, and relapse prevention.' },
-                  { title: 'Life Rebuilding & Habit Streaks', desc: 'Track daily morning routines, health, reading, career goals, and personal recovery vision manifestos.' },
-                  { title: 'Verified Professional Directory', desc: 'Direct links to local and international crisis lifelines, treatment programs, and SMART/AA meetings.' },
-                ].map((f) => (
+                {featuresList.map((f) => (
                   <div key={f.title} className="pillar-card">
                     <h3 style={{ color: 'var(--navy)' }}>{f.title}</h3>
                     <p>{f.desc}</p>
@@ -1894,21 +1613,12 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container">
               <div className="section-header">
-                <p className="card-label">TAILORED RECOVERY PLANS</p>
-                <h2>Every Behavior is Unique</h2>
-                <p>We avoid treating every habit as the exact same medical condition. Choose your specific area for tailored support.</p>
+                <p className="card-label">{t('addict_kicker')}</p>
+                <h2>{t('sec_addiction_title')}</h2>
+                <p>{t('sec_addiction_sub')}</p>
               </div>
               <div className="categories-showcase-grid">
-                {[
-                  { title: 'Alcohol Addiction', desc: 'Craving tracking, trigger awareness, withdrawal safety precautions, and treatment referrals.' },
-                  { title: 'Drugs & Substances', desc: 'Harm reduction, clinical safety guidance, treatment resources, and non-judgmental tracking.' },
-                  { title: 'Nicotine & Cigarettes', desc: 'Coping with intense physical urges, behavioral replacement routines, and habit loops.' },
-                  { title: 'Gambling & Financial Impulses', desc: 'Urge tracking, spending limits, debt recovery milestones, and avoidance of financial cues.' },
-                  { title: 'Compulsive Sexual Behavior', desc: 'Private trigger management, emotional void reflection, and healthy intimacy rebuilding.' },
-                  { title: 'Social Media & Screen Dependency', desc: 'Digital boundary setting, evening disconnection rituals, and presence exercises.' },
-                  { title: 'Gaming Addiction', desc: 'Time boundaries, replacement hobbies, and rebuilding real-world relationships and goals.' },
-                  { title: 'Other Compulsive Behaviors', desc: 'Customized behavioral goals, daily reflections, and self-compassion tools.' },
-                ].map((cat) => (
+                {addictionCategories.map((cat) => (
                   <div key={cat.title} className="cat-card-item">
                     <strong>{cat.title}</strong>
                     <p>{cat.desc}</p>
@@ -1917,9 +1627,9 @@ export default function App() {
               </div>
 
               <div style={{ marginTop: 40, background: '#fff2ee', border: '1px solid #e8c1b6', borderRadius: 14, padding: 24, textAlign: 'center' }}>
-                <strong style={{ color: '#984f41', fontSize: 15 }}>Medical Safety Reminder</strong>
+                <strong style={{ color: '#984f41', fontSize: 15 }}>{t('addict_safety_title')}</strong>
                 <p style={{ margin: '6px 0 0', color: '#7a4a3e', fontSize: 13, lineHeight: 1.6 }}>
-                  Withdrawal from heavy, continuous alcohol or sedative use can cause life-threatening seizures or delirium tremens. RECLAIM does not supervise medical detox. Please consult a qualified physician or hospital before stopping high-risk substances abruptly.
+                  {t('addict_safety_desc')}
                 </p>
               </div>
             </div>
@@ -1931,9 +1641,9 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container">
               <div className="section-header">
-                <p className="card-label">VERIFIED RESOURCES</p>
-                <h2>Professional &amp; Community Directory</h2>
-                <p>Verified crisis lines, treatment facilities, and community programs checked for safety.</p>
+                <p className="card-label">{t('find_kicker')}</p>
+                <h2>{t('sec_find_title')}</h2>
+                <p>{t('sec_find_sub')}</p>
                 <div style={{ marginTop: 14 }}>
                   <button
                     className="hero-btn-primary"
@@ -1971,26 +1681,26 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container" style={{ maxWidth: 840 }}>
               <div className="section-header">
-                <p className="card-label">OUR SOLEMN PLEDGE</p>
-                <h2>Privacy, Ethics &amp; Clinical Safety</h2>
+                <p className="card-label">{t('safety_kicker')}</p>
+                <h2>{t('sec_safety_title')}</h2>
               </div>
               <div style={{ display: 'grid', gap: 20 }}>
                 <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 24 }}>
-                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>1. Zero Advertising, Zero Data Brokering</h3>
+                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>{t('safety_1_title')}</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>
-                    We never sell, rent, or monetize your recovery information. There are no tracking pixels or behavioral ad trackers in RECLAIM. Your journey is yours alone.
+                    {t('safety_1_desc')}
                   </p>
                 </div>
                 <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 24 }}>
-                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>2. AI Boundaries &amp; Clinical Escalation</h3>
+                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>{t('safety_2_title')}</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>
-                    Our AI companion does not pretend to be a medical doctor, psychiatrist, or therapist. It cannot diagnose, prescribe, or supervise acute detoxification. When high-risk distress is identified, it immediately provides human crisis resources.
+                    {t('safety_2_desc')}
                   </p>
                 </div>
                 <div style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 24 }}>
-                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>3. Data Sovereignty &amp; Total Deletion</h3>
+                  <h3 style={{ color: 'var(--navy)', margin: '0 0 8px' }}>{t('safety_3_title')}</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 13.5, lineHeight: 1.6, margin: 0 }}>
-                    You have the unreserved right to download your entire recovery history as an open JSON file at any time, or permanently delete your account with complete database cascade.
+                    {t('safety_3_desc')}
                   </p>
                 </div>
               </div>
@@ -2003,9 +1713,9 @@ export default function App() {
           <main className="public-section light">
             <div className="public-container" style={{ maxWidth: 640 }}>
               <div className="section-header">
-                <p className="card-label">GET IN TOUCH</p>
-                <h2>We Are Here to Listen</h2>
-                <p>Have questions, partnership inquiries, or need guidance? Reach out confidentially.</p>
+                <p className="card-label">{t('contact_kicker')}</p>
+                <h2>{t('contact_heading')}</h2>
+                <p>{t('contact_sub')}</p>
               </div>
               <form
                 style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 18, padding: 28, display: 'grid', gap: 14 }}
@@ -2021,7 +1731,7 @@ export default function App() {
                 }}
               >
                 <label style={{ fontSize: 12.5, fontWeight: 600 }}>
-                  Your Name
+                  {t('contact_name')}
                   <input
                     required
                     style={{ width: '100%', height: 42, border: '1px solid var(--line)', borderRadius: 8, padding: '0 12px', marginTop: 4 }}
@@ -2030,7 +1740,7 @@ export default function App() {
                   />
                 </label>
                 <label style={{ fontSize: 12.5, fontWeight: 600 }}>
-                  Email Address
+                  {t('contact_email')}
                   <input
                     type="email"
                     required
@@ -2040,7 +1750,7 @@ export default function App() {
                   />
                 </label>
                 <label style={{ fontSize: 12.5, fontWeight: 600 }}>
-                  Subject
+                  {t('contact_subject')}
                   <input
                     required
                     style={{ width: '100%', height: 42, border: '1px solid var(--line)', borderRadius: 8, padding: '0 12px', marginTop: 4 }}
@@ -2049,7 +1759,7 @@ export default function App() {
                   />
                 </label>
                 <label style={{ fontSize: 12.5, fontWeight: 600 }}>
-                  Message
+                  {t('contact_message')}
                   <textarea
                     required
                     rows={4}
@@ -2059,7 +1769,7 @@ export default function App() {
                   />
                 </label>
                 <button type="submit" className="public-btn-cta" disabled={busy} style={{ justifySelf: 'start', marginTop: 6 }}>
-                  {busy ? 'Sending…' : 'Submit Confidential Message'}
+                  {busy ? t('contact_sending') : t('contact_submit')}
                 </button>
               </form>
             </div>
@@ -2074,43 +1784,43 @@ export default function App() {
                 <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
                 <span>RECLAIM</span>
               </div>
-              <p style={{ margin: '0 0 8px' }}>Your journey. Your recovery. Your life.</p>
+              <p style={{ margin: '0 0 8px' }}>{t('brand_sub')}</p>
               <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 10px', lineHeight: 1.4 }}>
-                Developed by <strong>ZENITH FLOW Systems t/a Confluence Systems Pvt Ltd</strong>. We believe no individual, family, workplace or community should have to face the devastating impact of addiction alone.
+                {t('brand_corp')}. {t('tagline')}
               </p>
-              <small>© 2026 RECLAIM Platform · ZENITH FLOW Systems. All rights reserved.</small>
+              <small>{t('footer_copyright')}</small>
             </div>
             <div>
-              <h4>Pillars</h4>
+              <h4>{t('footer_pillars')}</h4>
               <div className="footer-links">
-                <button className="footer-link-btn" onClick={() => setPublicPage('How It Works')}>Recovery Tracking</button>
-                <button className="footer-link-btn" onClick={() => setPublicPage('Features')}>AI Companion</button>
-                <button className="footer-link-btn" onClick={() => setSosOpen(true)}>Craving SOS</button>
-                <button className="footer-link-btn" onClick={() => setPublicPage('Features')}>Rebuilding Life</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('How It Works')}>{t('footer_link_tracking')}</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Features')}>{t('footer_link_ai')}</button>
+                <button className="footer-link-btn" onClick={() => setSosOpen(true)}>{t('footer_link_sos')}</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Features')}>{t('footer_link_life')}</button>
               </div>
             </div>
             <div>
-              <h4>Ecosystem</h4>
+              <h4>{t('footer_ecosystem')}</h4>
               <div className="footer-links">
-                <button className="footer-link-btn" onClick={() => setPublicPage('Find Support')}>Verified Providers</button>
-                <button className="footer-link-btn" onClick={() => setPublicPage('Find Support')}>Zimbabwe Resources</button>
-                <button className="footer-link-btn" onClick={() => setPublicPage('Safety & Privacy')}>Safety Policies</button>
-                <button className="footer-link-btn" onClick={() => setPublicPage('Contact')}>Contact Us</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Find Support')}>{t('footer_link_providers')}</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Find Support')}>{t('footer_link_resources')}</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Safety & Privacy')}>{t('footer_link_safety')}</button>
+                <button className="footer-link-btn" onClick={() => setPublicPage('Contact')}>{t('footer_link_contact')}</button>
               </div>
             </div>
             <div>
-              <h4>Crisis Assistance (Zimbabwe)</h4>
+              <h4>{t('footer_crisis_title')}</h4>
               <p style={{ fontSize: 12, color: '#a2b4bd' }}>
-                If in immediate danger, call <strong>999</strong> (Police/Emergency) or <strong>994</strong> (Ambulance), or reach Friendship Bench Zimbabwe at <strong>+263 77 950 0000</strong>.
+                {t('footer_crisis_desc')}
               </p>
               <button className="hero-btn-secondary" style={{ padding: '8px 14px', fontSize: 12, marginTop: 8 }} onClick={() => setSosOpen(true)}>
-                <LifeBuoy size={14} /> Open 24/7 SOS
+                <LifeBuoy size={14} /> {t('footer_sos_btn')}
               </button>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>RECLAIM is a recovery-support companion developed by ZENITH FLOW Systems t/a Confluence Systems Pvt Ltd. Not an emergency medical clinic.</span>
-            <span>Built with zero-compromise privacy &amp; compassion.</span>
+            <span>{t('footer_bottom_left')}</span>
+            <span>{t('footer_bottom_right')}</span>
           </div>
         </footer>
 
@@ -2120,8 +1830,8 @@ export default function App() {
             <section className="onboarding-modal" style={{ maxWidth: 490, textAlign: 'center' }} role="dialog" aria-modal="true">
               <button className="modal-close" onClick={() => setViewMode('public')}><X size={18} /></button>
               <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 68, height: 68, borderRadius: 16, margin: '0 auto 12px', display: 'block', objectFit: 'cover', boxShadow: '0 6px 18px rgba(0,0,0,0.15)' }} />
-              <h2 style={{ marginBottom: 4 }}>{authMode === 'register' ? 'Begin Your Recovery Journey' : 'Welcome Back to Yourself'}</h2>
-              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 14px' }}>Your records are kept completely private and confidential.</p>
+              <h2 style={{ marginBottom: 4 }}>{authMode === 'register' ? t('auth_begin_journey') : t('auth_welcome_back')}</h2>
+              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 14px' }}>{t('auth_confidential_note')}</p>
 
               {/* Login method tabs */}
               <div style={{ display: 'flex', gap: 6, background: '#f1f5f9', borderRadius: 10, padding: 4, marginBottom: 16 }}>
@@ -2133,7 +1843,7 @@ export default function App() {
                     color: authTab === 'email' ? '#0f172a' : '#64748b',
                     boxShadow: authTab === 'email' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
                 >
-                  📧 Email
+                  {t('auth_tab_email')}
                 </button>
                 <button
                   type="button"
@@ -2143,7 +1853,7 @@ export default function App() {
                     color: authTab === 'phone' ? '#0f172a' : '#64748b',
                     boxShadow: authTab === 'phone' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
                 >
-                  📱 WhatsApp / SMS
+                  {t('auth_tab_phone')}
                 </button>
               </div>
 
@@ -2151,15 +1861,15 @@ export default function App() {
                 <>
                   <form className="auth-form" onSubmit={submitAuth}>
                     {authMode === 'register' && (
-                      <label>Your Name<input required maxLength="60" value={authForm.display_name} onChange={(e) => setAuthForm({ ...authForm, display_name: e.target.value })} placeholder="e.g. Alex (or leave blank for Anonymous)" /></label>
+                      <label>{t('auth_label_name')}<input required maxLength="60" value={authForm.display_name} onChange={(e) => setAuthForm({ ...authForm, display_name: e.target.value })} placeholder={t('auth_label_name_placeholder')} /></label>
                     )}
-                    <label>Email<input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder="name@example.com" /></label>
-                    <label>Password<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />{authMode === 'register' && <small>At least 12 characters.</small>}</label>
+                    <label>{t('auth_label_email')}<input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder={t('auth_label_email_placeholder')} /></label>
+                    <label>{t('auth_label_password')}<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />{authMode === 'register' && <small>{t('auth_label_password_hint')}</small>}</label>
                     {authError && <p className="global-error">{authError}</p>}
-                    <button className="auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'register' ? 'Create Account' : 'Sign In'} <ChevronRight size={17} /></button>
+                    <button className="auth-submit" disabled={busy}>{busy ? t('auth_please_wait') : authMode === 'register' ? t('auth_btn_create') : t('auth_btn_signin')} <ChevronRight size={17} /></button>
                   </form>
                   <button className="auth-switch" onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setAuthError('') }}>
-                    {authMode === 'register' ? 'Already have an account? Sign in' : 'New to RECLAIM? Create an account'}
+                    {authMode === 'register' ? t('auth_switch_to_login') : t('auth_switch_to_reg')}
                   </button>
                 </>
               ) : (
@@ -2167,53 +1877,53 @@ export default function App() {
                   {phoneStep === 'enter' ? (
                     <form className="auth-form" onSubmit={requestPhoneOTP}>
                       {authMode === 'register' && (
-                        <label>Your Name (Optional)<input maxLength="60" value={phoneForm.display_name} onChange={(e) => setPhoneForm({ ...phoneForm, display_name: e.target.value })} placeholder="e.g. Tariro (or Anonymous)" /></label>
+                        <label>{t('auth_name_optional')}<input maxLength="60" value={phoneForm.display_name} onChange={(e) => setPhoneForm({ ...phoneForm, display_name: e.target.value })} placeholder={t('auth_label_name_placeholder')} /></label>
                       )}
                       <label>
-                        WhatsApp / Mobile Number
+                        {t('auth_label_phone')}
                         <input
                           type="tel"
                           required
                           value={phoneForm.phone}
                           onChange={(e) => setPhoneForm({ ...phoneForm, phone: e.target.value })}
-                          placeholder="+263 77 123 4567"
+                          placeholder={t('auth_label_phone_placeholder')}
                         />
-                        <small>Use Zimbabwe format: +263 7X XXX XXXX</small>
+                        <small>{t('auth_label_phone_sub')}</small>
                       </label>
                       {phoneError && <p className="global-error">{phoneError}</p>}
                       <button className="auth-submit" disabled={busy}>
-                        {busy ? 'Sending OTP…' : 'Get Verification Code'} <ChevronRight size={17} />
+                        {busy ? t('auth_sending_otp') : t('auth_btn_get_otp')} <ChevronRight size={17} />
                       </button>
                     </form>
                   ) : (
                     <form className="auth-form" onSubmit={verifyPhoneOTP}>
                       <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 10, padding: '10px 14px', marginBottom: 12, fontSize: 13, color: '#166534', textAlign: 'left' }}>
-                        📲 A verification code has been sent to <strong>{phoneForm.phone}</strong>. Enter it below to sign in.
-                        <br/><small style={{ color: '#16a34a', marginTop: 4, display: 'block' }}>For testing: check the server console or API response for the OTP code.</small>
+                        {t('auth_otp_sent_info')} <strong>{phoneForm.phone}</strong>.
+                        <br/><small style={{ color: '#16a34a', marginTop: 4, display: 'block' }}>{t('auth_otp_test_note')}</small>
                       </div>
                       <label>
-                        6-Digit Verification Code
+                        {t('auth_label_otp')}
                         <input
                           type="text"
                           required
                           maxLength="6"
                           value={phoneForm.otp}
                           onChange={(e) => setPhoneForm({ ...phoneForm, otp: e.target.value.replace(/\D/g, '') })}
-                          placeholder="Enter 6-digit code"
+                          placeholder={t('auth_label_otp_placeholder')}
                           style={{ letterSpacing: '0.3em', textAlign: 'center', fontSize: 22, fontWeight: 700 }}
                         />
                       </label>
                       {phoneError && <p className="global-error">{phoneError}</p>}
                       <button className="auth-submit" disabled={busy}>
-                        {busy ? 'Verifying…' : 'Verify & Sign In'} <ChevronRight size={17} />
+                        {busy ? t('auth_verifying') : t('auth_btn_verify')} <ChevronRight size={17} />
                       </button>
                       <button type="button" className="auth-switch" style={{ marginTop: 8 }} onClick={() => { setPhoneStep('enter'); setPhoneError('') }}>
-                        ← Use a different number
+                        {t('auth_btn_different_number')}
                       </button>
                     </form>
                   )}
                   <button className="auth-switch" style={{ marginTop: 6 }} onClick={() => { setAuthMode(authMode === 'register' ? 'login' : 'register'); setPhoneStep('enter'); setPhoneError('') }}>
-                    {authMode === 'register' ? 'Already registered? Sign in' : 'New to RECLAIM? Register'}
+                    {authMode === 'register' ? t('auth_switch_to_login') : t('auth_switch_to_reg')}
                   </button>
                 </>
               )}
@@ -2481,15 +2191,15 @@ export default function App() {
         </button>
 
         <nav className="main-nav" aria-label="Main navigation">
-          {navItems.map(({ label, icon: Icon }) => (
+          {navItems.map(({ id, labelKey, label, icon: Icon }) => (
             <button
-              key={label}
-              className={`nav-item ${activeNav === label ? 'active' : ''} ${label === 'SOS' ? 'sos-nav' : ''}`}
-              onClick={() => label === 'SOS' ? setSosOpen(true) : setActiveNav(label)}
+              key={id}
+              className={`nav-item ${activeNav === id ? 'active' : ''} ${id === 'SOS' ? 'sos-nav' : ''}`}
+              onClick={() => id === 'SOS' ? setSosOpen(true) : setActiveNav(id)}
             >
               <Icon size={19} strokeWidth={2} />
-              <span>{t('nav_' + label.toLowerCase().replace(/ /g, '')) || label}</span>
-              {label === 'SOS' && <span className="nav-dot" />}
+              <span>{t(labelKey, label)}</span>
+              {id === 'SOS' && <span className="nav-dot" />}
             </button>
           ))}
         </nav>
@@ -2498,16 +2208,16 @@ export default function App() {
           {user?.role === 'admin' && (
             <button className="nav-item" style={{ color: '#0369a1', background: '#f0f9ff', marginBottom: 6 }} onClick={() => setViewMode('admin')}>
               <ShieldAlert size={18} />
-              <span>Admin Portal</span>
+              <span>{t('admin_portal')}</span>
             </button>
           )}
           <button className="nav-item" onClick={() => setViewMode('public')}>
             <Globe size={18} />
-            <span>Public Site</span>
+            <span>{t('public_site')}</span>
           </button>
           <button className="nav-item" onClick={() => setOnboardingOpen(true)}>
             <Settings size={18} />
-            <span>Recovery Plan</span>
+            <span>{t('recovery_plan')}</span>
           </button>
           <div className="profile">
             <div className="avatar">{user?.display_name ? user.display_name.slice(0, 2).toUpperCase() : 'RC'}</div>
@@ -2526,8 +2236,8 @@ export default function App() {
       <main className="main-content">
         <header className="topbar">
           <div>
-            <p className="eyebrow">{currentDateLabel()}</p>
-            <h1>{activeNav === 'Home' ? `Welcome, ${(user?.display_name || 'Friend').split(' ')[0]}` : activeNav}</h1>
+            <p className="eyebrow">{currentDateLabel(lang)}</p>
+            <h1>{activeNav === 'Home' ? `${t('welcome_user')}, ${(user?.display_name || t('friend_fallback')).split(' ')[0]}` : t(navItems.find((n) => n.id === activeNav)?.labelKey, activeNav)}</h1>
           </div>
           <div className="top-actions">
             {/* Language Switcher in App Topbar */}
@@ -2586,16 +2296,16 @@ export default function App() {
               <article className="recovery-card">
                 <div className="recovery-card-top">
                   <div>
-                    <div className="card-kicker"><Flame size={15} fill="currentColor" /> YOUR RECOVERY JOURNEY</div>
+                    <div className="card-kicker"><Flame size={15} fill="currentColor" /> {t('home_journey_kicker')}</div>
                     <div className="day-count">
                       <strong>{recoveryDays ?? '—'}</strong>
-                      <span>{recoveryDays === null ? 'date not set' : recoveryDays === 1 ? 'day in freedom' : 'days in freedom'}</span>
+                      <span>{recoveryDays === null ? t('home_date_not_set') : recoveryDays === 1 ? t('home_day_freedom') : t('home_days_freedom')}</span>
                     </div>
                   </div>
                   <div className="progress-ring">
                     <div>
                       <strong>{recoveryDays ?? '0'}</strong>
-                      <span>days</span>
+                      <span>{t('days')}</span>
                     </div>
                   </div>
                 </div>
@@ -2603,16 +2313,16 @@ export default function App() {
                   <div className="streak">
                     <span className="streak-icon"><Flame size={16} fill="currentColor" /></span>
                     <div>
-                      <strong>Check-ins Recorded</strong>
-                      <span>{checkins.length} saved</span>
+                      <strong>{t('home_checkins_recorded')}</strong>
+                      <span>{checkins.length} {t('home_saved_count')}</span>
                     </div>
                   </div>
                   <div className="streak-divider" />
                   <div className="streak">
                     <span className="calendar-icon"><Target size={17} /></span>
                     <div>
-                      <strong>Active Recovery Goal</strong>
-                      <span>{profile.recovery_goal || 'Take your time, one step at a time'}</span>
+                      <strong>{t('home_active_goal')}</strong>
+                      <span>{profile.recovery_goal || t('home_default_goal')}</span>
                     </div>
                   </div>
                 </div>
@@ -2624,19 +2334,19 @@ export default function App() {
                   <div className="savings-group">
                     {profile.daily_cost > 0 && (
                       <div className="savings-item">
-                        <small>Money Reclaimed</small>
+                        <small>{t('home_money_reclaimed')}</small>
                         <strong>{profile.currency}{moneySaved}</strong>
                       </div>
                     )}
                     {profile.daily_hours > 0 && (
                       <div className="savings-item">
-                        <small>Life Hours Reclaimed</small>
-                        <strong>{hoursReclaimed} hrs</strong>
+                        <small>{t('home_hours_reclaimed')}</small>
+                        <strong>{hoursReclaimed} {t('hours')}</strong>
                       </div>
                     )}
                   </div>
                   <button className="savings-edit-btn" onClick={() => setOnboardingOpen(true)}>
-                    Adjust details <ChevronRight size={14} />
+                    {t('home_adjust_details')} <ChevronRight size={14} />
                   </button>
                 </article>
               )}
@@ -2645,45 +2355,58 @@ export default function App() {
               <article className="checkin-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">DAILY EMOTIONAL CHECK-IN</p>
-                    <h2>How are you feeling right now?</h2>
+                    <p className="card-label">{t('home_checkin_kicker')}</p>
+                    <h2>{t('checkin_label')}</h2>
                   </div>
-                  <span className="time-pill">2 min</span>
+                  <span className="time-pill">{t('home_two_min')}</span>
                 </div>
                 <div className="checkin-options">
                   {[
-                    ['😔', 'Very Low'], ['😣', 'Low'], ['😐', 'Neutral'], ['🙂', 'Good'], ['😊', 'Very Good']
-                  ].map(([emoji, label]) => (
+                    ['😔', 'Very Low', 'mood_very_low'],
+                    ['😣', 'Low', 'mood_low'],
+                    ['😐', 'Neutral', 'mood_neutral'],
+                    ['🙂', 'Good', 'mood_good'],
+                    ['😊', 'Very Good', 'mood_very_good']
+                  ].map(([emoji, label, mKey]) => (
                     <button key={label} className={selectedMood === label ? 'selected' : ''} onClick={() => setSelectedMood(label)}>
                       <span>{emoji}</span>
-                      <small>{label}</small>
+                      <small>{t(mKey, label)}</small>
                     </button>
                   ))}
                 </div>
                 <div className="checkin-detail">
                   <label>
-                    Craving Intensity <strong>{craving}/10</strong>
+                    {t('craving_level')} <strong>{craving}/10</strong>
                     <input type="range" min="0" max="10" value={craving} onChange={(e) => setCraving(Number(e.target.value))} />
                   </label>
                   <label>
-                    Stress Level <strong>{stress}/10</strong>
+                    {t('stress_level')} <strong>{stress}/10</strong>
                     <input type="range" min="0" max="10" value={stress} onChange={(e) => setStress(Number(e.target.value))} />
                   </label>
                   <label>
-                    Sleep Quality <strong>{sleep}/10</strong>
+                    {t('sleep_quality')} <strong>{sleep}/10</strong>
                     <input type="range" min="0" max="10" value={sleep} onChange={(e) => setSleep(Number(e.target.value))} />
                   </label>
                   <div className="checkin-triggers-box">
-                    <span>What cues or triggers were present today?</span>
+                    <span>{t('checkin_triggers_label')}</span>
                     <div className="trigger-chips">
-                      {['Stress', 'Fatigue', 'Loneliness', 'Work tension', 'Social setting', 'Boredom', 'Celebration', 'None'].map((t) => (
+                      {[
+                        ['Stress', 'trig_stress'],
+                        ['Fatigue', 'trig_fatigue'],
+                        ['Loneliness', 'trig_loneliness'],
+                        ['Work tension', 'trig_work'],
+                        ['Social setting', 'trig_social'],
+                        ['Boredom', 'trig_boredom'],
+                        ['Celebration', 'trig_celebration'],
+                        ['None', 'trig_none']
+                      ].map(([trig, trigKey]) => (
                         <button
-                          key={t}
+                          key={trig}
                           type="button"
-                          className={`trigger-chip ${checkinTriggers.includes(t) ? 'active' : ''}`}
-                          onClick={() => setCheckinTriggers((prev) => prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t])}
+                          className={`trigger-chip ${checkinTriggers.includes(trig) ? 'active' : ''}`}
+                          onClick={() => setCheckinTriggers((prev) => prev.includes(trig) ? prev.filter((x) => x !== trig) : [...prev, trig])}
                         >
-                          {t}
+                          {t(trigKey, trig)}
                         </button>
                       ))}
                     </div>
@@ -2692,11 +2415,11 @@ export default function App() {
                     value={checkinNote}
                     onChange={(e) => setCheckinNote(e.target.value)}
                     maxLength="2000"
-                    placeholder="Private reflection: What helped? What felt hard? (optional)"
+                    placeholder={t('checkin_notes_placeholder')}
                   />
                 </div>
                 <button className="checkin-button" disabled={busy || !selectedMood || Boolean(todayCheckin)} onClick={saveCheckin}>
-                  {todayCheckin ? <><Check size={17} /> Today’s check-in saved privately</> : busy ? 'Saving check-in…' : <>Save check-in <ChevronRight size={17} /></>}
+                  {todayCheckin ? <><Check size={17} /> {t('saved_checkin_notice')}</> : busy ? t('saving') : <>{t('save_checkin')} <ChevronRight size={17} /></>}
                 </button>
               </article>
 
@@ -2704,17 +2427,17 @@ export default function App() {
               <article className="milestones-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">RECOVERY MILESTONES</p>
-                    <h2>Next Achievement</h2>
+                    <p className="card-label">{t('home_milestones_kicker')}</p>
+                    <h2>{t('home_next_achievement')}</h2>
                   </div>
-                  <button className="text-button" onClick={() => setActiveNav('My Progress')}>View all badges <ChevronRight size={15} /></button>
+                  <button className="text-button" onClick={() => setActiveNav('My Progress')}>{t('home_view_badges')} <ChevronRight size={15} /></button>
                 </div>
                 <div className="milestone-list">
                   <div className="milestone-row">
                     <span className="milestone-icon sage"><Award size={18} /></span>
                     <div>
-                      <strong>{nextMilestone ? `${nextMilestone.days}-Day Milestone: ${nextMilestone.label}` : 'Continuous Journey'}</strong>
-                      <small>{daysToNextMilestone !== null ? `${daysToNextMilestone} days to reach this milestone` : 'Set a recovery start date in your plan'}</small>
+                      <strong>{nextMilestone ? `${nextMilestone.days}${t('home_day_milestone')} ${nextMilestone.label}` : t('home_continuous_journey')}</strong>
+                      <small>{daysToNextMilestone !== null ? `${daysToNextMilestone} ${t('home_days_to_reach')}` : t('home_set_start_date')}</small>
                     </div>
                     <div className="mini-progress">
                       <span style={{ width: `${recoveryDays === null || !nextMilestone ? 0 : Math.min(100, (recoveryDays / nextMilestone.days) * 100)}%` }} />
@@ -2730,18 +2453,18 @@ export default function App() {
                 <div className="companion-top">
                   <div className="ai-orb"><span /><Heart size={18} fill="currentColor" /></div>
                   <div>
-                    <p>AI RECOVERY COMPANION</p>
-                    <h2>Available 24/7</h2>
+                    <p>{t('home_ai_kicker')}</p>
+                    <h2>{t('home_ai_avail')}</h2>
                   </div>
-                  <span className="online-pill"><i></i> Active</span>
+                  <span className="online-pill"><i></i> {t('home_ai_active')}</span>
                 </div>
                 <p className="companion-message">{getMotivationalMessage()}</p>
                 <div className="prompt-list">
                   <button onClick={() => { setAiMode('craving'); setActiveNav('AI Companion'); sendAIMessage('I am having a strong craving right now. Can you guide me through it?') }}>
-                    <Wind size={16} /> I feel a craving <ChevronRight size={15} />
+                    <Wind size={16} /> {t('home_ai_btn_craving')} <ChevronRight size={15} />
                   </button>
                   <button onClick={() => { setAiMode('daily'); setActiveNav('AI Companion'); sendAIMessage('I had a stressful day and just need someone safe to talk to.') }}>
-                    <MessageCircle size={16} /> Talk about today <ChevronRight size={15} />
+                    <MessageCircle size={16} /> {t('home_ai_btn_talk')} <ChevronRight size={15} />
                   </button>
                 </div>
               </article>
@@ -2750,8 +2473,8 @@ export default function App() {
               <button className="sos-card" onClick={() => setSosOpen(true)}>
                 <span className="sos-icon"><LifeBuoy size={22} /></span>
                 <span>
-                  <strong>I NEED HELP NOW</strong>
-                  <small>Guided breathing, urge surfing &amp; trusted contacts</small>
+                  <strong>{t('home_sos_title')}</strong>
+                  <small>{t('home_sos_sub')}</small>
                 </span>
                 <ChevronRight size={20} />
               </button>
@@ -2760,10 +2483,10 @@ export default function App() {
               <article className="today-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">CONSISTENCY</p>
-                    <h2>This Week</h2>
+                    <p className="card-label">{t('home_consistency_kicker')}</p>
+                    <h2>{t('home_this_week')}</h2>
                   </div>
-                  <button className="text-button" onClick={() => setActiveNav('My Progress')}>Details <ChevronRight size={14} /></button>
+                  <button className="text-button" onClick={() => setActiveNav('My Progress')}>{t('home_details')} <ChevronRight size={14} /></button>
                 </div>
                 <div className="week-row">
                   {Array.from({ length: 7 }, (_, idx) => {
@@ -2782,15 +2505,15 @@ export default function App() {
                 <div className="week-stats">
                   <div>
                     <strong>{checkins.length}</strong>
-                    <span>total check-ins</span>
+                    <span>{t('home_total_checkins')}</span>
                   </div>
                   <div>
                     <strong>{goals.filter((g) => g.completed).length}</strong>
-                    <span>goals met</span>
+                    <span>{t('home_goals_met')}</span>
                   </div>
                   <div>
                     <strong>{journals.length}</strong>
-                    <span>reflections</span>
+                    <span>{t('home_reflections')}</span>
                   </div>
                 </div>
               </article>
@@ -2806,14 +2529,14 @@ export default function App() {
                 <div className="chat-heading">
                   <div className="ai-orb"><Heart size={18} fill="currentColor" /></div>
                   <div>
-                    <p className="card-label">RECLAIM RECOVERY COMPANION</p>
-                    <h2>Support at Your Pace</h2>
+                    <p className="card-label">{t('ai_kicker')}</p>
+                    <h2>{t('ai_heading')}</h2>
                   </div>
-                  <span className="online-pill"><i></i> 24/7 Private</span>
+                  <span className="online-pill"><i></i> {t('ai_private_pill')}</span>
                 </div>
 
                 <div className="mode-pill-bar">
-                  {AI_MODES.map((mode) => (
+                  {aiModes.map((mode) => (
                     <button
                       key={mode.id}
                       className={`mode-pill ${aiMode === mode.id ? 'active' : ''}`}
@@ -2828,12 +2551,12 @@ export default function App() {
                   {aiMessages.length === 0 ? (
                     <div className="ai-unavailable">
                       <Sparkles size={32} />
-                      <h3>Welcome, {user.display_name.split(' ')[0]}</h3>
-                      <p>I am your non-judgmental recovery companion. Whether you’re dealing with a craving, need to vent about a hard day, or want structured goal guidance, I’m right here.</p>
+                      <h3>{t('welcome_user')}, {user.display_name.split(' ')[0]}</h3>
+                      <p>{t('ai_empty_desc')}</p>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 14 }}>
-                        <button onClick={() => sendAIMessage("I'm feeling an intense urge right now and need support.")}>🌊 I have a craving</button>
-                        <button onClick={() => sendAIMessage("How can I handle triggers when I am stressed?")}>💡 Dealing with stress</button>
-                        <button onClick={() => sendAIMessage("Can you give me a thought-provoking recovery journal prompt?")}>📖 Journal prompt</button>
+                        <button onClick={() => sendAIMessage("I'm feeling an intense urge right now and need support.")}>{t('ai_chip_craving')}</button>
+                        <button onClick={() => sendAIMessage("How can I handle triggers when I am stressed?")}>{t('ai_chip_stress')}</button>
+                        <button onClick={() => sendAIMessage("Can you give me a thought-provoking recovery journal prompt?")}>{t('ai_chip_journal')}</button>
                       </div>
                     </div>
                   ) : (
@@ -2846,7 +2569,7 @@ export default function App() {
                   )}
                   {aiThinking && (
                     <div className="chat-bubble ai" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <RefreshCw size={14} className="animate-spin" /> Formulating compassionate guidance…
+                      <RefreshCw size={14} className="animate-spin" /> {t('ai_thinking')}
                     </div>
                   )}
                   <div ref={chatBottomRef} />
@@ -2856,7 +2579,7 @@ export default function App() {
                   <input
                     value={aiInput}
                     onChange={(e) => setAiInput(e.target.value)}
-                    placeholder={`Ask anything in ${AI_MODES.find((m) => m.id === aiMode)?.label || 'Companion'} mode…`}
+                    placeholder={`${t('ai_input_prefix')} ${aiModes.find((m) => m.id === aiMode)?.label || ''} ${t('ai_input_suffix')}`}
                   />
                   <button type="submit" disabled={!aiInput.trim() || aiThinking}>
                     <Send size={18} />
@@ -2865,10 +2588,10 @@ export default function App() {
               </div>
 
               <aside className="chat-sidebar-card">
-                <h3>Companion Modes</h3>
-                <p>Switch modes to tailor responses to what you need right now:</p>
+                <h3>{t('ai_sidebar_title')}</h3>
+                <p>{t('ai_sidebar_sub')}</p>
                 <div style={{ display: 'grid', gap: 6 }}>
-                  {AI_MODES.map((m) => (
+                  {aiModes.map((m) => (
                     <button
                       key={m.id}
                       className={`ai-mode-button ${aiMode === m.id ? 'active' : ''}`}
@@ -2881,10 +2604,10 @@ export default function App() {
                 </div>
                 <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14, display: 'grid', gap: 8 }}>
                   <button className="mode-sos" onClick={() => setSosOpen(true)}>
-                    <LifeBuoy size={16} /> Open Immediate SOS
+                    <LifeBuoy size={16} /> {t('ai_open_sos')}
                   </button>
                   <button className="clear-chat-btn" onClick={clearChatHistory}>
-                    Clear conversation history
+                    {t('ai_clear_history')}
                   </button>
                 </div>
               </aside>
@@ -2898,32 +2621,32 @@ export default function App() {
             <div className="progress-layout">
               <article className="progress-hero">
                 <div>
-                  <p className="card-label">YOUR RECOVERY JOURNEY</p>
-                  <h2>{recoveryDays === null ? 'Progress is Personal' : `${recoveryDays} ${recoveryDays === 1 ? 'Day' : 'Days'} in Freedom`}</h2>
-                  <p>{profile.why_reclaim || 'Every single day without acting on an urge rewires neural pathways, repairs self-trust, and builds a sustainable future.'}</p>
+                  <p className="card-label">{t('home_journey_kicker')}</p>
+                  <h2>{recoveryDays === null ? t('prog_personal') : `${recoveryDays} ${t('days')} ${t('prog_in_freedom')}`}</h2>
+                  <p>{profile.why_reclaim || t('prog_default_why')}</p>
                 </div>
               </article>
 
               <div className="progress-stats-row">
                 <div className="metric-box">
-                  <small>Total Days</small>
+                  <small>{t('prog_total_days')}</small>
                   <strong>{recoveryDays ?? '—'}</strong>
-                  <span>{recoveryDays !== null ? 'consecutive' : 'set date in plan'}</span>
+                  <span>{recoveryDays !== null ? t('prog_consecutive') : t('prog_set_date')}</span>
                 </div>
                 <div className="metric-box">
-                  <small>Money Reclaimed</small>
+                  <small>{t('home_money_reclaimed')}</small>
                   <strong>{profile.currency}{moneySaved}</strong>
-                  <span>saved from habit</span>
+                  <span>{t('prog_saved_habit')}</span>
                 </div>
                 <div className="metric-box">
-                  <small>Hours Reclaimed</small>
+                  <small>{t('home_hours_reclaimed')}</small>
                   <strong>{hoursReclaimed}h</strong>
-                  <span>returned to your life</span>
+                  <span>{t('prog_returned_life')}</span>
                 </div>
                 <div className="metric-box">
-                  <small>Check-ins</small>
+                  <small>{t('home_checkins_recorded')}</small>
                   <strong>{dashboardAnalytics ? dashboardAnalytics.checkin_trend.length : checkins.length}</strong>
-                  <span>reflections saved</span>
+                  <span>{t('prog_reflections_saved')}</span>
                 </div>
               </div>
 
@@ -2952,21 +2675,21 @@ export default function App() {
               <article className="badges-panel">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">ACHIEVEMENTS</p>
-                    <h2>Milestone Badges Wall</h2>
+                    <p className="card-label">{t('prog_achievements_kicker')}</p>
+                    <h2>{t('prog_badges_wall')}</h2>
                   </div>
                   <span className="time-pill">
-                    {MILESTONES.filter((m) => recoveryDays !== null && recoveryDays >= m.days).length} / {MILESTONES.length} Unlocked
+                    {milestones.filter((m) => recoveryDays !== null && recoveryDays >= m.days).length} / {milestones.length} {t('prog_unlocked')}
                   </span>
                 </div>
                 <div className="badges-grid">
-                  {MILESTONES.map((m) => {
+                  {milestones.map((m) => {
                     const isUnlocked = recoveryDays !== null && recoveryDays >= m.days
                     return (
                       <div key={m.days} className={`badge-card ${isUnlocked ? 'unlocked' : 'locked'}`}>
                         <div className="badge-icon">{m.icon}</div>
                         <strong>{m.label}</strong>
-                        <small>{isUnlocked ? 'Unlocked' : `${m.days} days required`}</small>
+                        <small>{isUnlocked ? t('prog_unlocked') : `${m.days} ${t('prog_days_required')}`}</small>
                       </div>
                     )
                   })}
@@ -2978,10 +2701,10 @@ export default function App() {
                 <div className="setback-copy">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                     <ShieldCheck size={20} color="#9c5c37" />
-                    <p className="card-label" style={{ color: '#9c5c37', margin: 0 }}>COMPASSIONATE RESET</p>
+                    <p className="card-label" style={{ color: '#9c5c37', margin: 0 }}>{t('prog_setback_kicker')}</p>
                   </div>
-                  <h3>Had a setback or slip?</h3>
-                  <p>A setback does NOT erase the days, courage, or wisdom you have gained. In recovery, a lapse is just data pointing to an unaddressed emotional cue or vulnerability. Treat yourself with compassion and log it safely.</p>
+                  <h3>{t('prog_setback_q')}</h3>
+                  <p>{t('prog_setback_desc')}</p>
                   {setbacks.length > 0 && (
                     <div className="setback-history-box">
                       <strong style={{ fontSize: 12, color: '#6b4c37' }}>Past Learnings &amp; Safeguards ({setbacks.length}):</strong>
@@ -2995,7 +2718,7 @@ export default function App() {
                   )}
                 </div>
                 <button className="setback-btn" onClick={() => setSetbackModalOpen(true)}>
-                  Record setback with care
+                  {t('prog_setback_btn')}
                 </button>
               </article>
 
@@ -3003,15 +2726,15 @@ export default function App() {
               <article className="checkin-card" style={{ gridColumn: '1 / -1' }}>
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">CHECK-IN HISTORY</p>
-                    <h2>Recent Reflections</h2>
+                    <p className="card-label">{t('prog_history_kicker')}</p>
+                    <h2>{t('prog_recent_reflections')}</h2>
                   </div>
                 </div>
                 {checkins.length ? (
                   <div className="checkin-history">
                     {checkins.slice(0, 8).map((item) => (
                       <div key={item.id}>
-                        <span>{item.mood} (Craving: {item.craving}/10, Stress: {item.stress}/10)</span>
+                        <span>{item.mood} ({t('craving_level')}: {item.craving}/10, {t('stress_level')}: {item.stress}/10)</span>
                         <small>{new Date(item.created_at).toLocaleDateString()} {new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>
                         <button aria-label="Delete check-in" onClick={async () => {
                           try {
@@ -3023,7 +2746,7 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="empty-state">No check-ins logged yet. Daily check-ins will track your emotional trends here.</div>
+                  <div className="empty-state">{t('prog_no_checkins')}</div>
                 )}
               </article>
             </div>
@@ -3035,9 +2758,9 @@ export default function App() {
           <section className="feature-page">
             <div className="community-layout">
               <div style={{ background: 'linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)', borderRadius: 14, padding: '14px 18px', marginBottom: 18, color: '#e2f8f4' }}>
-                <strong style={{ color: '#5eead4', fontSize: 14 }}>🛡️ 100% Anonymous Community</strong>
+                <strong style={{ color: '#5eead4', fontSize: 14 }}>{t('comm_banner_title')}</strong>
                 <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#cbd5e1' }}>
-                  Every person here shares the same path. <strong style={{ color: '#fff' }}>All posts and replies are completely anonymous</strong> — your name is never shown. Share your recovery journey, testify to your wins, encourage others in their struggles, and receive kindness in return. This is a safe space: not for judgment, only for growth.
+                  {t('comm_banner_desc')}
                 </p>
               </div>
 
@@ -3062,12 +2785,12 @@ export default function App() {
                   onChange={(e) => setNewPost(e.target.value)}
                   maxLength="3000"
                   rows={5}
-                  placeholder="Share your recovery journey, a testimony of change, a small victory, words of encouragement for someone having a tough day, or simply how you are feeling today…"
+                  placeholder={t('community_placeholder')}
                 />
                 <div>
-                  <small>{newPost.length}/3000 · 🔒 Posting as Anonymous — your identity is fully protected</small>
+                  <small>{newPost.length}/3000 · {t('comm_anon_note')}</small>
                   <button className="new-post" disabled={busy || !newPost.trim()}>
-                    <Plus size={16} /> Post Anonymously
+                    <Plus size={16} /> {t('post_anonymously')}
                   </button>
                 </div>
               </form>
@@ -3079,7 +2802,7 @@ export default function App() {
                     className={`filter-chip ${communityFilter === filter ? 'active' : ''}`}
                     onClick={() => setCommunityFilter(filter)}
                   >
-                    {filter === 'All' ? 'All' : filter === 'Recovery Journey & Testimony' ? '📖 Journeys' : filter === 'Milestones & Wins' ? '🏆 Wins' : filter === 'Overcoming Cravings & Struggles' ? '💪 Struggles' : filter === 'Mutual Support & Advice' ? '🤝 Support' : '✨ Hope'}
+                    {filter === 'All' ? t('comm_filter_all') : filter === 'Recovery Journey & Testimony' ? t('comm_filter_journeys') : filter === 'Milestones & Wins' ? t('comm_filter_wins') : filter === 'Overcoming Cravings & Struggles' ? t('comm_filter_struggles') : filter === 'Mutual Support & Advice' ? t('comm_filter_support') : t('comm_filter_hope')}
                   </button>
                 ))}
               </div>
@@ -3095,7 +2818,7 @@ export default function App() {
                       <div className="post-author-box">
                         <div className="post-avatar-circle">AP</div>
                         <div>
-                          <strong style={{ fontSize: 13, color: 'var(--ink)' }}>Anonymous Peer</strong>
+                          <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{t('anonymous_peer')}</strong>
                           <span style={{ fontSize: 10.5, color: 'var(--muted)', display: 'block' }}>{new Date(post.created_at).toLocaleString()}</span>
                         </div>
                       </div>
@@ -3110,7 +2833,7 @@ export default function App() {
                         onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
                         style={{ background: 'none', border: 'none', color: 'var(--teal)', fontWeight: 700, fontSize: 12.5, cursor: 'pointer', padding: '2px 0 8px' }}
                       >
-                        {isExpanded ? '▲ Show less' : '▼ Read full testimony'}
+                        {isExpanded ? t('read_less') : t('read_more')}
                       </button>
                     )}
 
@@ -3121,21 +2844,21 @@ export default function App() {
                           onClick={() => toggleLikePost(post.id)}
                         >
                           <Heart size={14} fill={post.user_liked ? 'currentColor' : 'none'} />
-                          <span>{post.likes_count || 0} Strength</span>
+                          <span>{post.likes_count || 0} {t('comm_strength')}</span>
                         </button>
                         <button
                           className="comment-toggle-btn"
                           onClick={() => openComments(post.id)}
                         >
                           <MessageSquare size={14} />
-                          <span>{post.comments_count || (postCommentsMap[post.id] || []).length || 0} Replies</span>
+                          <span>{post.comments_count || (postCommentsMap[post.id] || []).length || 0} {t('comm_replies')}</span>
                         </button>
                       </div>
                       <button
                         style={{ border: 0, background: 'none', color: '#9aa49e', fontSize: 11, cursor: 'pointer' }}
                         onClick={() => setReportingPost(post.id)}
                       >
-                        Report
+                        {t('report')}
                       </button>
                     </div>
 
@@ -3143,18 +2866,18 @@ export default function App() {
                       <div className="comments-drawer">
                         {(postCommentsMap[post.id] || []).map((c) => (
                           <div key={c.id} className="comment-item">
-                            <strong>{c.anonymous_name || 'Fellow peer'}</strong>
+                            <strong>{c.anonymous_name || t('fellow_peer')}</strong>
                             <p>{c.body}</p>
                           </div>
                         ))}
                         <div className="comment-compose">
                           <input
-                            placeholder="Send words of encouragement…"
+                            placeholder={t('comm_reply_placeholder')}
                             value={commentInput}
                             onChange={(e) => setCommentInput(e.target.value)}
                             onKeyDown={(e) => { if (e.key === 'Enter') submitComment(post.id) }}
                           />
-                          <button onClick={() => submitComment(post.id)}>Send</button>
+                          <button onClick={() => submitComment(post.id)}>{t('comm_reply_btn')}</button>
                         </div>
                       </div>
                     )}
@@ -3188,21 +2911,21 @@ export default function App() {
           <section className="feature-page">
             <div className="learning-layout">
               <div className="learning-header-box">
-                <p className="card-label">EVIDENCE-BASED RECOVERY CURRICULUM</p>
-                <h2>Understanding the Science &amp; Psychology of Healing</h2>
-                <p>Curated guides drawn from cognitive behavioral therapy, dialectical behavior skills, and neuroscience.</p>
+                <p className="card-label">{t('learn_kicker')}</p>
+                <h2>{t('learning_title')}</h2>
+                <p>{t('learning_sub')}</p>
                 <div style={{ display: 'flex', gap: 12, marginTop: 14, alignItems: 'center' }}>
                   <label style={{ margin: 0, flex: 1, maxWidth: 360, background: '#fff', border: '1px solid #d5e3d2', borderRadius: 8, padding: '0 12px', height: 38, display: 'flex', alignItems: 'center', gap: 8 }}>
                     <BookOpen size={16} color="var(--sage)" />
                     <input
                       style={{ border: 0, outline: 'none', width: '100%', fontSize: 12 }}
-                      placeholder="Search learning topics or skills…"
+                      placeholder={t('learning_search_placeholder')}
                       value={learningSearch}
                       onChange={(e) => setLearningSearch(e.target.value)}
                     />
                   </label>
                   <span className="time-pill">
-                    {learningCompleted.length} of {LEARNING_MODULES.length} Completed
+                    {learningCompleted.length} {t('learn_completed_of')} {LEARNING_MODULES.length} {t('learn_completed_word')}
                   </span>
                 </div>
               </div>
@@ -3217,7 +2940,7 @@ export default function App() {
                         <div>
                           <div className="guide-card-top">
                             <span className="guide-category-tag">{guide.category}</span>
-                            {isDone && <span className="guide-completed-badge"><Check size={13} /> Completed</span>}
+                            {isDone && <span className="guide-completed-badge"><Check size={13} /> {t('completed_badge')}</span>}
                           </div>
                           <h3>{guide.title}</h3>
                           <p>{guide.summary}</p>
@@ -3228,10 +2951,10 @@ export default function App() {
                             onClick={() => toggleLessonComplete(guide.id)}
                           >
                             <Check size={14} color={isDone ? '#3fa863' : '#a4b1aa'} />
-                            <span>{isDone ? 'Mark uncompleted' : 'Mark complete'}</span>
+                            <span>{isDone ? t('learn_mark_uncomplete') : t('learn_mark_complete')}</span>
                           </button>
                           <button className="guide-read-btn" onClick={() => setActiveLesson(guide)}>
-                            Read guide <ChevronRight size={14} />
+                            {t('read_guide')} <ChevronRight size={14} />
                           </button>
                         </div>
                       </article>
@@ -3293,17 +3016,17 @@ export default function App() {
           <section className="feature-page">
             <div className="life-grid">
               <div className="life-banner">
-                <p className="card-label">REBUILDING PURPOSE &amp; ROUTINES</p>
-                <h2>Recovery is Having Something Meaningful to Return To</h2>
-                <p>Sobriety is not simply an absence of an addictive habit—it is the deliberate construction of daily rituals, fitness, relationships, skills, and personal vision.</p>
+                <p className="card-label">{t('life_kicker')}</p>
+                <h2>{t('life_heading')}</h2>
+                <p>{t('life_sub_text')}</p>
               </div>
 
               {/* Daily Habit Anchors */}
               <article className="habits-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">DAILY RITUALS</p>
-                    <h2>Habit Anchors &amp; Streaks</h2>
+                    <p className="card-label">{t('life_rituals_kicker')}</p>
+                    <h2>{t('life_habits_heading')}</h2>
                   </div>
                 </div>
 
@@ -3449,10 +3172,10 @@ export default function App() {
               <article className="journal-editor">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">PRIVATE RECOVERY JOURNAL</p>
-                    <h2>{editingJournalId ? 'Edit Entry' : 'Reflect Freely'}</h2>
+                    <p className="card-label">{t('journal_kicker')}</p>
+                    <h2>{editingJournalId ? t('journal_edit_entry') : t('journal_reflect_freely')}</h2>
                   </div>
-                  <span className="time-pill">Encrypted strictly to your account</span>
+                  <span className="time-pill">{t('journal_encrypted_pill')}</span>
                 </div>
                 <input
                   className="journal-title"
@@ -3562,9 +3285,9 @@ export default function App() {
               <article className="support-banner">
                 <div className="support-orb"><ShieldCheck size={30} /></div>
                 <div>
-                  <p className="card-label">TRUSTED SUPPORT NETWORK</p>
-                  <h2>Your Safe Circle</h2>
-                  <p>Add trusted sponsors, family, therapists, or friends. When cravings peak, you can send them a pre-composed SOS message in one tap. Nothing is ever sent automatically without your explicit click.</p>
+                  <p className="card-label">{t('support_kicker')}</p>
+                  <h2>{t('support_title')}</h2>
+                  <p>{t('support_sub')}</p>
                 </div>
               </article>
 
@@ -3625,7 +3348,7 @@ export default function App() {
 
               {/* Hotlines info block */}
               <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 22 }}>
-                <p className="card-label">ZIMBABWE VERIFIED PROFESSIONAL &amp; CRISIS RESOURCES</p>
+                <p className="card-label">{t('hotlines_title')}</p>
                 <div className="hotlines-grid">
                   <div className="hotline-item">
                     <div>
@@ -3757,9 +3480,9 @@ export default function App() {
               <article className="privacy-intro">
                 <span className="support-orb"><ShieldCheck size={26} /></span>
                 <div>
-                  <p className="card-label">DATA SOVEREIGNTY</p>
-                  <h2>Privacy &amp; Notification Settings</h2>
-                  <p>Your recovery data belongs exclusively to you. Records are strictly scoped to your account ID. No journal reflections, AI chats, or setback logs are shared with external parties or contacts.</p>
+                  <p className="card-label">{t('priv_kicker')}</p>
+                  <h2>{t('privacy_title')}</h2>
+                  <p>{t('privacy_sub')}</p>
                 </div>
               </article>
 
@@ -3819,8 +3542,8 @@ export default function App() {
 
               <article className="privacy-action">
                 <div>
-                  <h3>Export All Data (JSON)</h3>
-                  <p>Download your complete recovery profile, check-in history, journals, goals, contacts, and AI logs.</p>
+                  <h3>{t('priv_export_title')}</h3>
+                  <p>{t('priv_export_desc')}</p>
                 </div>
                 <button onClick={async () => {
                   try {
@@ -3841,8 +3564,8 @@ export default function App() {
 
               <article className="privacy-action danger">
                 <div>
-                  <h3>Permanently Delete Account</h3>
-                  <p>Delete your profile, check-ins, journal records, and reset all data permanently. This cannot be reversed.</p>
+                  <h3>{t('priv_delete_title')}</h3>
+                  <p>{t('priv_delete_desc')}</p>
                 </div>
                 <button onClick={async () => {
                   if (!window.confirm('Are you absolutely sure you want to permanently delete your account and all recovery data?')) return
@@ -3869,9 +3592,9 @@ export default function App() {
             <div className="framework-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                 <Flame size={24} color="#f97316" />
-                <h2>Craving Observation &amp; Pattern Analytics</h2>
+                <h2>{t('craving_page_title')}</h2>
               </div>
-              <p>A craving is not a command — it is a biological wave that peaks in 10-15 minutes and naturally subsides. Tracking triggers and outcomes builds preemptive defense.</p>
+              <p>{t('craving_page_sub')}</p>
             </div>
 
             {/* Top Stat Strip */}
@@ -4106,19 +3829,19 @@ export default function App() {
         {activeNav === 'My Framework' && (
           <section className="feature-page">
             <div className="framework-header">
-              <h2>The RECLAIM Action &amp; Recovery Framework</h2>
-              <p>Recovery is not just advice — it is a structured, action-oriented discipline. Work methodically through each pillar to build safety, interrupt cycles, and sustain lifelong renewal.</p>
+              <h2>{t('framework_title')}</h2>
+              <p>{t('framework_sub')}</p>
             </div>
 
             {/* 6-Pillar Nav */}
             <div className="framework-pillars-nav">
               {[
-                { id: 'recognise', label: '1. RECOGNISE', desc: 'Assess & Map' },
-                { id: 'interrupt', label: '2. INTERRUPT', desc: 'De-escalate' },
-                { id: 'connect', label: '3. CONNECT', desc: 'Support Circle' },
-                { id: 'recover', label: '4. RECOVER', desc: 'Active Plans' },
-                { id: 'rebuild', label: '5. REBUILD', desc: 'Life Arenas' },
-                { id: 'sustain', label: '6. SUSTAIN', desc: 'Relapse Safety' },
+                { id: 'recognise', label: t('fw_tab_recognise'), desc: 'Assess & Map' },
+                { id: 'interrupt', label: t('fw_tab_interrupt'), desc: 'De-escalate' },
+                { id: 'connect', label: t('fw_tab_connect'), desc: 'Support Circle' },
+                { id: 'recover', label: t('fw_tab_recover'), desc: 'Active Plans' },
+                { id: 'rebuild', label: t('fw_tab_restore'), desc: 'Life Arenas' },
+                { id: 'sustain', label: t('fw_tab_sustain'), desc: 'Relapse Safety' },
               ].map((p) => (
                 <button
                   key={p.id}
@@ -4673,9 +4396,9 @@ export default function App() {
             <div className="framework-header" style={{ background: 'linear-gradient(135deg, #134e4a 0%, #115e59 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                 <Heart size={24} color="#5eead4" />
-                <h2>RECLAIM Families — Healing Together With Boundaries</h2>
+                <h2>{t('family_title')}</h2>
               </div>
-              <p>Addiction affects every relationship in the home. Learn evidence-based communication, how to stop enabling without withdrawing love, and build safe personal boundaries.</p>
+              <p>{t('family_sub')}</p>
             </div>
 
             <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: '12px 16px', marginBottom: 20, fontSize: 13, color: '#166534' }}>
@@ -4807,9 +4530,9 @@ export default function App() {
             <div className="framework-header" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                 <Globe size={24} color="#38bdf8" />
-                <h2>RECLAIM Workplace — Confidentiality, Dignity &amp; Productivity</h2>
+                <h2>{t('workplace_title')}</h2>
               </div>
-              <p>Addiction affects 1 in 10 working adults. Support early identification, manager empathy, and voluntary recovery without surveillance or punishment.</p>
+              <p>{t('workplace_sub')}</p>
             </div>
 
             <div className="workplace-disclaimer">
@@ -5229,13 +4952,13 @@ export default function App() {
         <div className="mobile-more-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setMobileMoreOpen(false)}>
           <section className="mobile-more-panel" aria-label="More sections">
             <div className="mobile-more-heading">
-              <strong>More in RECLAIM</strong>
+              <strong>{t('more_in_reclaim')}</strong>
               <button aria-label="Close menu" onClick={() => setMobileMoreOpen(false)}><X size={18} /></button>
             </div>
-            {navItems.filter(({ label }) => !['Home', 'AI Companion', 'My Progress', 'SOS'].includes(label)).map(({ label, icon: Icon }) => (
-              <button key={label} onClick={() => { setActiveNav(label); setMobileMoreOpen(false) }}>
+            {navItems.filter(({ id }) => !['Home', 'AI Companion', 'My Progress', 'SOS'].includes(id)).map(({ id, labelKey, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActiveNav(id); setMobileMoreOpen(false) }}>
                 <Icon size={18} />
-                <span>{label}</span>
+                <span>{t(labelKey, label)}</span>
                 <ChevronRight size={16} />
               </button>
             ))}
@@ -5245,14 +4968,14 @@ export default function App() {
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {navItems.filter(({ label }) => ['Home', 'AI Companion', 'My Progress', 'SOS'].includes(label)).map(({ label, icon: Icon }) => (
+        {navItems.filter(({ id }) => ['Home', 'AI Companion', 'My Progress', 'SOS'].includes(id)).map(({ id, labelKey, label, icon: Icon }) => (
           <button
-            key={label}
-            className={activeNav === label ? 'active' : ''}
-            onClick={() => label === 'SOS' ? setSosOpen(true) : setActiveNav(label)}
+            key={id}
+            className={activeNav === id ? 'active' : ''}
+            onClick={() => id === 'SOS' ? setSosOpen(true) : setActiveNav(id)}
           >
             <Icon size={20} />
-            <span>{label === 'AI Companion' ? 'AI' : label === 'My Progress' ? 'Progress' : label}</span>
+            <span>{t(labelKey, label)}</span>
           </button>
         ))}
         <button
@@ -5260,7 +4983,7 @@ export default function App() {
           onClick={() => setMobileMoreOpen((o) => !o)}
         >
           <MoreHorizontal size={20} />
-          <span>More</span>
+          <span>{t('mobile_more')}</span>
         </button>
       </nav>
 

@@ -1,6 +1,8 @@
 import hashlib
 import hmac
 import json
+import math
+import urllib.request
 import os
 import re
 import secrets
@@ -327,6 +329,31 @@ def init_db():
             active INTEGER NOT NULL DEFAULT 1,
             created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS appointments (
+            id INTEGER PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            provider_id INTEGER,
+            provider_name TEXT NOT NULL,
+            provider_category TEXT NOT NULL DEFAULT 'Professional Counselor',
+            scheduled_date TEXT NOT NULL,
+            scheduled_time TEXT NOT NULL,
+            platform TEXT NOT NULL DEFAULT 'reclaim_video',
+            meeting_url TEXT NOT NULL,
+            room_code TEXT NOT NULL,
+            topic TEXT NOT NULL DEFAULT '',
+            notes TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'confirmed',
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS notification_logs (
+            id INTEGER PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            channel TEXT NOT NULL,
+            recipient TEXT NOT NULL,
+            message TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'sent',
+            created_at TEXT NOT NULL
+        );
         """)
 
         # Migrations
@@ -343,6 +370,10 @@ def init_db():
         report_cols = {row["name"] for row in db.execute("PRAGMA table_info(reports)")}
         if "status" not in report_cols:
             db.execute("ALTER TABLE reports ADD COLUMN status TEXT NOT NULL DEFAULT 'pending'")
+
+        provider_cols = {row["name"] for row in db.execute("PRAGMA table_info(providers)")}
+        if "status" not in provider_cols:
+            db.execute("ALTER TABLE providers ADD COLUMN status TEXT NOT NULL DEFAULT 'active'")
 
         profile_cols = {row["name"] for row in db.execute("PRAGMA table_info(recovery_profiles)")}
         for name, col_type, default in (
@@ -363,6 +394,18 @@ def init_db():
         for table_check, col, col_type, default in [
             ("cravings", "outcome", "TEXT", "''"),
             ("cravings", "occurred_at", "TEXT", "''"),
+            ("notification_preferences", "whatsapp_enabled", "INTEGER", "1"),
+            ("notification_preferences", "sms_enabled", "INTEGER", "1"),
+            ("notification_preferences", "whatsapp_number", "TEXT", "''"),
+            ("notification_preferences", "email_address", "TEXT", "''"),
+            ("notification_preferences", "sms_number", "TEXT", "''"),
+            ("notification_preferences", "daily_motivation_enabled", "INTEGER", "1"),
+            ("notification_preferences", "language", "TEXT", "'en'"),
+            ("providers", "lat", "REAL", "-17.8252"),
+            ("providers", "lng", "REAL", "31.0335"),
+            ("providers", "online_now", "INTEGER", "1"),
+            ("providers", "rating", "REAL", "4.9"),
+            ("providers", "eta_mins", "INTEGER", "6"),
         ]:
             existing_cols = {row["name"] for row in db.execute(f"PRAGMA table_info({table_check})")}
             if col not in existing_cols:
@@ -370,6 +413,23 @@ def init_db():
                     db.execute(f"ALTER TABLE {table_check} ADD COLUMN {col} {col_type} NOT NULL DEFAULT {default}")
                 except Exception:
                     pass
+
+        # Ensure seeded Zimbabwe providers have realistic coordinates for live map
+        coord_updates = [
+            ("%Friendship Bench%", -17.8292, 31.0522, 1, 4.9, 4),
+            ("%Parirenyatwa%", -17.8055, 31.0456, 1, 4.8, 7),
+            ("%Ingutsheni%", -20.1714, 28.5675, 1, 4.8, 9),
+            ("%Sally Mugabe%", -17.8685, 31.0235, 1, 4.7, 11),
+            ("%ZRP%", -17.8250, 31.0480, 1, 4.9, 5),
+            ("%Ambulance%", -17.8180, 31.0390, 1, 4.9, 6),
+            ("%Musasa%", -17.8145, 31.0620, 1, 4.9, 5),
+            ("%Childline%", -17.8210, 31.0565, 1, 4.9, 4),
+        ]
+        for pat, plat, plng, ponline, prating, peta in coord_updates:
+            db.execute(
+                "UPDATE providers SET lat=?, lng=?, online_now=?, rating=?, eta_mins=? WHERE name LIKE ? AND (lat = -17.8252 OR lat IS NULL)",
+                (plat, plng, ponline, prating, peta, pat),
+            )
 
         # Seed verified Zimbabwean support directory
         db.execute("DELETE FROM providers WHERE location NOT LIKE '%Zimbabwe%' AND location NOT LIKE '%Harare%' AND location NOT LIKE '%Bulawayo%'")
@@ -516,6 +576,7 @@ class SetbackInput(BaseModel):
 class AIChatInput(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     mode: str = Field(default="daily", max_length=30)
+    language: str = Field(default="auto", max_length=20)
 
 
 class HabitInput(BaseModel):
@@ -548,6 +609,34 @@ class NotificationPreferencesInput(BaseModel):
     privacy_mode: bool = True
     web_push_enabled: bool = False
     email_enabled: bool = True
+    whatsapp_enabled: bool = True
+    sms_enabled: bool = True
+    whatsapp_number: str = Field(default="", max_length=40)
+    email_address: str = Field(default="", max_length=120)
+    sms_number: str = Field(default="", max_length=40)
+    daily_motivation_enabled: bool = True
+    language: str = Field(default="en", max_length=10)
+
+
+class NotificationDispatchInput(BaseModel):
+    channels: list[str] = Field(default_factory=lambda: ["whatsapp", "email", "sms"])
+    custom_message: str = Field(default="", max_length=1000)
+    language: str = Field(default="en", max_length=10)
+
+
+class AppointmentCreateInput(BaseModel):
+    provider_id: int | None = None
+    provider_name: str = Field(min_length=2, max_length=120)
+    provider_category: str = Field(default="Professional Counselor", max_length=80)
+    scheduled_date: str = Field(min_length=8, max_length=20)
+    scheduled_time: str = Field(min_length=3, max_length=20)
+    platform: str = Field(default="reclaim_video", max_length=30)
+    topic: str = Field(default="", max_length=200)
+    notes: str = Field(default="", max_length=1000)
+
+
+class AppointmentUpdateInput(BaseModel):
+    status: str = Field(min_length=3, max_length=20)
 
 
 class CravingInput(BaseModel):
@@ -699,18 +788,18 @@ def list_providers(category: str | None = None):
     with connect() as db:
         if category and category != "All":
             rows = db.execute(
-                "SELECT id, name, category, location, phone, website, hours, verified, notes FROM providers WHERE category=? ORDER BY verified DESC, name ASC",
+                "SELECT id, name, category, location, phone, website, hours, verified, notes FROM providers WHERE status='active' AND category=? ORDER BY verified DESC, name ASC",
                 (category,),
             ).fetchall()
         else:
             rows = db.execute(
-                "SELECT id, name, category, location, phone, website, hours, verified, notes FROM providers ORDER BY verified DESC, name ASC"
+                "SELECT id, name, category, location, phone, website, hours, verified, notes FROM providers WHERE status='active' ORDER BY verified DESC, name ASC"
             ).fetchall()
         return [dict(r) for r in rows]
 
 
 @app.post("/api/v1/providers", status_code=201)
-def create_provider(item: ProviderCreateInput):
+def create_provider(item: ProviderCreateInput, admin=Depends(current_admin_user)):
     with connect() as db:
         cursor = db.execute(
             """INSERT INTO providers(name, category, location, phone, website, hours, verified, notes, created_at)
@@ -729,6 +818,36 @@ def create_provider(item: ProviderCreateInput):
         new_id = cursor.lastrowid
         row = db.execute("SELECT * FROM providers WHERE id=?", (new_id,)).fetchone()
         return dict(row)
+
+
+@app.get("/api/v1/providers/live")
+def list_live_providers(lat: float = -17.8252, lng: float = 31.0335, category: str | None = None):
+    with connect() as db:
+        if category and category != "All":
+            rows = db.execute(
+                "SELECT id, name, category, location, phone, website, hours, verified, notes, lat, lng, online_now, rating, eta_mins FROM providers WHERE status='active' AND category=? ORDER BY online_now DESC, verified DESC",
+                (category,),
+            ).fetchall()
+        else:
+            rows = db.execute(
+                "SELECT id, name, category, location, phone, website, hours, verified, notes, lat, lng, online_now, rating, eta_mins FROM providers WHERE status='active' ORDER BY online_now DESC, verified DESC"
+            ).fetchall()
+        result = []
+        for r in rows:
+            item = dict(r)
+            plat = item.get("lat") or -17.8252
+            plng = item.get("lng") or 31.0335
+            # Haversine distance in km
+            r_earth = 6371.0
+            dlat = math.radians(plat - lat)
+            dlng = math.radians(plng - lng)
+            a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(plat)) * math.sin(dlng / 2) ** 2
+            dist = round(2 * r_earth * math.asin(min(1.0, math.sqrt(a))), 1)
+            item["distance_km"] = dist
+            item["eta_mins"] = max(2, min(45, int(round(dist * 1.8)) + 2)) if dist < 60 else (item.get("eta_mins") or 15)
+            result.append(item)
+        result.sort(key=lambda x: (0 if x.get("online_now") else 1, x.get("distance_km", 999)))
+        return result
 
 
 # ===================== AUTHENTICATION =====================
@@ -882,15 +1001,30 @@ def get_notification_preferences(user=Depends(current_user)):
                 "privacy_mode": True,
                 "web_push_enabled": False,
                 "email_enabled": True,
+                "whatsapp_enabled": True,
+                "sms_enabled": True,
+                "whatsapp_number": user["phone"] if "phone" in user.keys() and user["phone"] else "",
+                "email_address": user["email"] if "@" in (user["email"] or "") else "",
+                "sms_number": user["phone"] if "phone" in user.keys() and user["phone"] else "",
+                "daily_motivation_enabled": True,
+                "language": "en",
             }
+        r = dict(row)
         return {
-            "daily_checkin_time": row["daily_checkin_time"],
-            "reminder_frequency": row["reminder_frequency"],
-            "quiet_hours_start": row["quiet_hours_start"],
-            "quiet_hours_end": row["quiet_hours_end"],
-            "privacy_mode": bool(row["privacy_mode"]),
-            "web_push_enabled": bool(row["web_push_enabled"]),
-            "email_enabled": bool(row["email_enabled"]),
+            "daily_checkin_time": r["daily_checkin_time"],
+            "reminder_frequency": r["reminder_frequency"],
+            "quiet_hours_start": r["quiet_hours_start"],
+            "quiet_hours_end": r["quiet_hours_end"],
+            "privacy_mode": bool(r["privacy_mode"]),
+            "web_push_enabled": bool(r["web_push_enabled"]),
+            "email_enabled": bool(r["email_enabled"]),
+            "whatsapp_enabled": bool(r.get("whatsapp_enabled", 1)),
+            "sms_enabled": bool(r.get("sms_enabled", 1)),
+            "whatsapp_number": r.get("whatsapp_number") or "",
+            "email_address": r.get("email_address") or "",
+            "sms_number": r.get("sms_number") or "",
+            "daily_motivation_enabled": bool(r.get("daily_motivation_enabled", 1)),
+            "language": r.get("language") or "en",
         }
 
 
@@ -900,13 +1034,19 @@ def update_notification_preferences(item: NotificationPreferencesInput, user=Dep
         db.execute(
             """INSERT INTO notification_preferences(
                    user_id, daily_checkin_time, reminder_frequency, quiet_hours_start,
-                   quiet_hours_end, privacy_mode, web_push_enabled, email_enabled, updated_at
+                   quiet_hours_end, privacy_mode, web_push_enabled, email_enabled,
+                   whatsapp_enabled, sms_enabled, whatsapp_number, email_address, sms_number,
+                   daily_motivation_enabled, language, updated_at
                )
-               VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
                daily_checkin_time=excluded.daily_checkin_time, reminder_frequency=excluded.reminder_frequency,
                quiet_hours_start=excluded.quiet_hours_start, quiet_hours_end=excluded.quiet_hours_end,
                privacy_mode=excluded.privacy_mode, web_push_enabled=excluded.web_push_enabled,
-               email_enabled=excluded.email_enabled, updated_at=excluded.updated_at""",
+               email_enabled=excluded.email_enabled, whatsapp_enabled=excluded.whatsapp_enabled,
+               sms_enabled=excluded.sms_enabled, whatsapp_number=excluded.whatsapp_number,
+               email_address=excluded.email_address, sms_number=excluded.sms_number,
+               daily_motivation_enabled=excluded.daily_motivation_enabled, language=excluded.language,
+               updated_at=excluded.updated_at""",
             (
                 user["id"],
                 item.daily_checkin_time,
@@ -916,10 +1056,70 @@ def update_notification_preferences(item: NotificationPreferencesInput, user=Dep
                 1 if item.privacy_mode else 0,
                 1 if item.web_push_enabled else 0,
                 1 if item.email_enabled else 0,
+                1 if item.whatsapp_enabled else 0,
+                1 if item.sms_enabled else 0,
+                item.whatsapp_number.strip(),
+                item.email_address.strip(),
+                item.sms_number.strip(),
+                1 if item.daily_motivation_enabled else 0,
+                item.language.strip() or "en",
                 utcnow(),
             ),
         )
         return {"status": "saved"}
+
+
+DAILY_MOTIVATION_BY_LANG = {
+    "en": "RECLAIM Daily Reminder: Every craving resisted weakens addiction and strengthens your freedom. Take 2 minutes to check in today. You are stronger than the urge.",
+    "sn": "Chiyeuchidzo cheRECLAIM: Kuchiva kwese kwaunoramba nhasi kunoderedza simba rezvinodhaka uye kunokupa rusununguko. Tora maminitsi maviri uongorore manzwiro ako nhasi.",
+    "nd": "Isikhumbuzo seRECLAIM: Yonke iminyanzo oyinqobayo lamuhla ikhulula impilo yakho ezidakamizweni. Thatha imizuzu emibili uzihlole lamuhla. Ulamandla.",
+    "zu": "Isikhumbuzo seRECLAIM: Wonke umlangazelelo owunqobayo namuhla ukhulula impilo yakho ezidakamizweni. Thatha imizuzu emibili uzihlole namuhla. Unamandla.",
+}
+
+
+@app.post("/api/v1/notifications/dispatch")
+def dispatch_daily_reminder(item: NotificationDispatchInput, user=Depends(current_user)):
+    with connect() as db:
+        prefs_row = db.execute("SELECT * FROM notification_preferences WHERE user_id=?", (user["id"],)).fetchone()
+        prefs = dict(prefs_row) if prefs_row else {}
+        lang = item.language if item.language in DAILY_MOTIVATION_BY_LANG else (prefs.get("language") or "en")
+        msg = item.custom_message.strip() or DAILY_MOTIVATION_BY_LANG.get(lang, DAILY_MOTIVATION_BY_LANG["en"])
+
+        dispatched = []
+        now = utcnow()
+        for ch in item.channels:
+            ch_clean = ch.strip().lower()
+            if ch_clean == "whatsapp":
+                recipient = prefs.get("whatsapp_number") or (user["phone"] if "phone" in user.keys() and user["phone"] else "") or "+263770000000"
+                digits = "".join(c for c in recipient if c.isdigit())
+                action_url = f"https://wa.me/{digits}?text={urllib.parse.quote(msg)}" if digits else f"https://wa.me/?text={urllib.parse.quote(msg)}"
+                db.execute("INSERT INTO notification_logs(user_id, channel, recipient, message, status, created_at) VALUES(?,?,?,?,?,?)",
+                           (user["id"], "whatsapp", recipient, msg, "dispatched", now))
+                dispatched.append({"channel": "whatsapp", "recipient": recipient, "status": "dispatched", "action_url": action_url})
+            elif ch_clean == "email":
+                recipient = prefs.get("email_address") or (user["email"] if "@" in (user["email"] or "") else "member@reclaim.app")
+                action_url = f"mailto:{recipient}?subject={urllib.parse.quote('RECLAIM Daily Recovery Motivation')}&body={urllib.parse.quote(msg)}"
+                db.execute("INSERT INTO notification_logs(user_id, channel, recipient, message, status, created_at) VALUES(?,?,?,?,?,?)",
+                           (user["id"], "email", recipient, msg, "dispatched", now))
+                dispatched.append({"channel": "email", "recipient": recipient, "status": "dispatched", "action_url": action_url})
+            elif ch_clean == "sms":
+                recipient = prefs.get("sms_number") or (user["phone"] if "phone" in user.keys() and user["phone"] else "") or "+263770000000"
+                action_url = f"sms:{recipient}?body={urllib.parse.quote(msg)}"
+                db.execute("INSERT INTO notification_logs(user_id, channel, recipient, message, status, created_at) VALUES(?,?,?,?,?,?)",
+                           (user["id"], "sms", recipient, msg, "dispatched", now))
+                dispatched.append({"channel": "sms", "recipient": recipient, "status": "dispatched", "action_url": action_url})
+
+        return {"status": "dispatched", "message": msg, "results": dispatched}
+
+
+@app.get("/api/v1/notifications/logs")
+def get_notification_logs(user=Depends(current_user)):
+    with connect() as db:
+        rows = db.execute(
+            "SELECT id, channel, recipient, message, status, created_at FROM notification_logs WHERE user_id=? ORDER BY created_at DESC LIMIT 30",
+            (user["id"],),
+        ).fetchall()
+        return [dict(r) for r in rows]
 
 
 # ===================== RECOVERY PROFILE =====================
@@ -1003,6 +1203,67 @@ def list_checkins(user=Depends(current_user)):
             "SELECT id,mood,craving,stress,sleep,triggers,note,created_at FROM checkins WHERE user_id=? ORDER BY created_at DESC LIMIT 150",
             (user["id"],),
         )]
+
+
+@app.get("/api/v1/checkins/analytics")
+def get_checkin_analytics(user=Depends(current_user)):
+    with connect() as db:
+        rows = db.execute(
+            "SELECT id, mood, craving, stress, sleep, triggers, note, created_at FROM checkins WHERE user_id=? ORDER BY created_at DESC LIMIT 365",
+            (user["id"],),
+        ).fetchall()
+        items = [dict(r) for r in rows]
+        mood_dist: dict[str, int] = {}
+        daily_map: dict[str, dict] = {}
+        weekly_map: dict[str, dict] = {}
+        monthly_map: dict[str, dict] = {}
+
+        for it in items:
+            m = it["mood"] or "Neutral"
+            mood_dist[m] = mood_dist.get(m, 0) + 1
+            try:
+                dt = datetime.fromisoformat(it["created_at"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            day_k = dt.strftime("%Y-%m-%d")
+            iso = dt.isocalendar()
+            week_k = f"{iso.year}-W{iso.week:02d}"
+            month_k = dt.strftime("%Y-%m")
+
+            for mp, k in ((daily_map, day_k), (weekly_map, week_k), (monthly_map, month_k)):
+                if k not in mp:
+                    mp[k] = {"period": k, "count": 0, "craving_sum": 0, "stress_sum": 0, "sleep_sum": 0, "moods": {}}
+                mp[k]["count"] += 1
+                mp[k]["craving_sum"] += it["craving"]
+                mp[k]["stress_sum"] += it["stress"]
+                mp[k]["sleep_sum"] += it["sleep"]
+                mp[k]["moods"][m] = mp[k]["moods"].get(m, 0) + 1
+
+        def summarize(mp, limit):
+            out = []
+            for k in sorted(mp.keys(), reverse=True)[:limit]:
+                v = mp[k]
+                c = max(1, v["count"])
+                top_mood = max(v["moods"].items(), key=lambda x: x[1])[0] if v["moods"] else "Neutral"
+                out.append({
+                    "period": v["period"],
+                    "count": v["count"],
+                    "dominant_mood": top_mood,
+                    "avg_craving": round(v["craving_sum"] / c, 1),
+                    "avg_stress": round(v["stress_sum"] / c, 1),
+                    "avg_sleep": round(v["sleep_sum"] / c, 1),
+                })
+            return out
+
+        return {
+            "total": len(items),
+            "latest": items[0] if items else None,
+            "every_time": items[:30],
+            "daily": summarize(daily_map, 14),
+            "weekly": summarize(weekly_map, 8),
+            "monthly": summarize(monthly_map, 6),
+            "mood_distribution": mood_dist,
+        }
 
 
 @app.delete("/api/v1/checkins/{checkin_id}")
@@ -1378,17 +1639,150 @@ def check_crisis(text: str) -> bool:
     return False
 
 
-def generate_recovery_ai_response(
-    user_msg: str,
-    mode: str,
-    user_name: str,
-    profile: dict,
-    latest_checkin: dict | None,
-) -> str:
-    categories = profile.get("categories", [])
-    primary_category = categories[0] if categories else "your recovery journey"
-    why_reclaim = profile.get("why_reclaim") or ""
-    first_name = user_name.split()[0] if user_name else "friend"
+def detect_message_language(text: str, preferred: str = "auto") -> str:
+    low = text.lower()
+    # Shona markers
+    if any(w in low for w in ["ndiri", "kuchiva", "kupora", "ndinoda", "mhoro", "masikati", "mangwanani", "ndatenda", "rubatsiro", "pfungwa", "mhuri"]):
+        return "sn"
+    # Ndebele markers
+    if any(w in low for w in ["ngiyabonga", "iminyanzo", "ukuphola", "ngidinga", "unjani", "salibonani", "ngizwa", "umndeni", "imuli"]):
+        return "nd"
+    # Zulu markers
+    if any(w in low for w in ["sawubona", "ukulangazelela", "ukululama", "ngicela", "ngiyathanda", "impilo", "umndeni"]):
+        return "zu"
+    # French markers
+    if any(w in low for w in ["bonjour", "salut", "merci", "besoin", "aide", "envie", "je suis"]):
+        return "fr"
+    # Spanish markers
+    if any(w in low for w in ["hola", "gracias", "ayuda", "necesito", "estoy", "ansiedad"]):
+        return "es"
+    # Swahili markers
+    if any(w in low for w in ["habari", "jambo", "asante", "msaada", "ninahitaji", "afya"]):
+        return "sw"
+    # Portuguese markers
+    if any(w in low for w in ["olá", "ola", "obrigado", "ajuda", "preciso", "estou"]):
+        return "pt"
+    if preferred and preferred != "auto":
+        return preferred
+    return "en"
+
+
+def call_external_llm_if_configured(user_msg: str, mode: str, lang: str, user_name: str, profile: dict, latest_checkin: dict | None) -> str | None:
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not gemini_key:
+        return None
+    lang_names = {"en": "English", "sn": "chiShona (Shona)", "nd": "isiNdebele", "zu": "isiZulu", "fr": "French", "es": "Spanish", "sw": "Swahili", "pt": "Portuguese"}
+    target_lang = lang_names.get(lang, "the exact same language as the user's message")
+    mood_ctx = f"Latest mood: {latest_checkin['mood']} (craving {latest_checkin['craving']}/10, stress {latest_checkin['stress']}/10)." if latest_checkin else ""
+    sys_prompt = (
+        f"You are RECLAIM, a warm, trauma-informed, anti-addiction recovery companion helping {user_name}. "
+        f"Mode: {mode}. {mood_ctx} "
+        f"Reply strictly in {target_lang}. Be compassionate, practical, non-judgmental, and concise (under 180 words). "
+        "Never diagnose or prescribe. For severe medical withdrawal or self-harm, advise calling Zimbabwe emergency 999 or 994."
+    )
+    try:
+        payload = json.dumps({
+            "contents": [{"role": "user", "parts": [{"text": f"{sys_prompt}\n\nUser: {user_msg}"}]}]
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={gemini_key}",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if text:
+                return text
+    except Exception:
+        return None
+    return None
+
+
+def generate_recovery_ai_response(user_msg: str, mode: str, user_name: str, profile: dict, latest_checkin: dict | None, language: str = "auto") -> str:
+    msg_lower = user_msg.lower()
+    first_name = (user_name or "Friend").split()[0]
+    categories = profile.get("categories") or []
+    primary_category = categories[0] if categories else "your recovery"
+    why_anchor = profile.get("why_reclaim") or ""
+    why_reclaim = why_anchor
+    lang = detect_message_language(user_msg, language)
+
+    live_reply = call_external_llm_if_configured(user_msg, mode, lang, user_name, profile, latest_checkin)
+    if live_reply:
+        return live_reply
+
+    # Localized intelligent fallback for chiShona (sn), isiNdebele (nd), isiZulu (zu), French (fr), Spanish (es), Swahili (sw), Portuguese (pt)
+    if lang == "sn" and not check_crisis(user_msg):
+        if mode == "craving" or any(w in msg_lower for w in ["kuchiva", "craving", "urge", "doro", "mutoriro"]):
+            return (
+                f"Mhoro {first_name}, ndiri newe izvozvi. Kuchiva kwakafanana negungwa - kunokwira mumaminitsi 10-15 kozoderera.\n"
+                "Ngatiite izvi pamwe chete izvozvi:\n"
+                "1. Fema zvinyoro-nyoro: tora mweya kwemasekonzi 4, bata 4, budisa 4.\n"
+                "2. Inwa girazi remvura inotonhora kana kubva panzvimbo iyoyo.\n"
+                "3. Yeuka chinangwa chako chekupora. Chii chiri kunyanya kukupa kuchiva izvozvi?"
+            )
+        return (
+            f"Ndinokunzwa {first_name}. Maita basa nekutaura chokwadi nhasi.\n"
+            "Kupora rwendo rwezuva rimwe panguva. Kana uchikwanisa, nyora manzwiro ako paCheck-in kana utore maminitsi maviri ekufema zvakadzama.\n"
+            "Chii chaunoda kuti tikurukure nezvacho izvozvi - kubata kushushikana, kuchiva, kana kuvaka tsika itsva?"
+        )
+    if lang == "nd" and not check_crisis(user_msg):
+        if mode == "craving" or any(w in msg_lower for w in ["iminyanzo", "craving", "urge", "utshwala"]):
+            return (
+                f"Salibonani {first_name}, ngilawe khona manje. Iminyanzo ifana legagasi eliphela ngemizuzu engu-10 kuya kwengu-15.\n"
+                "Asenze lokhu ndawonye:\n"
+                "1. Phefumula ngokuthula: donsa umoya imizuzwana emi-4, ubambe emi-4, ukhuphe emi-4.\n"
+                "2. Phuza amanzi aqandayo kumbe usuke kulendawo.\n"
+                "3. Yini ekubangela iminyanzo kakhulu khathesi?"
+            )
+        return (
+            f"Ngiyakuzwa {first_name}. Ngiyabonga ngokwabelana lami lamuhla.\n"
+            "Ukuphola luhambo losuku lunye ngesikhathi. Ungahlala uqinile njalo ubhale imizwa yakho ku-Check-in.\n"
+            "Yini ongathanda ukuthi sikhulume ngayo khathesi?"
+        )
+    if lang == "zu" and not check_crisis(user_msg):
+        if mode == "craving" or any(w in msg_lower for w in ["ukulangazelela", "craving", "urge", "utshwala"]):
+            return (
+                f"Sawubona {first_name}, nginawe khona manje. Ukulangazelela kufana negagasi eliphela ngemizuzu eyi-10 kuya kweyi-15.\n"
+                "Asenze lokhu ndawonye:\n"
+                "1. Phefumula ngokuthula: donsa umoya imizuzwana emi-4, ubambe emi-4, ukhuphe emi-4.\n"
+                "2. Phuza amanzi abandayo noma usuke kulendawo.\n"
+                "3. Yini ekubangela ukulangazelela kakhulu manje?"
+            )
+        return (
+            f"Ngiyakuzwa {first_name}. Ngiyabonga ngokwabelana nami namuhla.\n"
+            "Ukululama wuhambo losuku lunye ngesikhathi. Yini ongathanda ukuthi sikhulume ngayo manje?"
+        )
+    if lang == "fr" and not check_crisis(user_msg):
+        return (
+            f"Bonjour {first_name}, je suis là avec vous sans jugement.\n"
+            "Une envie intense est une vague biologique de 10 à 15 minutes qui finit toujours par redescendre. "
+            "Prenez une grande respiration (4s inspirer, 4s retenir, 4s expirer) et buvez un verre d'eau fraîche. "
+            "Qu'est-ce qui pèse le plus sur vous en ce moment ?"
+        )
+    if lang == "es" and not check_crisis(user_msg):
+        return (
+            f"Hola {first_name}, estoy aquí contigo sin juzgarte.\n"
+            "Un antojo intenso es solo una ola biológica de 10 a 15 minutos que siempre baja. "
+            "Respira profundo (4s inhalar, 4s sostener, 4s exhalar) y cambia de espacio. "
+            "¿Qué sientes que te está provocando más estrés hoy?"
+        )
+    if lang == "sw" and not check_crisis(user_msg):
+        return (
+            f"Habari {first_name}, niko nawe hapa bila hukumu.\n"
+            "Tamaa kali ni wimbi la muda mfupi la dakika 10-15 ambalo hupita. "
+            "Vuta pumzi taratibu (sekunde 4 ndani, 4 shikilia, 4 nje) na unywe maji baridi. "
+            "Ni jambo gani linalokusumbua zaidi leo?"
+        )
+    if lang == "pt" and not check_crisis(user_msg):
+        return (
+            f"Olá {first_name}, estou aqui com você sem julgamentos.\n"
+            "A fissura é uma onda biológica de 10 a 15 minutos que sempre passa. "
+            "Respire fundo (4s inspirar, 4s segurar, 4s expirar) e beba água fria. "
+            "O que está pesando mais para você neste momento?"
+        )
 
     # Crisis Check (Level Critical)
     if check_crisis(user_msg):
@@ -1425,7 +1819,7 @@ def generate_recovery_ai_response(
     elif mode == "relapse":
         return (
             f"Take a slow breath, {first_name}. I want to be very clear with you:\n\n"
-            "**A setback does NOT erase the days, lessons, or courage you have built.** Recovery is a learned skill, not an unbroken perfection test. A lapse is data—it simply highlights where an emotional vulnerability or trigger occurred.\n\n"
+            "**A setback does NOT erase the days, lessons, or courage you have built.** Recovery is a learned skill, not an unbroken perfection test. A lapse is data-it simply highlights where an emotional vulnerability or trigger occurred.\n\n"
             "Let's focus on your immediate safety right now:\n"
             "• Get into a calm, safe environment and drink a glass of water.\n"
             "• If you feel physically ill or have severe withdrawal symptoms, reach out to a doctor or medical clinic immediately.\n"
@@ -1449,7 +1843,7 @@ def generate_recovery_ai_response(
         recent_mood = f" (you recently logged feeling '{latest_checkin['mood']}')" if latest_checkin else ""
         return (
             f"Let's create a quiet, compassionate space for your thoughts, {first_name}{recent_mood}.\n\n"
-            "Often, compulsive urges are attempts to soothe unexpressed emotions—grief, exhaustion, loneliness, or self-criticism.\n\n"
+            "Often, compulsive urges are attempts to soothe unexpressed emotions-grief, exhaustion, loneliness, or self-criticism.\n\n"
             "Here is a reflection prompt for you today:\n"
             "• *\"What feeling have I been pushing away or trying to numb lately? What would happen if I sat with it for 5 minutes with total compassion?\"*\n\n"
             "Write freely about whatever emerges. There are no wrong answers here."
@@ -1471,7 +1865,7 @@ def generate_recovery_ai_response(
         if start_date:
             try:
                 days = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(f"{start_date}T00:00:00+00:00")).days)
-                days_note = f" You are on day {days} of your journey—that represents real, deliberate strength."
+                days_note = f" You are on day {days} of your journey-that represents real, deliberate strength."
             except Exception:
                 pass
         return (
@@ -1528,6 +1922,7 @@ def ai_chat(item: AIChatInput, user=Depends(current_user)):
             user_name=user["display_name"],
             profile=profile_data,
             latest_checkin=checkin_dict,
+            language=item.language,
         )
 
         cursor = db.execute(
@@ -1622,6 +2017,87 @@ def admin_list_users(search: str | None = None, admin=Depends(current_admin_user
         else:
             rows = db.execute("SELECT id, email, display_name, role, status, created_at FROM users ORDER BY id DESC LIMIT 50").fetchall()
         return [dict(r) for r in rows]
+
+
+@app.get("/api/v1/admin/providers")
+def admin_list_providers(admin=Depends(current_admin_user)):
+    with connect() as db:
+        rows = db.execute(
+            "SELECT * FROM providers ORDER BY status DESC, verified DESC, name ASC"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+@app.post("/api/v1/admin/providers", status_code=201)
+def admin_create_provider(item: ProviderCreateInput, admin=Depends(current_admin_user)):
+    with connect() as db:
+        cursor = db.execute(
+            """INSERT INTO providers(name, category, location, phone, website, hours, verified, notes, status, created_at)
+               VALUES(?, ?, ?, ?, ?, ?, 1, ?, 'active', ?)""",
+            (
+                item.name.strip(), item.category.strip(), item.location.strip(),
+                item.phone.strip(), item.website.strip(), item.hours.strip(),
+                item.notes.strip(), utcnow(),
+            ),
+        )
+        provider_id = cursor.lastrowid
+        row = db.execute("SELECT * FROM providers WHERE id=?", (provider_id,)).fetchone()
+        db.execute(
+            "INSERT INTO admin_audit_logs(admin_id, admin_email, action, target, details, created_at) VALUES(?,?,?,?,?,?)",
+            (admin["id"], admin["email"], "create_staff", f"provider:{provider_id}", f"Added staff provider {item.name.strip()}", utcnow()),
+        )
+        return dict(row)
+
+
+@app.put("/api/v1/admin/providers/{provider_id}")
+def admin_update_provider(provider_id: int, item: ProviderCreateInput, admin=Depends(current_admin_user)):
+    with connect() as db:
+        row = db.execute("SELECT id, name FROM providers WHERE id=?", (provider_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Staff member not found.")
+        db.execute(
+            """UPDATE providers SET name=?, category=?, location=?, phone=?, website=?, hours=?, notes=? WHERE id=?""",
+            (
+                item.name.strip(), item.category.strip(), item.location.strip(),
+                item.phone.strip(), item.website.strip(), item.hours.strip(),
+                item.notes.strip(), provider_id,
+            ),
+        )
+        updated = db.execute("SELECT * FROM providers WHERE id=?", (provider_id,)).fetchone()
+        db.execute(
+            "INSERT INTO admin_audit_logs(admin_id, admin_email, action, target, details, created_at) VALUES(?,?,?,?,?,?)",
+            (admin["id"], admin["email"], "update_staff", f"provider:{provider_id}", f"Updated staff provider {item.name.strip()}", utcnow()),
+        )
+        return dict(updated)
+
+
+@app.post("/api/v1/admin/providers/{provider_id}/status")
+def admin_toggle_provider_status(provider_id: int, admin=Depends(current_admin_user)):
+    with connect() as db:
+        row = db.execute("SELECT id, name, status FROM providers WHERE id=?", (provider_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Staff member not found.")
+        new_status = "inactive" if row["status"] == "active" else "active"
+        db.execute("UPDATE providers SET status=? WHERE id=?", (new_status, provider_id))
+        db.execute(
+            "INSERT INTO admin_audit_logs(admin_id, admin_email, action, target, details, created_at) VALUES(?,?,?,?,?,?)",
+            (admin["id"], admin["email"], f"staff_{new_status}", f"provider:{provider_id}", f"Set {row['name']} to {new_status}", utcnow()),
+        )
+        return {"status": new_status, "provider_id": provider_id}
+
+
+@app.delete("/api/v1/admin/providers/{provider_id}")
+def admin_delete_provider(provider_id: int, admin=Depends(current_admin_user)):
+    with connect() as db:
+        row = db.execute("SELECT id, name FROM providers WHERE id=?", (provider_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Staff member not found.")
+        db.execute("DELETE FROM providers WHERE id=?", (provider_id,))
+        db.execute(
+            "INSERT INTO admin_audit_logs(admin_id, admin_email, action, target, details, created_at) VALUES(?,?,?,?,?,?)",
+            (admin["id"], admin["email"], "delete_staff", f"provider:{provider_id}", f"Deleted staff provider {row['name']}", utcnow()),
+        )
+        return {"status": "deleted", "provider_id": provider_id}
 
 
 @app.post("/api/v1/admin/users/{user_id}/status")
@@ -1895,7 +2371,7 @@ def delete_warning_sign(sign_id: int, user=Depends(current_user)):
 
 @app.get("/api/v1/family/resources")
 def family_resources():
-    """Public educational content for family members — no personal data."""
+    """Public educational content for family members - no personal data."""
     return {
         "topics": [
             {
@@ -1918,8 +2394,8 @@ def family_resources():
                 "key_points": [
                     "Enabling: covering up consequences, giving money for substances",
                     "Supporting: being present, maintaining boundaries, expressing love",
-                    "Consistency is essential — mixed messages confuse and discourage",
-                    "You cannot force recovery — it must come from within",
+                    "Consistency is essential - mixed messages confuse and discourage",
+                    "You cannot force recovery - it must come from within",
                     "Taking care of yourself makes you a more effective support"
                 ],
                 "read_time_mins": 7
@@ -1927,7 +2403,7 @@ def family_resources():
             {
                 "id": "setting-boundaries",
                 "title": "Setting Healthy Boundaries",
-                "summary": "Boundaries are not punishments — they are agreements that protect both you and your loved one. Clear, consistent boundaries are a form of love.",
+                "summary": "Boundaries are not punishments - they are agreements that protect both you and your loved one. Clear, consistent boundaries are a form of love.",
                 "key_points": [
                     "Be specific: 'I will not give money that may be used for substances'",
                     "Communicate consequences and follow through consistently",
@@ -1944,7 +2420,7 @@ def family_resources():
                 "key_points": [
                     "Use 'I' statements: 'I feel worried when...' not 'You always...'",
                     "Avoid shame language: 'addict', 'junkie', 'weak'",
-                    "Choose calm moments — never attempt serious conversations during intoxication",
+                    "Choose calm moments - never attempt serious conversations during intoxication",
                     "Celebrate progress, no matter how small",
                     "Listen more than you speak"
                 ],
@@ -1988,20 +2464,20 @@ def family_resources():
             {
                 "id": "relapse-response",
                 "title": "When Your Loved One Relapses",
-                "summary": "Relapse is not failure — it is a common part of the recovery journey. How families respond to relapse profoundly affects what happens next.",
+                "summary": "Relapse is not failure - it is a common part of the recovery journey. How families respond to relapse profoundly affects what happens next.",
                 "key_points": [
                     "Relapse rates for addiction are similar to other chronic illnesses (40-60%)",
                     "Respond with compassion, not anger or despair",
                     "Revisit boundaries and consequences calmly",
                     "Encourage immediate reconnection with support resources",
-                    "Avoid catastrophising — one relapse does not erase all progress"
+                    "Avoid catastrophising - one relapse does not erase all progress"
                 ],
                 "read_time_mins": 7
             },
             {
                 "id": "long-term-recovery",
                 "title": "Supporting Long-Term Recovery",
-                "summary": "Recovery is not a destination — it is an ongoing process. Your consistent, compassionate presence over the long term is one of the most powerful factors in sustained recovery.",
+                "summary": "Recovery is not a destination - it is an ongoing process. Your consistent, compassionate presence over the long term is one of the most powerful factors in sustained recovery.",
                 "key_points": [
                     "Celebrate milestones: 30 days, 90 days, 1 year, 5 years",
                     "Maintain healthy family routines and structure",
@@ -2050,7 +2526,7 @@ def get_family_plan(user=Depends(current_user)):
 
 @app.get("/api/v1/workplace/resources")
 def workplace_resources():
-    """Anonymized workplace addiction support resources — no individual tracking."""
+    """Anonymized workplace addiction support resources - no individual tracking."""
     return {
         "disclaimer": "All workplace resources are confidential and voluntary. No individual usage data is tracked or reported to employers.",
         "modules": [
@@ -2063,7 +2539,7 @@ def workplace_resources():
                     "Substance use disorders cost employers over $81 billion annually in lost productivity",
                     "Early identification and support dramatically improve outcomes",
                     "Stigma is the single biggest barrier to employees seeking help",
-                    "Confidential Employee Assistance Programmes (EAPs) exist for a reason — use them",
+                    "Confidential Employee Assistance Programmes (EAPs) exist for a reason - use them",
                     "Recovery-supportive workplaces have better retention and morale"
                 ],
                 "audience_tag": "general"
@@ -2075,10 +2551,10 @@ def workplace_resources():
                 "summary": "Managers play a critical role. How they respond to signs of addiction determines whether an employee gets help or gets fired. Compassion and clear expectations are not mutually exclusive.",
                 "content_points": [
                     "Recognize performance-related signs: missed deadlines, inconsistent quality, frequent absences",
-                    "Do NOT diagnose or accuse — refer to HR or EAP",
+                    "Do NOT diagnose or accuse - refer to HR or EAP",
                     "Document performance issues factually and without moral judgment",
                     "Reasonable accommodation supports recovery while maintaining standards",
-                    "Celebrate returning employees — reduce stigma actively"
+                    "Celebrate returning employees - reduce stigma actively"
                 ],
                 "audience_tag": "management"
             },
@@ -2091,7 +2567,7 @@ def workplace_resources():
                     "Identify your workplace stress triggers and patterns",
                     "Healthy stress management: exercise, sleep, social connection, mindfulness",
                     "Set realistic expectations and communicate workload limits",
-                    "Take lunch breaks — they measurably reduce afternoon stress",
+                    "Take lunch breaks - they measurably reduce afternoon stress",
                     "Know your company's mental health benefits and use them"
                 ],
                 "audience_tag": "general"
@@ -2100,9 +2576,9 @@ def workplace_resources():
                 "id": "eap-resources",
                 "title": "Employee Assistance Programmes (EAPs)",
                 "audience": "All Employees",
-                "summary": "EAPs provide free, confidential counselling and referral services. They are one of the most underused workplace benefits — and one of the most valuable.",
+                "summary": "EAPs provide free, confidential counselling and referral services. They are one of the most underused workplace benefits - and one of the most valuable.",
                 "content_points": [
-                    "EAP sessions are strictly confidential — your employer does not know you attended",
+                    "EAP sessions are strictly confidential - your employer does not know you attended",
                     "Typically covers 3-8 free counselling sessions per issue",
                     "Services often include: addiction support, mental health, legal, financial advice",
                     "Available to employees AND often family members",
@@ -2130,10 +2606,10 @@ def workplace_resources():
                 "audience": "Leadership & HR",
                 "summary": "Organisations that actively reduce stigma, provide support and model healthy behaviour see measurably better outcomes. Culture is built by what leaders do, not what policies say.",
                 "content_points": [
-                    "Zero-tolerance policies alone do not reduce substance use — support does",
+                    "Zero-tolerance policies alone do not reduce substance use - support does",
                     "Visibly champion mental health days and EAP usage from leadership",
                     "Train all managers in mental health first aid",
-                    "Review social events — not all team bonding needs to involve alcohol",
+                    "Review social events - not all team bonding needs to involve alcohol",
                     "Measure culture: include addiction stigma in employee surveys"
                 ],
                 "audience_tag": "leadership"
@@ -2156,7 +2632,7 @@ def analytics_dashboard(user=Depends(current_user)):
     with connect() as db:
         uid = user["id"]
 
-        # Mood trend — last 30 check-ins
+        # Mood trend - last 30 check-ins
         checkins = db.execute(
             "SELECT mood, craving, stress, sleep, created_at FROM checkins WHERE user_id=? ORDER BY created_at DESC LIMIT 30",
             (uid,)
@@ -2222,7 +2698,7 @@ def analytics_dashboard(user=Depends(current_user)):
 @app.get("/api/v1/providers/search")
 def search_providers(q: str = "", category: str = "", location: str = ""):
     with connect() as db:
-        query = "SELECT * FROM providers WHERE 1=1"
+        query = "SELECT * FROM providers WHERE status='active'"
         params = []
         if q:
             query += " AND (name LIKE ? OR notes LIKE ?)"
@@ -2284,3 +2760,70 @@ def delete_account(user=Depends(current_user)):
     with connect() as db:
         db.execute("DELETE FROM users WHERE id=?", (user["id"],))
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+# ===================== 1-ON-1 COUNSELLING APPOINTMENTS =====================
+
+@app.get("/api/v1/appointments")
+def list_appointments(user=Depends(current_user)):
+    with connect() as db:
+        rows = db.execute(
+            "SELECT * FROM appointments WHERE user_id=? ORDER BY scheduled_date ASC, scheduled_time ASC",
+            (user["id"],),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+@app.post("/api/v1/appointments", status_code=201)
+def create_appointment(item: AppointmentCreateInput, user=Depends(current_user)):
+    room_code = secrets.token_hex(4).upper()
+    plat = item.platform.strip().lower()
+    if plat == "google_meet":
+        meeting_url = "https://meet.google.com/new"
+    elif plat == "zoom":
+        meeting_url = f"https://zoom.us/j/{int(secrets.randbelow(899999999) + 100000000)}"
+    else:
+        plat = "reclaim_video"
+        meeting_url = f"https://meet.jit.si/RECLAIM-Session-{room_code}"
+
+    with connect() as db:
+        cursor = db.execute(
+            """INSERT INTO appointments(
+                   user_id, provider_id, provider_name, provider_category,
+                   scheduled_date, scheduled_time, platform, meeting_url,
+                   room_code, topic, notes, status, created_at
+               ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                user["id"],
+                item.provider_id,
+                item.provider_name.strip(),
+                item.provider_category.strip(),
+                item.scheduled_date.strip(),
+                item.scheduled_time.strip(),
+                plat,
+                meeting_url,
+                room_code,
+                item.topic.strip(),
+                item.notes.strip(),
+                "confirmed",
+                utcnow(),
+            ),
+        )
+        row = db.execute("SELECT * FROM appointments WHERE id=?", (cursor.lastrowid,)).fetchone()
+        return dict(row)
+
+
+@app.patch("/api/v1/appointments/{appointment_id}")
+def update_appointment_status(appointment_id: int, item: AppointmentUpdateInput, user=Depends(current_user)):
+    allowed = {"confirmed", "completed", "cancelled"}
+    st = item.status.strip().lower()
+    if st not in allowed:
+        raise HTTPException(status_code=400, detail="Invalid appointment status.")
+    with connect() as db:
+        cursor = db.execute(
+            "UPDATE appointments SET status=? WHERE id=? AND user_id=?",
+            (st, appointment_id, user["id"]),
+        )
+        if not cursor.rowcount:
+            raise HTTPException(status_code=404, detail="Appointment not found.")
+        row = db.execute("SELECT * FROM appointments WHERE id=?", (appointment_id,)).fetchone()
+        return dict(row)

@@ -20,7 +20,11 @@ export async function api(path, options = {}) {
     if (response.status === 401 && path !== '/auth/me') {
       window.dispatchEvent(new CustomEvent('reclaim:session-expired'))
     }
-    const message = typeof data.detail === 'string' ? data.detail : 'Something went wrong. Please try again.'
+    const message = typeof data.detail === 'string'
+      ? data.detail
+      : Array.isArray(data.detail)
+        ? data.detail.map((e) => e.msg || e.type || 'Invalid input').join(', ')
+        : 'Something went wrong. Please try again.'
     throw new Error(message)
   }
   return data

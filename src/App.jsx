@@ -1808,7 +1808,7 @@ export default function App() {
   if (!authReady) {
     return (
       <div className="auth-loading" aria-label="Loading RECLAIM">
-        <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
+        <img src="/reclaim-logo-256.webp" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
       </div>
     )
   }
@@ -1823,7 +1823,7 @@ export default function App() {
         <header className="public-nav">
           <div className="public-nav-inner">
             <button className="public-brand" onClick={() => { setPublicPage('Home'); setPublicMenuOpen(false) }}>
-              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }} />
+              <img src="/reclaim-logo-256.webp" alt="RECLAIM Logo" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }} />
               <span>RECLAIM</span>
             </button>
 
@@ -1916,7 +1916,7 @@ export default function App() {
                 <div className="hero-interactive-card">
                   <div style={{ textAlign: 'center', marginBottom: 14 }}>
                     <img
-                      src="/reclaim-logo.jpg"
+                      src="/reclaim-logo-256.webp"
                       alt="RECLAIM — Your journey. Your recovery. Your life."
                       style={{ width: '100%', borderRadius: 14, boxShadow: '0 8px 24px rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.15)' }}
                     />
@@ -2231,7 +2231,7 @@ export default function App() {
           <div className="public-footer-inner">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#fff', font: '700 20px Manrope', marginBottom: 10 }}>
-                <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
+                <img src="/reclaim-logo-256.webp" alt="RECLAIM Logo" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
                 <span>RECLAIM</span>
               </div>
               <p style={{ margin: '0 0 8px' }}>{t('brand_sub')}</p>
@@ -2280,7 +2280,7 @@ export default function App() {
             <section className="onboarding-modal auth-modal-enhanced" style={{ textAlign: 'center' }} role="dialog" aria-modal="true" aria-label={authMode === 'register' ? t('start_recovery') : t('sign_in')}>
               <div className="auth-hero-banner">
                 <button className="modal-close" aria-label="Close" style={{ color: '#fff', background: 'rgba(255,255,255,0.18)' }} onClick={() => setViewMode('public')}><X size={18} /></button>
-                <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 64, height: 64, borderRadius: 16, margin: '0 auto 10px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 22px rgba(0,0,0,0.25)', border: '2px solid rgba(255,255,255,0.35)' }} />
+                <img src="/reclaim-logo-256.webp" alt="RECLAIM Logo" style={{ width: 64, height: 64, borderRadius: 16, margin: '0 auto 10px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 22px rgba(0,0,0,0.25)', border: '2px solid rgba(255,255,255,0.35)' }} />
                 <h2>{authMode === 'register' ? t('auth_begin_journey') : t('auth_welcome_back')}</h2>
                 <p>{t('auth_confidential_note')}</p>
                 <div className="auth-benefits-strip">
@@ -2783,7 +2783,7 @@ export default function App() {
   if (!user) {
     return (
       <div className="auth-loading" aria-label="Loading RECLAIM">
-        <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
+        <img src="/reclaim-logo-256.webp" alt="RECLAIM" style={{ width: 56, height: 56, borderRadius: 14, objectFit: 'cover', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }} />
       </div>
     )
   }
@@ -2793,7 +2793,7 @@ export default function App() {
       {/* Sidebar Navigation */}
       <aside className="sidebar">
         <button className="brand" aria-label="Reclaim home" onClick={() => setActiveNav('Home')}>
-          <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
+          <img src="/reclaim-logo-256.webp" alt="RECLAIM" style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }} />
           <span>RECLAIM</span>
         </button>
 
@@ -5856,7 +5856,7 @@ export default function App() {
             {/* Step 0: Welcome */}
             {onboardingStep === 0 && (
               <div className="onboarding-step" style={{ textAlign: 'center' }}>
-                <img src="/reclaim-logo.jpg" alt="RECLAIM" style={{ width: 84, height: 84, borderRadius: 20, margin: '0 auto 16px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 24px rgba(0,0,0,0.18)' }} />
+                <img src="/reclaim-logo-256.webp" alt="RECLAIM" style={{ width: 84, height: 84, borderRadius: 20, margin: '0 auto 16px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 24px rgba(0,0,0,0.18)' }} />
                 <p className="card-label">STEP 1 OF 8 · WELCOME TO RECLAIM</p>
                 <h2>A Space for Your Healing</h2>
                 <p>Welcome to RECLAIM. This is a non-judgmental space where you can work toward a healthier, grounded life at your own pace. You are not broken, and you are not judged here.</p>

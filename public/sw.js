@@ -1,5 +1,5 @@
-const CACHE = 'reclaim-shell-v1'
-const SHELL = ['/', '/manifest.webmanifest', '/reclaim.svg']
+const CACHE = 'reclaim-shell-v2'
+const SHELL = ['/', '/manifest.webmanifest', '/reclaim.svg', '/reclaim-logo.jpg', '/reclaim-logo-256.webp']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)))

@@ -963,6 +963,22 @@ export default function App() {
     }
   }
 
+  // One-click demo entry: no password, no OTP, no onboarding
+  const enterDemo = async () => {
+    if (busy) return
+    setBusy(true)
+    setAuthError('')
+    try {
+      const demoUser = await api('/auth/demo', { method: 'POST' })
+      setUser(demoUser)
+      setViewMode('app')
+    } catch (err) {
+      setAuthError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const openNewStaffModal = () => {
     setEditingStaffId(null)
     setStaffForm({
@@ -1903,13 +1919,17 @@ export default function App() {
                   <h1>{t('hero_title_1')} <span>{t('hero_title_2')}</span></h1>
                   <p>{t('hero_subtitle')}</p>
                   <div className="hero-cta-group">
-                    <button className="hero-btn-primary" onClick={() => { setAuthMode('register'); setViewMode('login_modal') }}>
+                    <button className="hero-btn-primary" onClick={enterDemo} disabled={busy}>
+                      <Sparkles size={17} /> {t('demo_enter')}
+                    </button>
+                    <button className="hero-btn-secondary" onClick={() => { setAuthMode('register'); setViewMode('login_modal') }}>
                       {t('hero_cta_start')} <ChevronRight size={17} />
                     </button>
                     <button className="hero-btn-secondary" onClick={() => setSosOpen(true)}>
                       <LifeBuoy size={17} color="#a9cdb4" /> {t('hero_cta_sos')}
                     </button>
                   </div>
+                  {authError && <p style={{ color: '#fecaca', fontSize: 12.5, margin: '10px 0 0' }}>{authError}</p>}
                 </div>
 
                 {/* Hero Interactive Showcase Card */}
@@ -2290,6 +2310,11 @@ export default function App() {
                 </div>
               </div>
               <div className="auth-body-pad">
+
+              <button type="button" className="demo-entry-btn" onClick={enterDemo} disabled={busy}>
+                <Sparkles size={16} /> {busy ? t('auth_please_wait') : t('demo_enter')}
+              </button>
+              <p className="demo-entry-sub">{t('demo_sub')}</p>
 
 
 

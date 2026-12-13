@@ -6,7 +6,7 @@ import urllib.request
 import os
 import re
 import secrets
-import sqlite3
+import sqlite_compat as sqlite3
 import time
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
@@ -17,6 +17,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 BASE_DIR = Path(__file__).resolve().parent
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(BASE_DIR / ".env")
+except ImportError:  # python-dotenv is optional
+    pass
 DB = Path(os.environ.get("RECLAIM_DB", BASE_DIR / "reclaim.db"))
 SESSION_COOKIE = "reclaim_session"
 SESSION_DAYS = 7
@@ -474,10 +480,11 @@ def init_db():
                     "Anonymous Member"
                 )
             ]
+            seed_user = db.execute("SELECT id FROM users ORDER BY id LIMIT 1").fetchone()
             for body, cat, anon in testimonies:
                 db.execute(
-                    "INSERT INTO posts(user_id, body, category, anonymous_name, created_at) VALUES(1, ?, ?, ?, ?)",
-                    (body, cat, anon, utcnow())
+                    "INSERT INTO posts(user_id, body, category, anonymous_name, created_at) VALUES(?, ?, ?, ?, ?)",
+                    (seed_user["id"] if seed_user else None, body, cat, anon, utcnow())
                 )
 
         try:
@@ -886,6 +893,28 @@ def login(item: LoginInput, request: Request, response: Response):
         raise HTTPException(status_code=401, detail="Email or password is incorrect.")
     if row["status"] == "suspended":
         raise HTTPException(status_code=403, detail="Your account is temporarily suspended.")
+    token = set_session(response, row["id"])
+    return {"id": row["id"], "email": row["email"], "display_name": row["display_name"], "role": row["role"], "token": token}
+
+
+DEMO_ACCOUNT_EMAIL = "demo@reclaim.local"
+
+
+@app.post("/api/v1/auth/demo")
+def demo_login(request: Request, response: Response):
+    """One-click demo entry: reuses a shared demo account, no password needed."""
+    verify_request_origin(request)
+    with connect() as db:
+        row = db.execute("SELECT * FROM users WHERE email=?", (DEMO_ACCOUNT_EMAIL,)).fetchone()
+        if row is None:
+            salt = secrets.token_bytes(16)
+            random_password = secrets.token_urlsafe(24)
+            cursor = db.execute(
+                "INSERT INTO users(email,display_name,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,?,?)",
+                (DEMO_ACCOUNT_EMAIL, "Demo Member", password_digest(random_password, salt), salt.hex(), "user", "active", utcnow()),
+            )
+            db.execute("INSERT INTO notification_preferences(user_id, updated_at) VALUES(?,?)", (cursor.lastrowid, utcnow()))
+            row = db.execute("SELECT * FROM users WHERE id=?", (cursor.lastrowid,)).fetchone()
     token = set_session(response, row["id"])
     return {"id": row["id"], "email": row["email"], "display_name": row["display_name"], "role": row["role"], "token": token}
 

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: reclaim-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: RECLAIM_COOKIE_SECURE
+        value: "true"
+      - key: RECLAIM_COOKIE_SAMESITE
+        value: none

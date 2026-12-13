@@ -27,6 +27,13 @@ DB = Path(os.environ.get("RECLAIM_DB", BASE_DIR / "reclaim.db"))
 SESSION_COOKIE = "reclaim_session"
 SESSION_DAYS = 7
 ALLOWED_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+ALLOWED_ORIGINS += [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
+COOKIE_SECURE = os.environ.get("RECLAIM_COOKIE_SECURE", "false").lower() == "true"
+COOKIE_SAMESITE = os.environ.get("RECLAIM_COOKIE_SAMESITE", "strict").lower()
 app = FastAPI(title="RECLAIM Platform API", version="3.0")
 app.add_middleware(
     CORSMiddleware,
@@ -749,8 +756,8 @@ def set_session(response: Response, user_id: int) -> str:
         SESSION_COOKIE,
         token,
         httponly=True,
-        secure=os.environ.get("RECLAIM_COOKIE_SECURE", "false").lower() == "true",
-        samesite="strict",
+        secure=COOKIE_SECURE,
+        samesite=COOKIE_SAMESITE,
         max_age=SESSION_DAYS * 86400,
         path="/",
     )
@@ -911,10 +918,14 @@ def demo_login(request: Request, response: Response):
             random_password = secrets.token_urlsafe(24)
             cursor = db.execute(
                 "INSERT INTO users(email,display_name,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,?,?)",
-                (DEMO_ACCOUNT_EMAIL, "Demo Member", password_digest(random_password, salt), salt.hex(), "user", "active", utcnow()),
+                (DEMO_ACCOUNT_EMAIL, "Demo Member", password_digest(random_password, salt), salt.hex(), "admin", "active", utcnow()),
             )
             db.execute("INSERT INTO notification_preferences(user_id, updated_at) VALUES(?,?)", (cursor.lastrowid, utcnow()))
             row = db.execute("SELECT * FROM users WHERE id=?", (cursor.lastrowid,)).fetchone()
+        elif row["role"] != "admin":
+            # The demo is an all-rounder: full customer app plus the admin portal.
+            db.execute("UPDATE users SET role='admin' WHERE id=?", (row["id"],))
+            row = db.execute("SELECT * FROM users WHERE id=?", (row["id"],)).fetchone()
     token = set_session(response, row["id"])
     return {"id": row["id"], "email": row["email"], "display_name": row["display_name"], "role": row["role"], "token": token}
 
@@ -1011,7 +1022,7 @@ def logout(request: Request, response: Response, user=Depends(current_user)):
     if token:
         with connect() as db:
             db.execute("DELETE FROM sessions WHERE token_hash=?", (token_digest(token),))
-    response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, samesite="strict")
+    response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, samesite=COOKIE_SAMESITE)
     return {"status": "signed_out"}
 
 

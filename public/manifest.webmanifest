@@ -4,8 +4,8 @@
   "description": "A serious, privacy-first, AI-assisted recovery ecosystem and life-rebuilding platform developed by ZENITH FLOW Systems t/a Confluence Systems Pvt Ltd.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#101b2d",
-  "theme_color": "#101b2d",
+  "background_color": "#f7f8f2",
+  "theme_color": "#375744",
   "icons": [
     {
       "src": "/reclaim-logo.jpg",

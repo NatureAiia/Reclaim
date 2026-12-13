@@ -5,7 +5,7 @@ import {
   Target, Plus, X, Wind, ShieldCheck,
   Sparkles, MoreHorizontal, Send, Phone, AlertCircle,
   RefreshCw, MessageSquare, Award, Compass, Eye, Globe,
-  ChevronDown, ShieldAlert, Activity, Search
+  ChevronDown, ShieldAlert, Activity, Search, Video, Calendar, Music, Play, Pause, Volume2, Bell, Clock, Navigation, Menu
 } from 'lucide-react'
 import { api } from './api'
 import './reclaim.css'
@@ -53,6 +53,133 @@ const ANTI_ADDICTION_QUOTES = [
     nd: "Iminyanzo elinye elinqobiwe. Usuku olulodwa oluphindwe. Ithambo elilodwa elingeziwe endlini yakho yobuqotho. Loku akusiko into encane — uku nguwe, wakha kabusha impilo ukulimaza okwazama ukwenza.",
     zu: "Ukulangazelela okunye okunqobiwe. Usuku olulodwa oluphindiswe. Ithambo elilodwa alisemisiwe emzini wakho wobuqotho. Lokhu akusinto encane — lokhu nguwe, owakha kabusha impilo ukulimaza okwazama ukwenza.",
     author: "Daily Reclamation — RECLAIM"
+  }
+]
+
+// =========================================================================
+// REAL ADDICTION, COUNSELLING & MOTIVATIONAL SOURCES + SOULFUL MEDIA GALLERY
+// =========================================================================
+const REAL_COUNSELLING_SOURCES = [
+  {
+    id: 'who-mhgap',
+    org: 'World Health Organization (WHO)',
+    title: 'Mental Health & Substance Use Recovery Guidelines',
+    topic: 'Clinical Counselling & Self-Help',
+    url: 'https://www.who.int/teams/mental-health-and-substance-use/treatment-care',
+    desc: 'Evidence-based global guidance on overcoming substance dependence, relapse prevention, and community counselling.'
+  },
+  {
+    id: 'nida-science',
+    org: 'National Institute on Drug Abuse (NIDA)',
+    title: 'Drugs, Brains, and Behavior: The Science of Addiction',
+    topic: 'Neurobiology & Education',
+    url: 'https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/preface',
+    desc: 'Peer-reviewed scientific explanation of how addiction affects brain circuits and how healing restores neuroplasticity.'
+  },
+  {
+    id: 'samhsa-recovery',
+    org: 'SAMHSA',
+    title: 'Recovery and Recovery Support Resources',
+    topic: 'Motivational & Peer Support',
+    url: 'https://www.samhsa.gov/find-help/recovery',
+    desc: 'Practical recovery pillars: Health, Home, Purpose, and Community — verified tools for long-term freedom.'
+  },
+  {
+    id: 'smart-recovery',
+    org: 'SMART Recovery',
+    title: '4-Point Program & Urge Coping Worksheets',
+    topic: 'CBT Counselling Tools',
+    url: 'https://smartrecovery.org/toolbox',
+    desc: 'Cognitive-behavioral tools for building motivation, coping with urges, and managing thoughts and feelings.'
+  },
+  {
+    id: 'friendship-bench',
+    org: 'Friendship Bench Zimbabwe',
+    title: 'Community Problem-Solving Counselling',
+    topic: 'Local Zimbabwe Counselling',
+    url: 'https://www.friendshipbenchzimbabwe.org/',
+    desc: 'Evidence-based talk therapy rooted in Zimbabwean communities for depression, anxiety, and substance stress.'
+  }
+]
+
+const SOULFUL_MEDIA_GALLERY = [
+  {
+    id: 'video-johann-hari',
+    type: 'video',
+    title: 'Everything You Think You Know About Addiction Is Wrong',
+    creator: 'Johann Hari · TED Talk',
+    duration: '14:42',
+    embedUrl: 'https://www.youtube.com/embed/PY9DcIMGxMs',
+    desc: 'A deeply human talk on why connection — not isolation — is the true opposite of addiction.'
+  },
+  {
+    id: 'video-gabor-mate',
+    type: 'video',
+    title: 'What Causes Addiction & How Compassionate Healing Works',
+    creator: 'Dr. Gabor Maté · Trauma & Recovery',
+    duration: '12:18',
+    embedUrl: 'https://www.youtube.com/embed/ys6TCO_olOc',
+    desc: 'Understanding emotional pain behind cravings and how self-compassion rewires recovery.'
+  },
+  {
+    id: 'video-huberman-dopamine',
+    type: 'video',
+    title: 'Controlling Your Dopamine for Motivation & Focus',
+    creator: 'Dr. Andrew Huberman · Stanford Neuroscience',
+    duration: '18:05',
+    embedUrl: 'https://www.youtube.com/embed/QmOF0crdyRU',
+    desc: 'Science-backed methods to reset baseline dopamine and overcome compulsive craving loops.'
+  },
+  {
+    id: 'melody-432hz-peace',
+    type: 'melody',
+    title: '432 Hz Deep Soul Calm & Craving Release',
+    creator: 'RECLAIM Sound Sanctuary',
+    duration: 'Continuous',
+    freqs: [216, 272.16, 324, 432],
+    tempoMs: 2600,
+    desc: 'Warm harmonic drones tuned to 432 Hz to quiet nervous-system agitation and soothe the soul.'
+  },
+  {
+    id: 'melody-rain-piano',
+    type: 'melody',
+    title: 'Gentle Morning Hope (Pentatonic Healing Melody)',
+    creator: 'RECLAIM Sound Sanctuary',
+    duration: 'Continuous',
+    freqs: [261.63, 293.66, 329.63, 392.0, 440.0, 523.25],
+    tempoMs: 1400,
+    desc: 'Soft pentatonic chimes designed to anchor your breath and remind your heart that today is a fresh start.'
+  },
+  {
+    id: 'melody-breath-528',
+    type: 'melody',
+    title: '528 Hz Heart-Space Renewal & Grounding',
+    creator: 'RECLAIM Sound Sanctuary',
+    duration: 'Continuous',
+    freqs: [264, 396, 528, 660],
+    tempoMs: 2200,
+    desc: 'Resonant meditation tones for deep evening reflection, forgiveness, and peaceful sleep.'
+  }
+]
+
+const DAILY_QUOTE_MEDIA = [
+  {
+    title: 'Daily Soul Affirmation: You Are Stronger Than This Wave',
+    quote: 'Addiction promises comfort and delivers chains. Recovery feels hard for a moment, and delivers your whole life back. Breathe in courage; breathe out the past.',
+    speaker: 'RECLAIM Daily Voice',
+    freqs: [261.63, 329.63, 392.0, 523.25]
+  },
+  {
+    title: 'Daily Recovery Anchor: One Hour, One Victory',
+    quote: 'You do not have to conquer the next ten years today. You only have to protect this hour with dignity, water, breath, and truth.',
+    speaker: 'RECLAIM Daily Voice',
+    freqs: [293.66, 349.23, 440.0, 587.33]
+  },
+  {
+    title: 'Daily Healing Melody & Word: Connection Over Isolation',
+    quote: 'Shame grows in silence, and healing grows in honest connection. Reach out, speak truth, and let your soul rest in peace tonight.',
+    speaker: 'RECLAIM Daily Voice',
+    freqs: [220.0, 277.18, 329.63, 440.0]
   }
 ]
 
@@ -199,20 +326,21 @@ const LEARNING_MODULES = [
 const PILLAR_ICONS = [Flame, Heart, Users, BookOpen, Compass, LifeBuoy]
 
 const currentDateLabel = (langCode = 'en') => {
-  const localeMap = { en: 'en-ZW', sn: 'sn-ZW', nd: 'nd-ZW', zu: 'zu-ZA' }
-  try {
-    return new Intl.DateTimeFormat(localeMap[langCode] || 'en-ZW', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    }).format(new Date()).toUpperCase()
-  } catch {
-    return new Intl.DateTimeFormat('en-ZW', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    }).format(new Date()).toUpperCase()
+  const d = new Date()
+  const days = {
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    sn: ['Svondo', 'Muvhuro', 'Chipiri', 'Chitatu', 'China', 'Chishanu', 'Mugovera'],
+    nd: ['ISonto', 'UMvulo', 'ULwesibili', 'ULwesithathu', 'ULwesine', 'ULwesihlanu', 'UMgqibelo'],
+    zu: ['ISonto', 'UMsombuluko', 'ULwesibili', 'ULwesithathu', 'ULwesine', 'ULwesihlanu', 'UMgqibelo'],
   }
+  const months = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    sn: ['Ndira', 'Kukadzi', 'Kurume', 'Kubvumbi', 'Chivabvu', 'Chikumi', 'Chikunguru', 'Nyamavhuvhu', 'Gunyana', 'Gumiguru', 'Mbudzi', 'Zvita'],
+    nd: ['Zibandlela', 'Nhlolanja', 'Mbimbitho', 'Mabasa', 'Nkwenkwezi', 'Nhlangula', 'Ntulikazi', 'Ncwabakazi', 'Mpandula', 'Mfumfu', 'Lwezi', 'Mpalakazi'],
+    zu: ['Masingana', 'Nhlolanja', 'Ndasa', 'Mbasa', 'Nhlaba', 'Nhlangulana', 'Ntulikazi', 'Ncwaba', 'Mandulo', 'Mfumfu', 'Lwezi', 'Zibandlela'],
+  }
+  const l = days[langCode] ? langCode : 'en'
+  return `${days[l][d.getDay()]}, ${d.getDate()} ${months[l][d.getMonth()]}`.toUpperCase()
 }
 
 const calculateDays = (dateStr) => {
@@ -320,9 +448,9 @@ export default function App() {
   const [commentInput, setCommentInput] = useState('')
   const [reportingPost, setReportingPost] = useState(null)
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+  const [publicMenuOpen, setPublicMenuOpen] = useState(false)
 
-  // Modals for Auth, Anti-Addiction Conviction & Volunteer Profiles
-  const [authModalOpen, setAuthModalOpen] = useState(false)
+  // Modals for Anti-Addiction Conviction & Volunteer Profiles
   const [motivationalModalOpen, setMotivationalModalOpen] = useState(false)
   const [quoteIndex, setQuoteIndex] = useState(0)
   const [volunteerModalOpen, setVolunteerModalOpen] = useState(false)
@@ -351,6 +479,19 @@ export default function App() {
   const [adminUserSearch, setAdminUserSearch] = useState('')
   const [adminAuditLogs, setAdminAuditLogs] = useState([])
   const [adminSettings, setAdminSettings] = useState({})
+  const [adminProviders, setAdminProviders] = useState([])
+  const [staffSearch, setStaffSearch] = useState('')
+  const [staffModalOpen, setStaffModalOpen] = useState(false)
+  const [editingStaffId, setEditingStaffId] = useState(null)
+  const [staffForm, setStaffForm] = useState({
+    name: '',
+    category: 'Professional Counselor',
+    location: 'Harare, Zimbabwe',
+    phone: '',
+    website: '',
+    hours: 'Available on request',
+    notes: ''
+  })
 
   // =========================================================================
   // EXTENSION MODULES STATE
@@ -403,6 +544,39 @@ export default function App() {
   const [providerSearchQuery, setProviderSearchQuery] = useState('')
   const [providerCategoryFilter, setProviderCategoryFilter] = useState('')
   const [providerLocationFilter, setProviderLocationFilter] = useState('')
+
+  // 7. Mood Analytics Dashboard (Every time, Day, Week, Month)
+  const [checkinAnalytics, setCheckinAnalytics] = useState(null)
+  const [moodDashTab, setMoodDashTab] = useState('every_time')
+
+  // 8. 1-on-1 Appointments & Embedded In-App Video Counselling
+  const [appointments, setAppointments] = useState([])
+  const [appointmentForm, setAppointmentForm] = useState(() => ({
+    provider_id: null,
+    provider_name: '',
+    provider_category: 'Professional Counselor',
+    scheduled_date: new Date().toISOString().slice(0, 10),
+    scheduled_time: '14:00',
+    platform: 'reclaim_video',
+    topic: '',
+    notes: ''
+  }))
+  const [bookingModalOpen, setBookingModalOpen] = useState(false)
+  const [activeVideoSession, setActiveVideoSession] = useState(null)
+
+  // 9. Real-time InDrive-style Counsellor Map
+  const [liveProviders, setLiveProviders] = useState([])
+  const [userCoords, setUserCoords] = useState({ lat: -17.8252, lng: 31.0335 })
+  const [selectedLiveProvider, setSelectedLiveProvider] = useState(null)
+  const mapContainerRef = useRef(null)
+  const leafletMapRef = useRef(null)
+
+  // 10. Multi-channel Notification Logs & Soulful Media Audio Engine
+  const [notifLogs, setNotifLogs] = useState([])
+  const [activeMelodyId, setActiveMelodyId] = useState(null)
+  const [speakingQuote, setSpeakingQuote] = useState(false)
+  const audioCtxRef = useRef(null)
+  const audioTimerRef = useRef(null)
 
   // Session check on load
   useEffect(() => {
@@ -485,11 +659,157 @@ export default function App() {
       api('/recovery/warning-signs').then((data) => { if (active) setWarningSigns(data) }).catch(() => {})
       api('/family/plan').then((p) => { if (active && p && p.focus_area) { setFamilyPlan(p); setFamilyPlanForm(p) } }).catch(() => {})
       api('/analytics/dashboard').then((data) => { if (active) setDashboardAnalytics(data) }).catch(() => {})
+      api('/checkins/analytics').then((data) => { if (active) setCheckinAnalytics(data) }).catch(() => {})
+      api('/appointments').then((data) => { if (active) setAppointments(data) }).catch(() => {})
+      api('/notifications/logs').then((data) => { if (active) setNotifLogs(data) }).catch(() => {})
     }).catch((err) => {
       if (active) setDataError(err.message)
     })
     return () => { active = false }
   }, [user])
+
+  // Real-time InDrive-style Counsellor Map (Leaflet)
+  useEffect(() => {
+    if (activeNav !== 'Support') {
+      if (leafletMapRef.current) {
+        leafletMapRef.current.remove()
+        leafletMapRef.current = null
+      }
+      return
+    }
+    let cancelled = false
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (!cancelled) setUserCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude })
+        },
+        () => {}
+      )
+    }
+    ;(async () => {
+      try {
+        const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')])
+        if (cancelled) return
+        const list = await api(`/providers/live?lat=${userCoords.lat}&lng=${userCoords.lng}`)
+        if (cancelled) return
+        setLiveProviders(list || [])
+        if (!mapContainerRef.current) return
+        if (leafletMapRef.current) {
+          leafletMapRef.current.remove()
+          leafletMapRef.current = null
+        }
+        const map = L.map(mapContainerRef.current).setView([userCoords.lat, userCoords.lng], 12)
+        leafletMapRef.current = map
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map)
+
+        L.circleMarker([userCoords.lat, userCoords.lng], {
+          radius: 9,
+          fillColor: '#4e745e',
+          color: '#ffffff',
+          weight: 3,
+          opacity: 1,
+          fillOpacity: 0.95
+        }).addTo(map).bindPopup('<strong>You are here</strong>')
+
+        ;(list || []).forEach((prov) => {
+          if (prov.lat == null || prov.lng == null) return
+          const markerIcon = L.divIcon({
+            className: 'custom-counsellor-pin',
+            html: `<div style="background:${prov.online_now ? '#16a34a' : '#65786d'};color:#fff;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.28);border:2px solid #fff;">${prov.online_now ? '● ' : ''}${prov.name.split(' ')[0]} · ${prov.eta_mins || 10}m</div>`,
+            iconSize: [110, 28],
+            iconAnchor: [55, 14]
+          })
+          const m = L.marker([prov.lat, prov.lng], { icon: markerIcon }).addTo(map)
+          m.bindPopup(
+            `<div style="min-width:170px"><strong>${prov.name}</strong><br/><span style="font-size:11px;color:#52645a">${prov.category}</span><br/><span style="font-size:11px;color:#059669;font-weight:700">${prov.distance_km} km away · ${prov.eta_mins} min ETA · ★ ${prov.rating || 4.9}</span></div>`
+          )
+          m.on('click', () => setSelectedLiveProvider(prov))
+        })
+      } catch {
+        /* Map or live counsellor data unavailable - fail quietly */
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [activeNav, userCoords.lat, userCoords.lng])
+
+  useEffect(() => {
+    return () => {
+      if (audioTimerRef.current) clearInterval(audioTimerRef.current)
+      if (audioCtxRef.current) audioCtxRef.current.close().catch(() => {})
+    }
+  }, [])
+
+  const stopHealingMelody = () => {
+    if (audioTimerRef.current) {
+      clearInterval(audioTimerRef.current)
+      audioTimerRef.current = null
+    }
+    if (audioCtxRef.current) {
+      audioCtxRef.current.close().catch(() => {})
+      audioCtxRef.current = null
+    }
+    setActiveMelodyId(null)
+  }
+
+  const toggleHealingMelody = (item) => {
+    if (activeMelodyId === item.id) {
+      stopHealingMelody()
+      return
+    }
+    stopHealingMelody()
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext
+      const ctx = new AudioCtx()
+      audioCtxRef.current = ctx
+      const freqs = item.freqs || [261.63, 329.63, 392.0, 523.25]
+      let step = 0
+      const playNote = () => {
+        if (!audioCtxRef.current) return
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = 'sine'
+        osc.frequency.setValueAtTime(freqs[step % freqs.length], ctx.currentTime)
+        gain.gain.setValueAtTime(0.001, ctx.currentTime)
+        gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.35)
+        gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 2.2)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start()
+        osc.stop(ctx.currentTime + 2.3)
+        step += 1
+      }
+      playNote()
+      audioTimerRef.current = setInterval(playNote, item.tempoMs || 1800)
+      setActiveMelodyId(item.id)
+    } catch {
+      showToast('Audio playback is not supported in this browser.')
+    }
+  }
+
+  const toggleSpeakDailyQuote = (quoteObj) => {
+    if (!('speechSynthesis' in window)) {
+      showToast('Voice playback is not supported in this browser.')
+      return
+    }
+    if (speakingQuote) {
+      window.speechSynthesis.cancel()
+      setSpeakingQuote(false)
+      return
+    }
+    window.speechSynthesis.cancel()
+    const utter = new SpeechSynthesisUtterance(`${quoteObj.title}. ${quoteObj.quote}`)
+    utter.rate = 0.92
+    utter.pitch = 1.0
+    utter.onend = () => setSpeakingQuote(false)
+    utter.onerror = () => setSpeakingQuote(false)
+    setSpeakingQuote(true)
+    window.speechSynthesis.speak(utter)
+  }
 
   // Load admin data when switching to admin view
   useEffect(() => {
@@ -499,9 +819,78 @@ export default function App() {
     api('/admin/users').then(setAdminUsers).catch(() => {})
     api('/admin/audit-logs').then(setAdminAuditLogs).catch(() => {})
     api('/admin/settings').then(setAdminSettings).catch(() => {})
+    api('/admin/providers').then(setAdminProviders).catch(() => {})
   }, [viewMode, user])
 
+  // Trap keyboard focus inside the open modal dialog
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== 'Tab') return
+      const dialogs = document.querySelectorAll('[role="dialog"][aria-modal="true"]')
+      const dialog = dialogs[dialogs.length - 1]
+      if (!dialog) return
+      const focusable = dialog.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')
+      const visible = Array.from(focusable).filter((el) => el.getClientRects().length > 0)
+      if (!visible.length) return
+      const first = visible[0]
+      const last = visible[visible.length - 1]
+      if (!dialog.contains(document.activeElement)) {
+        e.preventDefault()
+        first.focus()
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  // Restore focus to the trigger element when the last modal closes
+  useEffect(() => {
+    let lastTrigger = null
+    let hadDialog = false
+    const observer = new MutationObserver(() => {
+      const hasDialog = !!document.querySelector('[role="dialog"][aria-modal="true"]')
+      if (hasDialog && !hadDialog) {
+        lastTrigger = document.activeElement
+      } else if (!hasDialog && hadDialog && lastTrigger && document.contains(lastTrigger)) {
+        lastTrigger.focus()
+        lastTrigger = null
+      }
+      hadDialog = hasDialog
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
+
+  // Close the top-most modal/drawer on Escape
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (sosOpen) setSosOpen(false)
+      else if (onboardingOpen) setOnboardingOpen(false)
+      else if (motivationalModalOpen) setMotivationalModalOpen(false)
+      else if (volunteerModalOpen) setVolunteerModalOpen(false)
+      else if (setbackModalOpen) setSetbackModalOpen(false)
+      else if (bookingModalOpen) setBookingModalOpen(false)
+      else if (staffModalOpen) setStaffModalOpen(false)
+      else if (activeLesson) setActiveLesson(null)
+      else if (mobileMoreOpen) setMobileMoreOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [sosOpen, onboardingOpen, motivationalModalOpen, volunteerModalOpen, setbackModalOpen, bookingModalOpen, staffModalOpen, activeLesson, mobileMoreOpen])
+
   // Scroll chat to bottom
+  // Clear transient error banner on navigation
+  useEffect(() => {
+    setDataError('')
+  }, [activeNav])
+
   useEffect(() => {
     if (activeNav === 'AI Companion') {
       chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -569,6 +958,55 @@ export default function App() {
       }
     } catch (err) {
       setAuthError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const openNewStaffModal = () => {
+    setEditingStaffId(null)
+    setStaffForm({
+      name: '',
+      category: 'Professional Counselor',
+      location: 'Harare, Zimbabwe',
+      phone: '',
+      website: '',
+      hours: 'Available on request',
+      notes: ''
+    })
+    setStaffModalOpen(true)
+  }
+
+  const openEditStaffModal = (staff) => {
+    setEditingStaffId(staff.id)
+    setStaffForm({
+      name: staff.name || '',
+      category: staff.category || 'Professional Counselor',
+      location: staff.location || '',
+      phone: staff.phone || '',
+      website: staff.website || '',
+      hours: staff.hours || 'Available on request',
+      notes: staff.notes || ''
+    })
+    setStaffModalOpen(true)
+  }
+
+  const saveStaff = async (e) => {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      const saved = editingStaffId
+        ? await api(`/admin/providers/${editingStaffId}`, { method: 'PUT', body: staffForm })
+        : await api('/admin/providers', { method: 'POST', body: staffForm })
+      setAdminProviders((list) => editingStaffId
+        ? list.map((item) => item.id === editingStaffId ? saved : item)
+        : [saved, ...list])
+      setStaffModalOpen(false)
+      setEditingStaffId(null)
+      showToast(editingStaffId ? 'Staff member updated.' : 'Staff member added.')
+      api('/providers').then(setProviders).catch(() => {})
+    } catch (err) {
+      setDataError(err.message)
     } finally {
       setBusy(false)
     }
@@ -657,7 +1095,8 @@ export default function App() {
         { ...saved, mood: selectedMood, craving, stress, sleep, triggers: checkinTriggers.join(','), note: checkinNote, created_at: new Date().toISOString() },
         ...items,
       ])
-      showToast('Daily check-in saved safely.')
+      api('/checkins/analytics').then(setCheckinAnalytics).catch(() => {})
+      showToast('How you feel has been logged! You can update it anytime.')
     } catch (err) {
       setDataError(err.message)
     } finally {
@@ -676,7 +1115,7 @@ export default function App() {
     try {
       const reply = await api('/ai/chat', {
         method: 'POST',
-        body: { message: text, mode: aiMode },
+        body: { message: text, mode: aiMode, language: lang || 'auto' },
       })
       setAiMessages((prev) => [...prev, reply])
     } catch (err) {
@@ -1005,18 +1444,19 @@ export default function App() {
           style={{
             maxWidth: 540,
             textAlign: 'center',
-            background: 'linear-gradient(135deg, #09131d 0%, #102434 50%, #17384a 100%)',
+            background: 'linear-gradient(135deg, #10241c 0%, #193a2b 50%, #22503a 100%)',
             color: '#fff',
             border: '1px solid rgba(94, 234, 212, 0.3)',
             boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)'
           }}
           role="dialog"
           aria-modal="true"
+          aria-label={t('quote_title')}
         >
-          <button className="modal-close" onClick={() => setMotivationalModalOpen(false)} style={{ color: '#94a3b8', background: 'rgba(255,255,255,0.08)' }}>
+          <button className="modal-close" aria-label="Close" onClick={() => setMotivationalModalOpen(false)} style={{ color: '#8b9b91', background: 'rgba(255,255,255,0.08)' }}>
             <X size={18} />
           </button>
-          <div style={{ background: 'rgba(94, 234, 212, 0.15)', border: '1px solid rgba(94, 234, 212, 0.4)', borderRadius: 20, padding: '6px 16px', display: 'inline-block', marginBottom: 18, fontSize: 11, fontWeight: 800, color: '#5eead4', letterSpacing: 1 }}>
+          <div style={{ background: 'rgba(94, 234, 212, 0.15)', border: '1px solid rgba(94, 234, 212, 0.4)', borderRadius: 20, padding: '6px 16px', display: 'inline-block', marginBottom: 18, fontSize: 11, fontWeight: 800, color: '#a9cdb4', letterSpacing: 1 }}>
             {t('quote_badge')}
           </div>
           <h2 style={{ fontSize: 22, color: '#fff', margin: '0 0 16px', fontWeight: 800 }}>
@@ -1027,7 +1467,7 @@ export default function App() {
               "{quoteText}"
             </p>
           </div>
-          <small style={{ color: '#5eead4', fontWeight: 700, display: 'block', fontSize: 12 }}>
+          <small style={{ color: '#a9cdb4', fontWeight: 700, display: 'block', fontSize: 12 }}>
             — {currentQuote.author}
           </small>
           <div style={{ marginTop: 24, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -1055,8 +1495,8 @@ export default function App() {
     if (!volunteerModalOpen) return null
     return (
       <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setVolunteerModalOpen(false)}>
-        <section className="onboarding-modal" style={{ maxWidth: 540 }} role="dialog" aria-modal="true">
-          <button className="modal-close" onClick={() => setVolunteerModalOpen(false)}><X size={18} /></button>
+        <section className="onboarding-modal" style={{ maxWidth: 540 }} role="dialog" aria-modal="true" aria-label={t('volunteer_title')}>
+          <button className="modal-close" aria-label="Close" onClick={() => setVolunteerModalOpen(false)}><X size={18} /></button>
           <h2>{t('volunteer_title')}</h2>
           <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 18px', lineHeight: 1.5 }}>
             {t('volunteer_desc')}
@@ -1135,7 +1575,7 @@ export default function App() {
                 placeholder={t('volunteer_notes_placeholder')}
               />
             </label>
-            {dataError && <p className="global-error">{dataError}</p>}
+            {dataError && <div className="global-error"><span>{dataError}</span><button type="button" onClick={() => setDataError('')} style={{ border: 0, background: 'transparent', color: '#b91c1c', cursor: 'pointer', padding: 2 }}><X size={16} /></button></div>}
             <button className="auth-submit" disabled={busy}>
               {busy ? t('submitting') : t('submit_profile')} <ChevronRight size={17} />
             </button>
@@ -1382,17 +1822,27 @@ export default function App() {
         {/* Public Header Navigation */}
         <header className="public-nav">
           <div className="public-nav-inner">
-            <button className="public-brand" onClick={() => setPublicPage('Home')}>
+            <button className="public-brand" onClick={() => { setPublicPage('Home'); setPublicMenuOpen(false) }}>
               <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }} />
               <span>RECLAIM</span>
             </button>
 
-            <nav className="public-nav-links">
+            <button
+              className="public-menu-toggle"
+              aria-label={publicMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={publicMenuOpen}
+              aria-controls="public-nav-links"
+              onClick={() => setPublicMenuOpen((o) => !o)}
+            >
+              {publicMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
+            <nav id="public-nav-links" className={`public-nav-links ${publicMenuOpen ? 'open' : ''}`}>
               {PUBLIC_PAGES_LIST.map((page) => (
                 <button
                   key={page.id}
                   className={`public-nav-link ${publicPage === page.id ? 'active' : ''}`}
-                  onClick={() => setPublicPage(page.id)}
+                  onClick={() => { setPublicPage(page.id); setPublicMenuOpen(false) }}
                 >
                   {t(page.key, page.id)}
                 </button>
@@ -1401,7 +1851,7 @@ export default function App() {
 
             <div className="public-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {/* Language Switcher */}
-              <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#f1f5f9', borderRadius: 8, padding: '2px 4px', gap: 2 }}>
+              <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#edf2e9', borderRadius: 10, padding: '3px 4px', gap: 2 }}>
                 {LANG_OPTIONS.map((lo) => (
                   <button
                     key={lo.code}
@@ -1409,8 +1859,8 @@ export default function App() {
                     title={lo.label}
                     style={{
                       border: 'none',
-                      background: lang === lo.code ? '#0d9488' : 'transparent',
-                      color: lang === lo.code ? '#fff' : '#475569',
+                      background: lang === lo.code ? '#4e745e' : 'transparent',
+                      color: lang === lo.code ? '#fff' : '#5f7167',
                       fontSize: 11,
                       fontWeight: 700,
                       padding: '4px 7px',
@@ -1419,7 +1869,7 @@ export default function App() {
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    {lo.flag} {lo.code.toUpperCase()}
+                    <span className="lang-flag">{lo.flag}</span> {lo.code.toUpperCase()}
                   </button>
                 ))}
               </div>
@@ -1457,7 +1907,7 @@ export default function App() {
                       {t('hero_cta_start')} <ChevronRight size={17} />
                     </button>
                     <button className="hero-btn-secondary" onClick={() => setSosOpen(true)}>
-                      <LifeBuoy size={17} color="#5eead4" /> {t('hero_cta_sos')}
+                      <LifeBuoy size={17} color="#a9cdb4" /> {t('hero_cta_sos')}
                     </button>
                   </div>
                 </div>
@@ -1476,18 +1926,18 @@ export default function App() {
                     <span className="online-pill"><i></i> {t('hero_live_avail')}</span>
                   </div>
                   <div className="hero-demo-box">
-                    <small style={{ color: '#5eead4', fontSize: 11, fontWeight: 700 }}>{t('hero_sample_label')}</small>
+                    <small style={{ color: '#a9cdb4', fontSize: 11, fontWeight: 700 }}>{t('hero_sample_label')}</small>
                     <p style={{ margin: '8px 0 0', fontSize: 13, color: '#e2f1ec', lineHeight: 1.55 }}>
                       {t('hero_sample_quote')}
                     </p>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                     <div style={{ background: 'rgba(255,255,255,0.08)', padding: 12, borderRadius: 10, textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: 18, color: '#5eead4' }}>{publicStats.members_helped}+</strong>
+                      <strong style={{ display: 'block', fontSize: 18, color: '#a9cdb4' }}>{publicStats.members_helped}+</strong>
                       <small style={{ fontSize: 11, color: '#b9d2cb' }}>{t('hero_members_rebuilding')}</small>
                     </div>
                     <div style={{ background: 'rgba(255,255,255,0.08)', padding: 12, borderRadius: 10, textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: 18, color: '#5eead4' }}>{publicStats.checkins_recorded}+</strong>
+                      <strong style={{ display: 'block', fontSize: 18, color: '#a9cdb4' }}>{publicStats.checkins_recorded}+</strong>
                       <small style={{ fontSize: 11, color: '#b9d2cb' }}>{t('hero_private_checkins')}</small>
                     </div>
                   </div>
@@ -1660,7 +2110,7 @@ export default function App() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <strong style={{ fontSize: 16, color: 'var(--navy)' }}>{p.name}</strong>
-                        {p.verified && <span style={{ background: '#dcefe9', color: '#0d9488', fontSize: 10, fontWeight: 700, padding: '2px 8px', borderRadius: 6 }}>VERIFIED</span>}
+                        {p.verified && <span style={{ background: '#dcefe9', color: '#4e745e', fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 6 }}>VERIFIED</span>}
                       </div>
                       <span style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 600 }}>{p.category} · {p.location}</span>
                       <p style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--muted)' }}>{p.notes}</p>
@@ -1785,7 +2235,7 @@ export default function App() {
                 <span>RECLAIM</span>
               </div>
               <p style={{ margin: '0 0 8px' }}>{t('brand_sub')}</p>
-              <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 10px', lineHeight: 1.4 }}>
+              <p style={{ fontSize: 12, color: '#8b9b91', margin: '0 0 10px', lineHeight: 1.4 }}>
                 {t('brand_corp')}. {t('tagline')}
               </p>
               <small>{t('footer_copyright')}</small>
@@ -1827,20 +2277,32 @@ export default function App() {
         {/* Login / Register Modal */}
         {viewMode === 'login_modal' && (
           <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setViewMode('public')}>
-            <section className="onboarding-modal" style={{ maxWidth: 490, textAlign: 'center' }} role="dialog" aria-modal="true">
-              <button className="modal-close" onClick={() => setViewMode('public')}><X size={18} /></button>
-              <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 68, height: 68, borderRadius: 16, margin: '0 auto 12px', display: 'block', objectFit: 'cover', boxShadow: '0 6px 18px rgba(0,0,0,0.15)' }} />
-              <h2 style={{ marginBottom: 4 }}>{authMode === 'register' ? t('auth_begin_journey') : t('auth_welcome_back')}</h2>
-              <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 14px' }}>{t('auth_confidential_note')}</p>
+            <section className="onboarding-modal auth-modal-enhanced" style={{ textAlign: 'center' }} role="dialog" aria-modal="true" aria-label={authMode === 'register' ? t('start_recovery') : t('sign_in')}>
+              <div className="auth-hero-banner">
+                <button className="modal-close" aria-label="Close" style={{ color: '#fff', background: 'rgba(255,255,255,0.18)' }} onClick={() => setViewMode('public')}><X size={18} /></button>
+                <img src="/reclaim-logo.jpg" alt="RECLAIM Logo" style={{ width: 64, height: 64, borderRadius: 16, margin: '0 auto 10px', display: 'block', objectFit: 'cover', boxShadow: '0 8px 22px rgba(0,0,0,0.25)', border: '2px solid rgba(255,255,255,0.35)' }} />
+                <h2>{authMode === 'register' ? t('auth_begin_journey') : t('auth_welcome_back')}</h2>
+                <p>{t('auth_confidential_note')}</p>
+                <div className="auth-benefits-strip">
+                  <span className="auth-benefit-pill"><ShieldCheck size={12} /> 100% Private</span>
+                  <span className="auth-benefit-pill"><Sparkles size={12} /> 24/7 AI Companion</span>
+                  <span className="auth-benefit-pill"><Heart size={12} /> Live Counsellors</span>
+                </div>
+              </div>
+              <div className="auth-body-pad">
+
+
+
+
 
               {/* Login method tabs */}
-              <div style={{ display: 'flex', gap: 6, background: '#f1f5f9', borderRadius: 10, padding: 4, marginBottom: 16 }}>
+              <div style={{ display: 'flex', gap: 6, background: '#f1f4ec', borderRadius: 10, padding: 4, marginBottom: 16 }}>
                 <button
                   type="button"
                   onClick={() => { setAuthTab('email'); setPhoneStep('enter'); setPhoneError('') }}
                   style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: 13,
                     background: authTab === 'email' ? '#fff' : 'transparent',
-                    color: authTab === 'email' ? '#0f172a' : '#64748b',
+                    color: authTab === 'email' ? '#1b2a23' : '#65786d',
                     boxShadow: authTab === 'email' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
                 >
                   {t('auth_tab_email')}
@@ -1850,7 +2312,7 @@ export default function App() {
                   onClick={() => { setAuthTab('phone'); setPhoneStep('enter'); setPhoneError('') }}
                   style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: 13,
                     background: authTab === 'phone' ? '#fff' : 'transparent',
-                    color: authTab === 'phone' ? '#0f172a' : '#64748b',
+                    color: authTab === 'phone' ? '#1b2a23' : '#65786d',
                     boxShadow: authTab === 'phone' ? '0 1px 4px rgba(0,0,0,0.1)' : 'none' }}
                 >
                   {t('auth_tab_phone')}
@@ -1864,7 +2326,7 @@ export default function App() {
                       <label>{t('auth_label_name')}<input required maxLength="60" value={authForm.display_name} onChange={(e) => setAuthForm({ ...authForm, display_name: e.target.value })} placeholder={t('auth_label_name_placeholder')} /></label>
                     )}
                     <label>{t('auth_label_email')}<input type="email" required value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder={t('auth_label_email_placeholder')} /></label>
-                    <label>{t('auth_label_password')}<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} />{authMode === 'register' && <small>{t('auth_label_password_hint')}</small>}</label>
+                    <label>{t('auth_label_password')}<input type="password" minLength={authMode === 'register' ? 12 : 1} required value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} placeholder="••••••••••••" />{authMode === 'register' && (<><div className="pw-strength-bar"><div className="pw-strength-fill" style={{ width: `${Math.min(100, (authForm.password.length / 12) * 100)}%`, background: authForm.password.length >= 12 ? '#16a34a' : authForm.password.length >= 6 ? '#f59e0b' : '#ef4444' }} /></div><small>{t('auth_label_password_hint')}</small></>)}</label>
                     {authError && <p className="global-error">{authError}</p>}
                     <button className="auth-submit" disabled={busy}>{busy ? t('auth_please_wait') : authMode === 'register' ? t('auth_btn_create') : t('auth_btn_signin')} <ChevronRight size={17} /></button>
                   </form>
@@ -1927,6 +2389,7 @@ export default function App() {
                   </button>
                 </>
               )}
+              </div>
             </section>
           </div>
         )}
@@ -1947,10 +2410,10 @@ export default function App() {
         <header className="admin-header">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span className="brand-mark" style={{ background: '#101b2d', color: '#5eead4' }}><ShieldAlert size={20} /></span>
-              <h1 style={{ margin: 0, font: '700 24px Manrope', color: '#0f172a' }}>RECLAIM Admin Portal</h1>
+              <span className="brand-mark" style={{ background: '#101b2d', color: '#a9cdb4' }}><ShieldAlert size={20} /></span>
+              <h1 style={{ margin: 0, font: '700 24px Manrope', color: '#1b2a23' }}>RECLAIM Admin Portal</h1>
             </div>
-            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>Platform governance, moderation, and safety management. (Privacy-guarded: Admins cannot view private journals or raw chats).</p>
+            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#65786d' }}>Platform governance, moderation, and safety management. (Privacy-guarded: Admins cannot view private journals or raw chats).</p>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
             <button className="admin-action-btn" onClick={() => setViewMode('app')}>← Return to User App</button>
@@ -1964,6 +2427,7 @@ export default function App() {
             { id: 'overview', label: 'Platform Overview' },
             { id: 'reports', label: `Moderation Queue (${adminReports.filter((r) => r.status === 'pending').length})` },
             { id: 'users', label: 'User Directory' },
+            { id: 'staff', label: `Staff (${adminProviders.filter((staff) => staff.status === 'active').length})` },
             { id: 'audit', label: 'Audit Logs' },
             { id: 'settings', label: 'System Settings' },
           ].map((tab) => (
@@ -2003,18 +2467,18 @@ export default function App() {
 
             <div className="admin-table-card">
               <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>System Health &amp; Security Overview</h3>
-              <p style={{ color: '#64748b', fontSize: 13, margin: '0 0 14px' }}>FastAPI v3.0 REST backend with SQLite foreign keys, Scrypt password hashing, and encrypted session tokens.</p>
+              <p style={{ color: '#65786d', fontSize: 13, margin: '0 0 14px' }}>FastAPI v3.0 REST backend with SQLite foreign keys, Scrypt password hashing, and encrypted session tokens.</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
-                <div style={{ background: '#f8fafc', padding: 14, borderRadius: 8 }}>
-                  <small style={{ color: '#64748b' }}>Community Posts</small>
+                <div style={{ background: '#f8faf8', padding: 14, borderRadius: 8 }}>
+                  <small style={{ color: '#65786d' }}>Community Posts</small>
                   <strong style={{ display: 'block', fontSize: 20 }}>{adminOverview.total_posts}</strong>
                 </div>
-                <div style={{ background: '#f8fafc', padding: 14, borderRadius: 8 }}>
-                  <small style={{ color: '#64748b' }}>Private Reflections Saved</small>
+                <div style={{ background: '#f8faf8', padding: 14, borderRadius: 8 }}>
+                  <small style={{ color: '#65786d' }}>Private Reflections Saved</small>
                   <strong style={{ display: 'block', fontSize: 20 }}>{adminOverview.total_journals}</strong>
                 </div>
-                <div style={{ background: '#f8fafc', padding: 14, borderRadius: 8 }}>
-                  <small style={{ color: '#64748b' }}>Compassionate Setbacks Logged</small>
+                <div style={{ background: '#f8faf8', padding: 14, borderRadius: 8 }}>
+                  <small style={{ color: '#65786d' }}>Compassionate Setbacks Logged</small>
                   <strong style={{ display: 'block', fontSize: 20 }}>{adminOverview.logged_setbacks}</strong>
                 </div>
               </div>
@@ -2075,7 +2539,7 @@ export default function App() {
                   setAdminUserSearch(e.target.value)
                   api(`/admin/users?search=${encodeURIComponent(e.target.value)}`).then(setAdminUsers).catch(() => {})
                 }}
-                style={{ height: 36, padding: '0 12px', border: '1px solid #cbd5e1', borderRadius: 8, fontSize: 12 }}
+                style={{ height: 36, padding: '0 12px', border: '1px solid #d6dfd2', borderRadius: 8, fontSize: 12 }}
               />
             </div>
             <table className="admin-table">
@@ -2095,7 +2559,7 @@ export default function App() {
                     <td>#{u.id}</td>
                     <td><strong>{u.display_name}</strong></td>
                     <td>{u.email}</td>
-                    <td><span style={{ fontSize: 11, fontWeight: 700, padding: '2px 6px', background: u.role === 'admin' ? '#e0f2fe' : '#f1f5f9', color: u.role === 'admin' ? '#0369a1' : '#475569', borderRadius: 4 }}>{u.role}</span></td>
+                    <td><span style={{ fontSize: 11, fontWeight: 700, padding: '2px 6px', background: u.role === 'admin' ? '#e0f2fe' : '#f1f4ec', color: u.role === 'admin' ? '#375744' : '#52645a', borderRadius: 4 }}>{u.role}</span></td>
                     <td><span style={{ fontSize: 11, fontWeight: 700, color: u.status === 'active' ? '#16a34a' : '#dc2626' }}>{u.status}</span></td>
                     <td>
                       <button
@@ -2118,7 +2582,97 @@ export default function App() {
           </div>
         )}
 
-        {/* Tab 4: Audit Logs */}
+        {/* Tab 4: Staff Management */}
+        {adminTab === 'staff' && (
+          <div className="admin-table-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14, flexWrap: 'wrap' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 16 }}>Staff & Provider Directory</h3>
+                <p style={{ margin: '4px 0 0', fontSize: 12, color: '#65786d' }}>Admin-controlled staff profiles shown in the public support directory.</p>
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input
+                  placeholder="Search staff…"
+                  value={staffSearch}
+                  onChange={(e) => setStaffSearch(e.target.value)}
+                  style={{ height: 36, width: 180, padding: '0 12px', border: '1px solid #d6dfd2', borderRadius: 8, fontSize: 12 }}
+                />
+                <button className="admin-action-btn success" type="button" onClick={openNewStaffModal}>
+                  <Plus size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} /> Add Staff
+                </button>
+              </div>
+            </div>
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role / Category</th>
+                  <th>Location</th>
+                  <th>Contact</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {adminProviders
+                  .filter((staff) => {
+                    const needle = staffSearch.toLowerCase()
+                    return !needle || `${staff.name} ${staff.category} ${staff.location}`.toLowerCase().includes(needle)
+                  })
+                  .map((staff) => (
+                    <tr key={staff.id}>
+                      <td><strong>{staff.name}</strong></td>
+                      <td>{staff.category}</td>
+                      <td>{staff.location}</td>
+                      <td>
+                        {staff.phone && <div>{staff.phone}</div>}
+                        {staff.website && <div style={{ fontSize: 11 }}>{staff.website}</div>}
+                      </td>
+                      <td>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: staff.status === 'active' ? '#16a34a' : '#dc2626' }}>
+                          {staff.status || 'active'}
+                        </span>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <button className="admin-action-btn" type="button" onClick={() => openEditStaffModal(staff)}>Edit</button>{' '}
+                        <button
+                          className={`admin-action-btn ${staff.status === 'active' ? 'danger' : 'success'}`}
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              const res = await api(`/admin/providers/${staff.id}/status`, { method: 'POST' })
+                              setAdminProviders((list) => list.map((item) => item.id === staff.id ? { ...item, status: res.status } : item))
+                              api('/providers').then(setProviders).catch(() => {})
+                              showToast(`Staff member ${res.status === 'active' ? 'activated' : 'deactivated'}.`)
+                            } catch (err) { setDataError(err.message) }
+                          }}
+                        >
+                          {staff.status === 'active' ? 'Deactivate' : 'Activate'}
+                        </button>{' '}
+                        <button
+                          className="admin-action-btn danger"
+                          type="button"
+                          onClick={async () => {
+                            if (!window.confirm(`Delete ${staff.name}?`)) return
+                            try {
+                              await api(`/admin/providers/${staff.id}`, { method: 'DELETE' })
+                              setAdminProviders((list) => list.filter((item) => item.id !== staff.id))
+                              api('/providers').then(setProviders).catch(() => {})
+                              showToast('Staff member deleted.')
+                            } catch (err) { setDataError(err.message) }
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Tab 5: Audit Logs */}
         {adminTab === 'audit' && (
           <div className="admin-table-card">
             <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Administrative Audit Trail</h3>
@@ -2147,23 +2701,76 @@ export default function App() {
           </div>
         )}
 
-        {/* Tab 5: Settings */}
+        {/* Tab 6: Settings */}
         {adminTab === 'settings' && (
           <div className="admin-table-card">
             <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Platform Configuration &amp; Feature Flags</h3>
             <div style={{ display: 'grid', gap: 14 }}>
               {Object.entries(adminSettings).map(([k, v]) => (
-                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: '#f8fafc', borderRadius: 8 }}>
+                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: '#f8faf8', borderRadius: 8 }}>
                   <div>
-                    <strong style={{ fontSize: 13, color: '#1e293b' }}>{k}</strong>
-                    <span style={{ fontSize: 11, color: '#64748b', display: 'block' }}>Current value: {v}</span>
+                    <strong style={{ fontSize: 13, color: '#2f4238' }}>{k}</strong>
+                    <span style={{ fontSize: 11, color: '#65786d', display: 'block' }}>Current value: {v}</span>
                   </div>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: v === 'true' ? '#16a34a' : '#64748b' }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: v === 'true' ? '#16a34a' : '#65786d' }}>
                     {v === 'true' ? 'Enabled ✓' : 'Disabled'}
                   </span>
                 </div>
               ))}
             </div>
+          </div>
+        )}
+
+        {staffModalOpen && (
+          <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setStaffModalOpen(false)}>
+            <section className="onboarding-modal" style={{ maxWidth: 540 }} role="dialog" aria-modal="true" aria-label={editingStaffId ? 'Edit staff member' : 'Add staff member'}>
+              <button className="modal-close" aria-label="Close" type="button" onClick={() => setStaffModalOpen(false)}><X size={18} /></button>
+              <h2>{editingStaffId ? 'Edit Staff Member' : 'Add Staff Member'}</h2>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '4px 0 18px' }}>
+                This staff profile will be visible in the public provider and live support directories.
+              </p>
+              <form onSubmit={saveStaff} style={{ display: 'grid', gap: 12 }}>
+                <label>
+                  Name
+                  <input required maxLength={120} value={staffForm.name} onChange={(e) => setStaffForm({ ...staffForm, name: e.target.value })} placeholder="Counsellor or organisation name" />
+                </label>
+                <label>
+                  Role / Category
+                  <select value={staffForm.category} onChange={(e) => setStaffForm({ ...staffForm, category: e.target.value })}>
+                    <option value="Professional Counselor">Professional Counselor</option>
+                    <option value="Psychiatrist / Psychologist">Psychiatrist / Psychologist</option>
+                    <option value="Peer Recovery Mentor">Peer Recovery Mentor</option>
+                    <option value="Community Mental Health">Community Mental Health</option>
+                    <option value="Volunteer Supporter">Volunteer Supporter</option>
+                    <option value="Emergency & Crisis">Emergency &amp; Crisis</option>
+                  </select>
+                </label>
+                <label>
+                  Location
+                  <input required maxLength={120} value={staffForm.location} onChange={(e) => setStaffForm({ ...staffForm, location: e.target.value })} />
+                </label>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                  <label>
+                    Phone
+                    <input maxLength={50} value={staffForm.phone} onChange={(e) => setStaffForm({ ...staffForm, phone: e.target.value })} placeholder="+263..." />
+                  </label>
+                  <label>
+                    Availability
+                    <input maxLength={100} value={staffForm.hours} onChange={(e) => setStaffForm({ ...staffForm, hours: e.target.value })} />
+                  </label>
+                </div>
+                <label>
+                  Website
+                  <input maxLength={200} value={staffForm.website} onChange={(e) => setStaffForm({ ...staffForm, website: e.target.value })} placeholder="https://..." />
+                </label>
+                <label>
+                  Notes
+                  <textarea rows={3} maxLength={1000} value={staffForm.notes} onChange={(e) => setStaffForm({ ...staffForm, notes: e.target.value })} placeholder="Specialties, credentials, or service details" />
+                </label>
+                {dataError && <div className="global-error"><span>{dataError}</span></div>}
+                <button className="auth-submit" type="submit" disabled={busy}>{busy ? 'Saving…' : editingStaffId ? 'Save Changes' : 'Add Staff'}</button>
+              </form>
+            </section>
           </div>
         )}
       </div>
@@ -2206,7 +2813,7 @@ export default function App() {
 
         <div className="sidebar-footer">
           {user?.role === 'admin' && (
-            <button className="nav-item" style={{ color: '#0369a1', background: '#f0f9ff', marginBottom: 6 }} onClick={() => setViewMode('admin')}>
+            <button className="nav-item" style={{ color: 'var(--sage-dark)', background: 'var(--sage-pale)', marginBottom: 6 }} onClick={() => setViewMode('admin')}>
               <ShieldAlert size={18} />
               <span>{t('admin_portal')}</span>
             </button>
@@ -2241,7 +2848,7 @@ export default function App() {
           </div>
           <div className="top-actions">
             {/* Language Switcher in App Topbar */}
-            <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#f1f5f9', borderRadius: 8, padding: '2px 4px', gap: 2 }}>
+            <div className="lang-switcher" style={{ display: 'inline-flex', alignItems: 'center', background: '#edf2e9', borderRadius: 10, padding: '3px 4px', gap: 2 }}>
               {LANG_OPTIONS.map((lo) => (
                 <button
                   key={lo.code}
@@ -2249,8 +2856,8 @@ export default function App() {
                   title={lo.label}
                   style={{
                     border: 'none',
-                    background: lang === lo.code ? '#0d9488' : 'transparent',
-                    color: lang === lo.code ? '#fff' : '#475569',
+                    background: lang === lo.code ? '#4e745e' : 'transparent',
+                    color: lang === lo.code ? '#fff' : '#5f7167',
                     fontSize: 11,
                     fontWeight: 700,
                     padding: '4px 7px',
@@ -2259,14 +2866,14 @@ export default function App() {
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  {lo.flag} {lo.code.toUpperCase()}
+                  <span className="lang-flag">{lo.flag}</span> {lo.code.toUpperCase()}
                 </button>
               ))}
             </div>
 
             {user?.role === 'admin' && (
               <button className="icon-button" aria-label="Admin Portal" title="Open Admin Portal" onClick={() => setViewMode('admin')}>
-                <ShieldAlert size={18} color="#0369a1" />
+                <ShieldAlert size={18} color="#375744" />
               </button>
             )}
             <button className="icon-button" aria-label="Public Site" title="View Public Landing Page" onClick={() => setViewMode('public')}>
@@ -2418,9 +3025,104 @@ export default function App() {
                     placeholder={t('checkin_notes_placeholder')}
                   />
                 </div>
-                <button className="checkin-button" disabled={busy || !selectedMood || Boolean(todayCheckin)} onClick={saveCheckin}>
-                  {todayCheckin ? <><Check size={17} /> {t('saved_checkin_notice')}</> : busy ? t('saving') : <>{t('save_checkin')} <ChevronRight size={17} /></>}
+                <button className="checkin-button" disabled={busy || !selectedMood} onClick={saveCheckin}>
+                  {busy ? t('saving') : todayCheckin ? <><RefreshCw size={16} /> Update How I Feel Now <ChevronRight size={17} /></> : <>{t('save_checkin')} <ChevronRight size={17} /></>}
                 </button>
+                {todayCheckin && (
+                  <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--sage-dark)', fontWeight: 600 }}>
+                    Last logged: <strong>{todayCheckin.mood}</strong> at {new Date(todayCheckin.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} — you can update anytime.
+                  </p>
+                )}
+              </article>
+
+              {/* How Are You Feeling Dashboard (Every time, Day, Week, Month) */}
+              <article className="checkin-card">
+                <div className="card-heading">
+                  <div>
+                    <p className="card-label">MOOD &amp; EMOTIONAL TRACKER</p>
+                    <h2>How You Feel Over Time</h2>
+                  </div>
+                  <span className="time-pill">{checkinAnalytics?.total_checkins ?? checkins.length} logs</span>
+                </div>
+                <div className="mood-dash-tabs">
+                  {[
+                    ['every_time', 'Every Time'],
+                    ['daily', 'Daily'],
+                    ['weekly', 'Weekly'],
+                    ['monthly', 'Monthly'],
+                  ].map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`mood-dash-tab ${moodDashTab === key ? 'active' : ''}`}
+                      onClick={() => setMoodDashTab(key)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {moodDashTab === 'every_time' && (
+                  <div style={{ display: 'grid', gap: 8, maxHeight: 220, overflowY: 'auto' }}>
+                    {(checkinAnalytics?.every_time || checkins).slice(0, 8).map((c, idx) => (
+                      <div key={c.id || idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', borderRadius: 10, background: '#f8faf8', border: '1px solid var(--line)' }}>
+                        <div>
+                          <strong style={{ fontSize: 13 }}>{c.mood}</strong>
+                          <small style={{ display: 'block', fontSize: 11, color: 'var(--muted)' }}>
+                            Craving {c.craving}/10 · Stress {c.stress}/10 · Sleep {c.sleep}/10
+                          </small>
+                        </div>
+                        <small style={{ fontSize: 11, color: 'var(--muted)' }}>
+                          {new Date(c.created_at).toLocaleDateString()} {new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </small>
+                      </div>
+                    ))}
+                    {!(checkinAnalytics?.every_time?.length || checkins.length) && (
+                      <div className="empty-state">Log your first mood above to start tracking every time, day, week, and month.</div>
+                    )}
+                  </div>
+                )}
+                {moodDashTab === 'daily' && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    {(checkinAnalytics?.daily || []).slice(0, 7).map((d) => (
+                      <div key={d.date} className="mood-bar-row">
+                        <strong>{d.date.slice(5)}</strong>
+                        <div className="mood-bar-track">
+                          <div className="mood-bar-fill" style={{ width: `${Math.min(100, (d.avg_craving || 0) * 10)}%` }} />
+                        </div>
+                        <small>{d.count}x · {d.latest_mood}</small>
+                      </div>
+                    ))}
+                    {!(checkinAnalytics?.daily?.length) && <div className="empty-state">No daily mood data yet.</div>}
+                  </div>
+                )}
+                {moodDashTab === 'weekly' && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    {(checkinAnalytics?.weekly || []).slice(0, 6).map((w) => (
+                      <div key={w.week} className="mood-bar-row">
+                        <strong>{w.week}</strong>
+                        <div className="mood-bar-track">
+                          <div className="mood-bar-fill" style={{ width: `${Math.min(100, (w.avg_stress || 0) * 10)}%` }} />
+                        </div>
+                        <small>{w.count} logs</small>
+                      </div>
+                    ))}
+                    {!(checkinAnalytics?.weekly?.length) && <div className="empty-state">No weekly mood data yet.</div>}
+                  </div>
+                )}
+                {moodDashTab === 'monthly' && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    {(checkinAnalytics?.monthly || []).slice(0, 6).map((m) => (
+                      <div key={m.month} className="mood-bar-row">
+                        <strong>{m.month}</strong>
+                        <div className="mood-bar-track">
+                          <div className="mood-bar-fill" style={{ width: `${Math.min(100, (m.avg_sleep || 0) * 10)}%` }} />
+                        </div>
+                        <small>{m.count} logs</small>
+                      </div>
+                    ))}
+                    {!(checkinAnalytics?.monthly?.length) && <div className="empty-state">No monthly mood data yet.</div>}
+                  </div>
+                )}
               </article>
 
               {/* Milestones Card */}
@@ -2532,7 +3234,7 @@ export default function App() {
                     <p className="card-label">{t('ai_kicker')}</p>
                     <h2>{t('ai_heading')}</h2>
                   </div>
-                  <span className="online-pill"><i></i> {t('ai_private_pill')}</span>
+                  <span className="online-pill"><i></i> {t('ai_private_pill')} · Any Language</span>
                 </div>
 
                 <div className="mode-pill-bar">
@@ -2577,6 +3279,7 @@ export default function App() {
 
                 <form className="chat-form" onSubmit={(e) => { e.preventDefault(); sendAIMessage() }}>
                   <input
+                    aria-label="Message your recovery companion"
                     value={aiInput}
                     onChange={(e) => setAiInput(e.target.value)}
                     placeholder={`${t('ai_input_prefix')} ${aiModes.find((m) => m.id === aiMode)?.label || ''} ${t('ai_input_suffix')}`}
@@ -2653,22 +3356,60 @@ export default function App() {
               {/* Comprehensive Analytics Strip if Available */}
               {dashboardAnalytics && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, margin: '14px 0' }}>
-                  <div className="metric-box" style={{ background: '#f8fafc' }}>
+                  <div className="metric-box" style={{ background: '#f8faf8' }}>
                     <small>Goals Progress</small>
                     <strong>{dashboardAnalytics.goals.completed} / {dashboardAnalytics.goals.total}</strong>
                     <span>goals completed</span>
                   </div>
-                  <div className="metric-box" style={{ background: '#f8fafc' }}>
+                  <div className="metric-box" style={{ background: '#f8faf8' }}>
                     <small>Craving Events</small>
                     <strong>{dashboardAnalytics.craving_summary.total}</strong>
                     <span>avg {dashboardAnalytics.craving_summary.avg_intensity}/10</span>
                   </div>
-                  <div className="metric-box" style={{ background: '#f8fafc' }}>
+                  <div className="metric-box" style={{ background: '#f8faf8' }}>
                     <small>Active Plans</small>
                     <strong>{dashboardAnalytics.recovery_plans.length}</strong>
                     <span>structured plans</span>
                   </div>
                 </div>
+              )}
+
+              {/* Mood & Feeling Analytics (Every time / Day / Week / Month) */}
+              {checkinAnalytics && (
+                <article className="badges-panel" style={{ gridColumn: '1 / -1' }}>
+                  <div className="card-heading">
+                    <div>
+                      <p className="card-label">FEELINGS &amp; WELLBEING ANALYTICS</p>
+                      <h2>Mood Distribution &amp; Recovery Trends</h2>
+                    </div>
+                    <span className="time-pill">{checkinAnalytics.total_checkins} total mood logs</span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+                    <div>
+                      <h4 style={{ margin: '0 0 10px', fontSize: 13 }}>Mood Frequency</h4>
+                      {Object.entries(checkinAnalytics.mood_distribution || {}).map(([moodName, cnt]) => {
+                        const pct = checkinAnalytics.total_checkins ? Math.round((cnt / checkinAnalytics.total_checkins) * 100) : 0
+                        return (
+                          <div key={moodName} className="mood-bar-row">
+                            <span>{moodName}</span>
+                            <div className="mood-bar-track"><div className="mood-bar-fill" style={{ width: `${pct}%` }} /></div>
+                            <strong>{cnt} ({pct}%)</strong>
+                          </div>
+                        )
+                      })}
+                      {!Object.keys(checkinAnalytics.mood_distribution || {}).length && <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>Log a mood on Home to see distribution.</p>}
+                    </div>
+                    <div>
+                      <h4 style={{ margin: '0 0 10px', fontSize: 13 }}>Weekly Averages</h4>
+                      {(checkinAnalytics.weekly || []).slice(0, 4).map((w) => (
+                        <div key={w.week} style={{ padding: '8px 10px', borderRadius: 10, background: '#f8faf8', border: '1px solid var(--line)', marginBottom: 6, fontSize: 12 }}>
+                          <strong>{w.week}</strong> ({w.count} check-ins) — Craving: {w.avg_craving}/10 · Stress: {w.avg_stress}/10 · Sleep: {w.avg_sleep}/10
+                        </div>
+                      ))}
+                      {!(checkinAnalytics.weekly || []).length && <p style={{ fontSize: 12.5, color: 'var(--muted)' }}>Weekly trends appear after check-ins.</p>}
+                    </div>
+                  </div>
+                </article>
               )}
 
               {/* Badges showcase */}
@@ -2757,9 +3498,9 @@ export default function App() {
         {activeNav === 'Community' && (
           <section className="feature-page">
             <div className="community-layout">
-              <div style={{ background: 'linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)', borderRadius: 14, padding: '14px 18px', marginBottom: 18, color: '#e2f8f4' }}>
-                <strong style={{ color: '#5eead4', fontSize: 14 }}>{t('comm_banner_title')}</strong>
-                <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#cbd5e1' }}>
+              <div style={{ background: 'linear-gradient(135deg, #14231c 0%, #224034 50%, #315a48 100%)', borderRadius: 14, padding: '14px 18px', marginBottom: 18, color: '#e2f8f4' }}>
+                <strong style={{ color: '#a9cdb4', fontSize: 14 }}>{t('comm_banner_title')}</strong>
+                <p style={{ margin: '6px 0 0', fontSize: 13, lineHeight: 1.6, color: '#d6dfd2' }}>
                   {t('comm_banner_desc')}
                 </p>
               </div>
@@ -2772,11 +3513,11 @@ export default function App() {
                     onChange={(e) => setNewPostCategory(e.target.value)}
                     style={{ fontSize: 11, padding: '4px 8px', borderRadius: 8, border: '1px solid var(--line)' }}
                   >
-                    <option value="Recovery Journey &amp; Testimony">Recovery Journey &amp; Testimony</option>
-                    <option value="Milestones &amp; Wins">Milestones &amp; Wins 🏆</option>
-                    <option value="Overcoming Cravings &amp; Struggles">Overcoming Cravings &amp; Struggles 💪</option>
-                    <option value="Mutual Support &amp; Advice">Mutual Support &amp; Advice 🤝</option>
-                    <option value="Hope &amp; Inspiration">Hope &amp; Inspiration ✨</option>
+                    <option value="Recovery Journey & Testimony">{t('comm_cat_journey')}</option>
+                    <option value="Milestones & Wins">{t('comm_cat_wins')}</option>
+                    <option value="Overcoming Cravings & Struggles">{t('comm_cat_struggles')}</option>
+                    <option value="Mutual Support & Advice">{t('comm_cat_support')}</option>
+                    <option value="Hope & Inspiration">{t('comm_cat_hope')}</option>
                   </select>
                 </div>
                 <textarea
@@ -2819,10 +3560,16 @@ export default function App() {
                         <div className="post-avatar-circle">AP</div>
                         <div>
                           <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{t('anonymous_peer')}</strong>
-                          <span style={{ fontSize: 10.5, color: 'var(--muted)', display: 'block' }}>{new Date(post.created_at).toLocaleString()}</span>
+                          <span style={{ fontSize: 11, color: 'var(--muted)', display: 'block' }}>{new Date(post.created_at).toLocaleString()}</span>
                         </div>
                       </div>
-                      <span className="post-tag">{post.category || 'Recovery Journey & Testimony'}</span>
+                      <span className="post-tag">{{
+                        'Recovery Journey & Testimony': t('comm_cat_journey'),
+                        'Milestones & Wins': t('comm_cat_wins'),
+                        'Overcoming Cravings & Struggles': t('comm_cat_struggles'),
+                        'Mutual Support & Advice': t('comm_cat_support'),
+                        'Hope & Inspiration': t('comm_cat_hope'),
+                      }[post.category || 'Recovery Journey & Testimony'] || post.category}</span>
                     </div>
 
                     <p className="post-body-text" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
@@ -2892,10 +3639,10 @@ export default function App() {
                           showToast('Report submitted for safety review.')
                         } catch (err) { setDataError(err.message) }
                       }}>
-                        <label>Why are you reporting this post?<input name="reason" minLength="3" maxLength="400" required placeholder="Describe concern" /></label>
+                        <label>{t('comm_report_q')}<input name="reason" minLength="3" maxLength="400" required placeholder={t('comm_report_placeholder')} /></label>
                         <div style={{ display: 'flex', gap: 8 }}>
-                          <button type="submit">Submit report</button>
-                          <button type="button" onClick={() => setReportingPost(null)}>Cancel</button>
+                          <button type="submit">{t('comm_report_submit')}</button>
+                          <button type="button" onClick={() => setReportingPost(null)}>{t('journal_btn_cancel')}</button>
                         </div>
                       </form>
                     )}
@@ -2927,6 +3674,90 @@ export default function App() {
                   <span className="time-pill">
                     {learningCompleted.length} {t('learn_completed_of')} {LEARNING_MODULES.length} {t('learn_completed_word')}
                   </span>
+                </div>
+              </div>
+
+              {/* Daily Motivational Quote (Audio & Soulful Voice) */}
+              <div style={{ gridColumn: '1 / -1', background: 'linear-gradient(135deg, #2d503d 0%, #4d715d 100%)', color: '#fff', borderRadius: 18, padding: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+                <div style={{ flex: 1, minWidth: 260 }}>
+                  <p style={{ margin: '0 0 6px', fontSize: 11, fontWeight: 800, letterSpacing: '1.2px', color: '#cde5d5' }}>{t('learn_daily_quote_kicker')}</p>
+                  <h3 style={{ margin: '0 0 8px', fontSize: 19 }}>{DAILY_QUOTE_MEDIA[quoteIndex % DAILY_QUOTE_MEDIA.length].title}</h3>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: '#edf5ef' }}>
+                    “{DAILY_QUOTE_MEDIA[quoteIndex % DAILY_QUOTE_MEDIA.length].quote}”
+                  </p>
+                </div>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => toggleSpeakDailyQuote(DAILY_QUOTE_MEDIA[quoteIndex % DAILY_QUOTE_MEDIA.length])}
+                    style={{ background: '#fff', color: '#2d503d', border: 0, borderRadius: 12, padding: '10px 16px', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 7 }}
+                  >
+                    {speakingQuote ? <><Pause size={16} /> {t('learn_pause_voice')}</> : <><Volume2 size={16} /> {t('learn_listen_quote')}</>}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleHealingMelody({ id: 'daily-quote-melody', freqs: DAILY_QUOTE_MEDIA[quoteIndex % DAILY_QUOTE_MEDIA.length].freqs, tempoMs: 2000 })}
+                    style={{ background: 'rgba(255,255,255,0.18)', color: '#fff', border: '1px solid rgba(255,255,255,0.3)', borderRadius: 12, padding: '10px 16px', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 7 }}
+                  >
+                    {activeMelodyId === 'daily-quote-melody' ? <><Pause size={16} /> {t('learn_stop_melody')}</> : <><Music size={16} /> {t('learn_play_melody')}</>}
+                  </button>
+                </div>
+              </div>
+
+              {/* Soulful Media Gallery (Videos, Audios, Healing Melodies) */}
+              <div style={{ gridColumn: '1 / -1', marginTop: 6 }}>
+                <p className="card-label">{t('learn_gallery_kicker')}</p>
+                <h3 style={{ margin: '0 0 6px', fontSize: 18 }}>{t('learn_gallery_title')}</h3>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{t('learn_gallery_sub')}</p>
+                <div className="media-gallery-grid">
+                  {SOULFUL_MEDIA_GALLERY.map((item) => (
+                    <article key={item.id} className="media-card">
+                      {item.type === 'video' ? (
+                        <iframe
+                          src={item.embedUrl}
+                          title={item.title}
+                          style={{ width: '100%', height: 190, border: 0 }}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      ) : (
+                        <div className="melody-visualizer">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                            <Music size={20} />
+                            <span style={{ fontSize: 12.5, fontWeight: 700 }}>{item.duration}</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleHealingMelody(item)}
+                            style={{ background: '#fff', color: '#1e3a2f', border: 0, borderRadius: 999, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                          >
+                            {activeMelodyId === item.id ? <><Pause size={13} /> {t('learn_pause_btn')}</> : <><Play size={13} /> {t('learn_play_btn')}</>}
+                          </button>
+                        </div>
+                      )}
+                      <div className="media-card-body">
+                        <span className="guide-category-tag">{item.type === 'video' ? t('learn_video_tag') : t('learn_melody_tag')}</span>
+                        <h4 style={{ margin: 0, fontSize: 15 }}>{item.title}</h4>
+                        <small style={{ color: 'var(--sage-dark)', fontWeight: 600 }}>{item.creator} · {item.duration}</small>
+                        <p style={{ margin: 0, fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.45 }}>{item.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Verified Real Addiction & Counselling Sources */}
+              <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 20 }}>
+                <p className="card-label">{t('learn_sources_kicker')}</p>
+                <h3 style={{ margin: '0 0 12px', fontSize: 18 }}>{t('learn_sources_title')}</h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+                  {REAL_COUNSELLING_SOURCES.map((src) => (
+                    <a key={src.id} href={src.url} target="_blank" rel="noreferrer" style={{ textDecoration: 'none', color: 'inherit', border: '1px solid var(--line)', borderRadius: 12, padding: 14, background: '#fafcfa', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--sage-dark)' }}>{src.org} · {src.topic}</span>
+                      <strong style={{ fontSize: 14 }}>{src.title} ↗</strong>
+                      <p style={{ margin: 0, fontSize: 12, color: 'var(--muted)', lineHeight: 1.4 }}>{src.desc}</p>
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -2966,8 +3797,8 @@ export default function App() {
             {/* Read lesson modal */}
             {activeLesson && (
               <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setActiveLesson(null)}>
-                <article className="lesson-detailed-modal" role="dialog" aria-modal="true">
-                  <button className="modal-close" onClick={() => setActiveLesson(null)}><X size={18} /></button>
+                <article className="lesson-detailed-modal" role="dialog" aria-modal="true" aria-label={activeLesson.title}>
+                  <button className="modal-close" aria-label="Close" onClick={() => setActiveLesson(null)}><X size={18} /></button>
                   <span className="guide-category-tag">{activeLesson.category}</span>
                   <h2>{activeLesson.title}</h2>
                   <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.5 }}>{activeLesson.summary}</p>
@@ -3032,11 +3863,12 @@ export default function App() {
 
                 <form className="habit-form" onSubmit={addHabit}>
                   <input
-                    placeholder="New habit (e.g. 20 min walk, reading, 10 min breathwork)…"
+                    placeholder={t('life_habit_placeholder')}
                     value={newHabit.title}
                     onChange={(e) => setNewHabit({ ...newHabit, title: e.target.value })}
                   />
                   <select
+                    aria-label="Habit category"
                     value={newHabit.category}
                     onChange={(e) => setNewHabit({ ...newHabit, category: e.target.value })}
                   >
@@ -3046,7 +3878,7 @@ export default function App() {
                     <option value="Career & Skills">Career &amp; Skills</option>
                     <option value="Relationships">Relationships</option>
                   </select>
-                  <button type="submit"><Plus size={16} /> Add</button>
+                  <button type="submit"><Plus size={16} /> {t('life_add_btn')}</button>
                 </form>
 
                 <div>
@@ -3059,10 +3891,10 @@ export default function App() {
                         <strong style={{ fontSize: 13, textDecoration: habit.completed_today ? 'line-through' : 'none', color: habit.completed_today ? 'var(--muted)' : 'var(--ink)' }}>
                           {habit.title}
                         </strong>
-                        <small style={{ color: 'var(--muted)', fontSize: 10.5, display: 'block' }}>{habit.category}</small>
+                        <small style={{ color: 'var(--muted)', fontSize: 11, display: 'block' }}>{habit.category}</small>
                       </div>
                       <span className="habit-streak">
-                        <Flame size={12} fill="currentColor" /> {habit.streak} day streak
+                        <Flame size={12} fill="currentColor" /> {habit.streak} {t('life_day_streak')}
                       </span>
                       <button className="habit-del-btn" aria-label="Delete habit" onClick={() => deleteHabit(habit.id)}>
                         <X size={15} />
@@ -3070,7 +3902,7 @@ export default function App() {
                     </div>
                   ))}
                   {!habits.length && (
-                    <div className="empty-state">No habits set yet. Add a small 2-minute daily anchor to begin.</div>
+                    <div className="empty-state">{t('life_no_habits')}</div>
                   )}
                 </div>
               </article>
@@ -3079,18 +3911,18 @@ export default function App() {
               <article className="vision-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">RECOVERY ANCHOR</p>
-                    <h2>My Core "Whys"</h2>
+                    <p className="card-label">{t('life_anchor_kicker')}</p>
+                    <h2>{t('life_whys_heading')}</h2>
                   </div>
                 </div>
                 <div className="vision-box">
                   <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '4px 0 0' }}>
-                    Write the reasons that anchor you when urges arise: your family, health, clarity, self-respect, or future dreams. This is surfaced when you open Craving SOS.
+                    {t('life_whys_desc')}
                   </p>
                   <textarea
                     value={profile.why_reclaim}
                     onChange={(e) => setProfile({ ...profile, why_reclaim: e.target.value })}
-                    placeholder="Why I choose recovery: I want my clarity back, to be fully present for my loved ones, to wake up without dread, and to honor my potential…"
+                    placeholder={t('life_whys_placeholder')}
                   />
                   <button className="vision-save-btn" onClick={async () => {
                     try {
@@ -3098,7 +3930,7 @@ export default function App() {
                       showToast('Your recovery anchor manifesto is saved.')
                     } catch (e) { setDataError(e.message) }
                   }}>
-                    <Check size={15} /> Save Anchor Manifesto
+                    <Check size={15} /> {t('life_save_anchor')}
                   </button>
                 </div>
               </article>
@@ -3107,8 +3939,8 @@ export default function App() {
               <article className="goals-card" style={{ gridColumn: '1 / -1' }}>
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">LIFE REBUILDING GOALS</p>
-                    <h2>Meaningful Milestones</h2>
+                    <p className="card-label">{t('life_goals_kicker')}</p>
+                    <h2>{t('life_goals_heading')}</h2>
                   </div>
                 </div>
                 <form className="habit-form" onSubmit={async (e) => {
@@ -3121,18 +3953,18 @@ export default function App() {
                   } catch (err) { setDataError(err.message) }
                 }}>
                   <input
-                    placeholder="Add a goal (e.g. Save $1,000, Complete a 5k run, Call family weekly)…"
+                    placeholder={t('life_goal_placeholder')}
                     value={newGoal}
                     onChange={(e) => setNewGoal(e.target.value)}
                   />
-                  <select value={newGoalCategory} onChange={(e) => setNewGoalCategory(e.target.value)}>
+                  <select aria-label="Goal category" value={newGoalCategory} onChange={(e) => setNewGoalCategory(e.target.value)}>
                     <option value="Personal growth">Personal growth</option>
                     <option value="Health & Fitness">Health &amp; Fitness</option>
                     <option value="Financial healing">Financial healing</option>
                     <option value="Career & Learning">Career &amp; Learning</option>
                     <option value="Relationships">Relationships</option>
                   </select>
-                  <button type="submit"><Plus size={16} /> Add Goal</button>
+                  <button type="submit"><Plus size={16} /> {t('life_add_goal')}</button>
                 </form>
 
                 <div className="goal-list">
@@ -3148,7 +3980,7 @@ export default function App() {
                       </button>
                       <div>
                         <strong>{g.title}</strong>
-                        <small>{g.category} · {g.completed ? 'Completed' : 'In progress'}</small>
+                        <small>{g.category} · {g.completed ? t('life_completed') : t('life_in_progress')}</small>
                       </div>
                       <button className="goal-delete" onClick={async () => {
                         try {
@@ -3182,21 +4014,21 @@ export default function App() {
                   value={journalTitle}
                   onChange={(e) => setJournalTitle(e.target.value)}
                   maxLength="120"
-                  placeholder="Give this reflection a title…"
+                  placeholder={t('journal_title_placeholder')}
                 />
                 <textarea
                   value={journalText}
                   onChange={(e) => setJournalText(e.target.value)}
                   maxLength="20000"
-                  placeholder="What happened today? What feelings came up? What did you do to protect your recovery?"
+                  placeholder={t('journal_body_placeholder')}
                 />
                 <div className="journal-tools">
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button type="button" onClick={() => setJournalText((t) => t + '\n\nToday I noticed an urge when: ')}>
-                      <Plus size={14} /> Trigger reflection
+                      <Plus size={14} /> {t('journal_btn_trigger')}
                     </button>
                     <button type="button" onClick={() => setJournalText((t) => t + '\n\nOne thing I am grateful for today is: ')}>
-                      <Plus size={14} /> Gratitude prompt
+                      <Plus size={14} /> {t('journal_btn_gratitude')}
                     </button>
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -3229,13 +4061,13 @@ export default function App() {
                         finally { setBusy(false) }
                       }}
                     >
-                      {editingJournalId ? 'Update Entry' : 'Save Entry'} <ChevronRight size={15} />
+                      {editingJournalId ? t('journal_btn_update') : t('journal_btn_save')} <ChevronRight size={15} />
                     </button>
                   </div>
                 </div>
 
                 <div className="journal-entries">
-                  <h3>Your Reflections <span>{journals.length}</span></h3>
+                  <h3>{t('journal_your_reflections')} <span>{journals.length}</span></h3>
                   {journals.map((journal) => (
                     <article key={journal.id}>
                       <div>
@@ -3255,18 +4087,18 @@ export default function App() {
                       }}><X size={15} /></button>
                     </article>
                   ))}
-                  {!journals.length && <p className="empty-state">No private reflections written yet. Start by writing what is on your mind.</p>}
+                  {!journals.length && <p className="empty-state">{t('journal_empty')}</p>}
                 </div>
               </article>
 
               <aside className="journal-side">
-                <p className="card-label">PROMPT OF THE DAY</p>
-                <h3>"What is a difficult emotion I resisted feeling today, and what would happen if I welcomed it with curiosity?"</h3>
+                <p className="card-label">{t('journal_prompt_kicker')}</p>
+                <h3>{t('journal_prompt_text')}</h3>
                 <button onClick={() => setJournalText((t) => t + '\n\nRegarding the emotion I felt today: ')}>
-                  Use this prompt
+                  {t('journal_use_prompt')}
                 </button>
                 <div className="journal-calendar">
-                  <strong>Reflections this month</strong>
+                  <strong>{t('journal_this_month')}</strong>
                   <div>
                     {journals.slice(0, 18).map((j) => (
                       <span key={j.id} className="active" title={j.title}>{new Date(j.created_at).getDate()}</span>
@@ -3302,17 +4134,17 @@ export default function App() {
                 } catch (err) { setDataError(err.message) }
                 finally { setBusy(false) }
               }}>
-                <h3>Add a Trusted Person</h3>
+                <h3>{t('support_add_person')}</h3>
                 <div>
-                  <input required maxLength="100" placeholder="Name" value={newContact.name} onChange={(e) => setNewContact({ ...newContact, name: e.target.value })} />
-                  <input maxLength="60" placeholder="Role (e.g. Sponsor, Partner, Therapist)" value={newContact.relation} onChange={(e) => setNewContact({ ...newContact, relation: e.target.value })} />
-                  <input type="tel" maxLength="40" placeholder="Phone number" value={newContact.phone} onChange={(e) => setNewContact({ ...newContact, phone: e.target.value })} />
+                  <input required maxLength="100" placeholder={t('support_name_ph')} value={newContact.name} onChange={(e) => setNewContact({ ...newContact, name: e.target.value })} />
+                  <input maxLength="60" placeholder={t('support_role_ph')} value={newContact.relation} onChange={(e) => setNewContact({ ...newContact, relation: e.target.value })} />
+                  <input type="tel" maxLength="40" placeholder={t('support_phone_ph')} value={newContact.phone} onChange={(e) => setNewContact({ ...newContact, phone: e.target.value })} />
                 </div>
                 <label className="consent-row">
                   <input type="checkbox" checked={newContact.consent} onChange={(e) => setNewContact({ ...newContact, consent: e.target.checked })} />
-                  I have this person's permission to list them as my recovery contact.
+                  {t('support_consent')}
                 </label>
-                <button className="add-support" disabled={busy || !newContact.consent}><Plus size={16} /> Save Contact</button>
+                <button className="add-support" disabled={busy || !newContact.consent}><Plus size={16} /> {t('support_save_contact')}</button>
               </form>
 
               {contacts.map((contact) => (
@@ -3325,14 +4157,14 @@ export default function App() {
                   <div style={{ position: 'absolute', right: 40, bottom: 12, display: 'flex', gap: 6 }}>
                     <button
                       type="button"
-                      style={{ border: '1px solid #c7d8c6', background: '#edf4eb', color: 'var(--sage-dark)', borderRadius: 6, padding: '4px 8px', fontSize: 10, cursor: 'pointer' }}
+                      style={{ border: '1px solid #c7d8c6', background: '#edf4eb', color: 'var(--sage-dark)', borderRadius: 6, padding: '4px 8px', fontSize: 11, cursor: 'pointer' }}
                       onClick={() => sendPrecomposedSMS(contact)}
                     >
-                      Send SOS text
+                      {t('support_send_sos')}
                     </button>
                     {contact.phone && (
                       <a href={`tel:${contact.phone}`} className="contact-call" style={{ position: 'static' }}>
-                        <Phone size={12} /> Call
+                        <Phone size={12} /> {t('support_call')}
                       </a>
                     )}
                   </div>
@@ -3344,7 +4176,260 @@ export default function App() {
                   }}><X size={15} /></button>
                 </article>
               ))}
-              {!contacts.length && <div className="empty-state" style={{ gridColumn: '1 / -1' }}>No trusted contacts added yet. Add a person you feel safe reaching out to during hard moments.</div>}
+              {!contacts.length && <div className="empty-state" style={{ gridColumn: '1 / -1' }}>{t('support_empty')}</div>}
+
+              {/* Real-time InDrive-style Counsellor Locator Map */}
+              <div style={{ gridColumn: '1 / -1' }} className="counsellor-map-container">
+                <div className="indrive-overlay-bar">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span className="live-pulse-dot" />
+                    <div>
+                      <strong style={{ fontSize: 15 }}>{t('support_radar_title')}</strong>
+                      <small style={{ display: 'block', fontSize: 12, color: 'var(--muted)' }}>
+                        {t('support_radar_sub')}
+                      </small>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="checkin-button"
+                    style={{ width: 'auto', height: 36, padding: '0 14px', fontSize: 12 }}
+                    onClick={() => {
+                      api(`/providers/live?lat=${userCoords.lat}&lng=${userCoords.lng}`)
+                        .then((list) => { setLiveProviders(list || []); showToast('Live counsellor positions refreshed.') })
+                        .catch(() => {})
+                    }}
+                  >
+                    <Navigation size={14} /> {t('support_radar_refresh')}
+                  </button>
+                </div>
+                <div ref={mapContainerRef} className="counsellor-leaflet-map" />
+                <div className="indrive-cards-strip">
+                  {liveProviders.slice(0, 6).map((prov) => (
+                    <div key={prov.id} className="indrive-card" style={{ borderColor: selectedLiveProvider?.id === prov.id ? 'var(--sage)' : undefined }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="eta-badge">{prov.online_now ? `Online · ${prov.eta_mins} min` : 'Scheduled'}</span>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: '#b45309' }}>★ {prov.rating || 4.9}</span>
+                      </div>
+                      <strong style={{ fontSize: 14 }}>{prov.name}</strong>
+                      <small style={{ fontSize: 12, color: 'var(--muted)' }}>{prov.category} · {prov.distance_km} km away</small>
+                      <button
+                        type="button"
+                        className="checkin-button"
+                        style={{ height: 34, fontSize: 12, marginTop: 'auto' }}
+                        onClick={() => {
+                          setAppointmentForm({
+                            provider_id: prov.id,
+                            provider_name: prov.name,
+                            provider_category: prov.category || 'Professional Counselor',
+                            scheduled_date: new Date().toISOString().slice(0, 10),
+                            scheduled_time: '14:00',
+                            platform: 'reclaim_video',
+                            topic: '',
+                            notes: ''
+                          })
+                          setBookingModalOpen(true)
+                        }}
+                      >
+                        <Calendar size={14} /> {t('support_book_1on1')}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 1-on-1 Online Appointments & In-App Google Meet / Zoom / Reclaim Video */}
+              <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 22 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+                  <div>
+                    <p className="card-label">{t('support_1on1_kicker')}</p>
+                    <h3 style={{ margin: 0, fontSize: 18 }}>{t('support_1on1_heading')}</h3>
+                    <p style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--muted)' }}>
+                      {t('support_1on1_sub')}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="checkin-button"
+                    style={{ width: 'auto', height: 38, padding: '0 16px', fontSize: 13 }}
+                    onClick={() => {
+                      setAppointmentForm({
+                        provider_id: liveProviders[0]?.id || null,
+                        provider_name: liveProviders[0]?.name || 'RECLAIM Duty Counsellor',
+                        provider_category: liveProviders[0]?.category || 'Professional Counselor',
+                        scheduled_date: new Date().toISOString().slice(0, 10),
+                        scheduled_time: '14:00',
+                        platform: 'reclaim_video',
+                        topic: '',
+                        notes: ''
+                      })
+                      setBookingModalOpen(true)
+                    }}
+                  >
+                    <Video size={15} /> {t('support_book_appt')}
+                  </button>
+                </div>
+
+                {activeVideoSession && (
+                  <div style={{ marginBottom: 18, border: '2px solid var(--sage)', borderRadius: 16, padding: 14, background: '#f8faf8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+                      <div>
+                        <strong>Live Counselling Room: {activeVideoSession.provider_name}</strong>
+                        <small style={{ display: 'block', fontSize: 12, color: 'var(--muted)' }}>
+                          Platform: {activeVideoSession.platform} · Confidential Encrypted Session
+                        </small>
+                      </div>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        {activeVideoSession.meeting_url && (
+                          <a href={activeVideoSession.meeting_url} target="_blank" rel="noreferrer" className="text-button" style={{ fontSize: 12 }}>
+                            Open External App ↗
+                          </a>
+                        )}
+                        <button type="button" className="text-button" style={{ color: '#dc2626' }} onClick={() => setActiveVideoSession(null)}>
+                          <X size={15} /> End View
+                        </button>
+                      </div>
+                    </div>
+                    <iframe
+                      src={
+                        activeVideoSession.platform === 'reclaim_video' || activeVideoSession.platform === 'Reclaim Video'
+                          ? (activeVideoSession.meeting_url || `https://meet.jit.si/RECLAIM-Session-${activeVideoSession.room_code || activeVideoSession.id}`)
+                          : `https://meet.jit.si/RECLAIM-Session-${activeVideoSession.room_code || activeVideoSession.id}`
+                      }
+                      title="RECLAIM In-App Counselling Video"
+                      className="video-session-frame"
+                      allow="camera; microphone; fullscreen; display-capture"
+                    />
+                  </div>
+                )}
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
+                  {appointments.map((appt) => (
+                    <div key={appt.id} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: 14, background: '#fafcfa', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="guide-category-tag">{appt.platform}</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: appt.status === 'cancelled' ? '#dc2626' : '#059669' }}>{appt.status}</span>
+                      </div>
+                      <strong style={{ fontSize: 14.5 }}>{appt.provider_name}</strong>
+                      <small style={{ fontSize: 12, color: 'var(--muted)' }}><Clock size={12} style={{ verticalAlign: 'middle' }} /> {appt.scheduled_date} at {appt.scheduled_time}</small>
+                      {appt.notes && <p style={{ margin: 0, fontSize: 12, color: '#52645a' }}>{appt.notes}</p>}
+                      <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+                        {appt.status !== 'cancelled' && (
+                          <button
+                            type="button"
+                            className="checkin-button"
+                            style={{ height: 34, fontSize: 12, flex: 1 }}
+                            onClick={() => setActiveVideoSession(appt)}
+                          >
+                            <Video size={14} /> Join Inside Reclaim
+                          </button>
+                        )}
+                        {appt.status !== 'cancelled' && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                await api(`/appointments/${appt.id}`, { method: 'PATCH', body: { status: 'cancelled' } })
+                                setAppointments((prev) => prev.map((a) => a.id === appt.id ? { ...a, status: 'cancelled' } : a))
+                                showToast('Appointment cancelled.')
+                              } catch (err) { setDataError(err.message) }
+                            }}
+                            style={{ border: '1px solid #fecaca', background: '#fef2f2', color: '#dc2626', borderRadius: 8, padding: '0 10px', fontSize: 11.5, cursor: 'pointer' }}
+                          >
+                            Cancel
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                  {!appointments.length && <div className="empty-state" style={{ gridColumn: '1 / -1' }}>No 1-on-1 sessions booked yet. Click a counsellor on the map or "Book 1-on-1 Appointment" above.</div>}
+                </div>
+              </div>
+
+              {/* Book 1-on-1 Appointment Modal */}
+              {bookingModalOpen && (
+                <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setBookingModalOpen(false)}>
+                  <section className="onboarding-modal" style={{ maxWidth: 480 }} role="dialog" aria-modal="true" aria-label="Book 1-on-1 counselling">
+                    <button className="modal-close" aria-label="Close" onClick={() => setBookingModalOpen(false)}><X size={18} /></button>
+                    <h2 style={{ marginBottom: 4 }}>Book 1-on-1 Counselling</h2>
+                    <p style={{ fontSize: 12.5, color: 'var(--muted)', margin: '0 0 14px' }}>Join via Reclaim Video, Google Meet, or Zoom right inside RECLAIM.</p>
+                    <form
+                      className="auth-form"
+                      onSubmit={async (e) => {
+                        e.preventDefault()
+                        setBusy(true)
+                        try {
+                          const created = await api('/appointments', { method: 'POST', body: appointmentForm })
+                          setAppointments((prev) => [created, ...prev])
+                          setBookingModalOpen(false)
+                          showToast('1-on-1 counselling session booked!')
+                        } catch (err) { setDataError(err.message) }
+                        finally { setBusy(false) }
+                      }}
+                    >
+                      <label>
+                        Counsellor / Provider
+                        <input
+                          required
+                          value={appointmentForm.provider_name}
+                          onChange={(e) => setAppointmentForm({ ...appointmentForm, provider_name: e.target.value })}
+                          placeholder="Counsellor name"
+                        />
+                      </label>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                        <label>
+                          Date
+                          <input
+                            type="date"
+                            required
+                            value={appointmentForm.scheduled_date}
+                            onChange={(e) => setAppointmentForm({ ...appointmentForm, scheduled_date: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          Time
+                          <input
+                            type="time"
+                            required
+                            value={appointmentForm.scheduled_time}
+                            onChange={(e) => setAppointmentForm({ ...appointmentForm, scheduled_time: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        Video Platform
+                        <select
+                          value={appointmentForm.platform}
+                          onChange={(e) => setAppointmentForm({ ...appointmentForm, platform: e.target.value })}
+                        >
+                          <option value="reclaim_video">Reclaim Encrypted Video (Embedded)</option>
+                          <option value="google_meet">Google Meet (Inside Reclaim)</option>
+                          <option value="zoom">Zoom (Inside Reclaim)</option>
+                        </select>
+                      </label>
+                      <label>
+                        Session Topic
+                        <input
+                          value={appointmentForm.topic}
+                          onChange={(e) => setAppointmentForm({ ...appointmentForm, topic: e.target.value })}
+                          placeholder="e.g. Craving support, family counselling, relapse plan"
+                        />
+                      </label>
+                      <label>
+                        Notes (optional)
+                        <input
+                          value={appointmentForm.notes}
+                          onChange={(e) => setAppointmentForm({ ...appointmentForm, notes: e.target.value })}
+                          placeholder="Anything you'd like your counsellor to know"
+                        />
+                      </label>
+                      <button type="submit" className="auth-submit" disabled={busy}>
+                        {busy ? 'Booking...' : 'Confirm 1-on-1 Session'} <ChevronRight size={16} />
+                      </button>
+                    </form>
+                  </section>
+                </div>
+              )}
 
               {/* Hotlines info block */}
               <div style={{ gridColumn: '1 / -1', background: '#fff', border: '1px solid var(--line)', borderRadius: 16, padding: 22 }}>
@@ -3401,15 +4486,8 @@ export default function App() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
                   <div>
                     <h3 style={{ margin: 0, font: '700 18px Manrope' }}>Professional Treatment &amp; Recovery Providers</h3>
-                    <p style={{ margin: '4px 0 0', fontSize: 13, color: '#64748b' }}>Search certified inpatient clinics, psychiatrists, therapists, and regional support desks.</p>
+                    <p style={{ margin: '4px 0 0', fontSize: 13, color: '#65786d' }}>Search certified inpatient clinics, psychiatrists, therapists, and regional support desks.</p>
                   </div>
-                  <button
-                    className="hero-btn-primary"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', fontSize: 12.5, fontWeight: 700 }}
-                    onClick={() => setVolunteerModalOpen(true)}
-                  >
-                    <Plus size={15} /> {t('volunteer_btn')}
-                  </button>
                 </div>
 
                 <div className="provider-search-bar">
@@ -3447,22 +4525,22 @@ export default function App() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
                   {providers.map((p) => (
-                    <div key={p.id} style={{ border: '1px solid #e2e8f0', borderRadius: 12, padding: 14, background: '#fafcfc', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div key={p.id} style={{ border: '1px solid #e4e9e1', borderRadius: 12, padding: 14, background: '#fafcfc', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
-                          <span style={{ fontSize: 11, background: '#dcefe9', color: '#0d9488', fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}>
+                          <span style={{ fontSize: 11, background: '#dcefe9', color: '#4e745e', fontWeight: 700, padding: '2px 8px', borderRadius: 4 }}>
                             {p.category}
                           </span>
-                          <span style={{ fontSize: 11, color: '#64748b' }}>{p.location}</span>
+                          <span style={{ fontSize: 11, color: '#65786d' }}>{p.location}</span>
                         </div>
                         <h4 style={{ margin: '6px 0 4px', font: '700 15px Manrope' }}>{p.name}</h4>
-                        {p.notes && <p style={{ fontSize: 12.5, color: '#475569', margin: '0 0 10px', lineHeight: 1.4 }}>{p.notes}</p>}
+                        {p.notes && <p style={{ fontSize: 12.5, color: '#52645a', margin: '0 0 10px', lineHeight: 1.4 }}>{p.notes}</p>}
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #edf2f7', paddingTop: 8 }}>
-                        <span style={{ fontSize: 12, color: '#64748b' }}>{p.hours}</span>
+                        <span style={{ fontSize: 12, color: '#65786d' }}>{p.hours}</span>
                         <div style={{ display: 'flex', gap: 6 }}>
-                          {p.phone && <a href={`tel:${p.phone}`} style={{ color: '#0d9488', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>Call {p.phone}</a>}
-                          {p.website && <a href={p.website} target="_blank" rel="noreferrer" style={{ color: '#2563eb', fontSize: 12, fontWeight: 700, textDecoration: 'none', marginLeft: 8 }}>Website ↗</a>}
+                          {p.phone && <a href={`tel:${p.phone}`} style={{ color: '#4e745e', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}>Call {p.phone}</a>}
+                          {p.website && <a href={p.website} target="_blank" rel="noreferrer" style={{ color: 'var(--sage)', fontSize: 12, fontWeight: 700, textDecoration: 'none', marginLeft: 8 }}>Website ↗</a>}
                         </div>
                       </div>
                     </div>
@@ -3490,13 +4568,13 @@ export default function App() {
               <article className="checkin-card">
                 <div className="card-heading">
                   <div>
-                    <p className="card-label">NOTIFICATION PREFERENCES</p>
-                    <h2>Privacy-First Reminders</h2>
+                    <p className="card-label">{t('priv_notif_kicker')}</p>
+                    <h2>{t('priv_notif_heading')}</h2>
                   </div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14, margin: '14px 0' }}>
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Daily Check-in Time
+                    {t('priv_checkin_time')}
                     <input
                       type="time"
                       value={notificationPrefs.daily_checkin_time}
@@ -3505,7 +4583,7 @@ export default function App() {
                     />
                   </label>
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Reminder Frequency
+                    {t('priv_freq')}
                     <select
                       value={notificationPrefs.reminder_frequency}
                       onChange={(e) => setNotificationPrefs({ ...notificationPrefs, reminder_frequency: e.target.value })}
@@ -3524,20 +4602,106 @@ export default function App() {
                     checked={notificationPrefs.privacy_mode}
                     onChange={(e) => setNotificationPrefs({ ...notificationPrefs, privacy_mode: e.target.checked })}
                   />
-                  <strong>Lock-Screen Privacy Mode:</strong> Hide all recovery references on notifications (shows gentle prompts like "Take a moment for yourself").
+                  <strong>{t('priv_lock_mode')}</strong> {t('priv_lock_desc')}
                 </label>
-                <button
-                  className="checkin-button"
-                  style={{ width: 'auto', padding: '0 18px', marginTop: 14 }}
-                  onClick={async () => {
-                    try {
-                      await api('/notifications/preferences', { method: 'PUT', body: notificationPrefs })
-                      showToast('Notification preferences saved.')
-                    } catch (err) { setDataError(err.message) }
-                  }}
-                >
-                  Save Notification Preferences
-                </button>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, margin: '14px 0' }}>
+                  <label style={{ fontSize: 12, fontWeight: 600 }}>
+                    {t('priv_wa_num')}
+                    <input
+                      type="tel"
+                      placeholder="+263 77 ..."
+                      value={notificationPrefs.whatsapp_number || ''}
+                      onChange={(e) => setNotificationPrefs({ ...notificationPrefs, whatsapp_number: e.target.value })}
+                      style={{ width: '100%', height: 38, border: '1px solid var(--line)', borderRadius: 8, padding: '0 10px', marginTop: 4 }}
+                    />
+                  </label>
+                  <label style={{ fontSize: 12, fontWeight: 600 }}>
+                    {t('priv_email_addr')}
+                    <input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={notificationPrefs.email_address || ''}
+                      onChange={(e) => setNotificationPrefs({ ...notificationPrefs, email_address: e.target.value })}
+                      style={{ width: '100%', height: 38, border: '1px solid var(--line)', borderRadius: 8, padding: '0 10px', marginTop: 4 }}
+                    />
+                  </label>
+                  <label style={{ fontSize: 12, fontWeight: 600 }}>
+                    {t('priv_sms_num')}
+                    <input
+                      type="tel"
+                      placeholder="+263 77 ..."
+                      value={notificationPrefs.sms_number || ''}
+                      onChange={(e) => setNotificationPrefs({ ...notificationPrefs, sms_number: e.target.value })}
+                      style={{ width: '100%', height: 38, border: '1px solid var(--line)', borderRadius: 8, padding: '0 10px', marginTop: 4 }}
+                    />
+                  </label>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 12, fontSize: 12.5 }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <input type="checkbox" checked={Boolean(notificationPrefs.whatsapp_enabled)} onChange={(e) => setNotificationPrefs({ ...notificationPrefs, whatsapp_enabled: e.target.checked })} />
+                    {t('priv_wa_toggle')}
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <input type="checkbox" checked={notificationPrefs.email_enabled !== false} onChange={(e) => setNotificationPrefs({ ...notificationPrefs, email_enabled: e.target.checked })} />
+                    {t('priv_email_toggle')}
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <input type="checkbox" checked={Boolean(notificationPrefs.sms_enabled)} onChange={(e) => setNotificationPrefs({ ...notificationPrefs, sms_enabled: e.target.checked })} />
+                    {t('priv_sms_toggle')}
+                  </label>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+                  <button
+                    className="checkin-button"
+                    style={{ width: 'auto', padding: '0 18px' }}
+                    onClick={async () => {
+                      try {
+                        await api('/notifications/preferences', { method: 'PUT', body: { ...notificationPrefs, language: lang } })
+                        showToast('Notification preferences saved.')
+                      } catch (err) { setDataError(err.message) }
+                    }}
+                  >
+                    {t('priv_save_prefs')}
+                  </button>
+                  <button
+                    type="button"
+                    className="checkin-button"
+                    style={{ width: 'auto', padding: '0 18px', background: '#375744' }}
+                    onClick={async () => {
+                      try {
+                        const res = await api('/notifications/dispatch', {
+                          method: 'POST',
+                          body: {
+                            channels: ['whatsapp', 'email', 'sms'],
+                            message: ANTI_ADDICTION_QUOTES[quoteIndex % ANTI_ADDICTION_QUOTES.length][lang] || ANTI_ADDICTION_QUOTES[0].en,
+                            language: lang
+                          }
+                        })
+                        api('/notifications/logs').then(setNotifLogs).catch(() => {})
+                        showToast(`Daily motivation queued for ${res.dispatched?.length || 3} channel(s)!`)
+                      } catch (err) { setDataError(err.message) }
+                    }}
+                  >
+                    <Bell size={15} /> {t('priv_send_now')}
+                  </button>
+                </div>
+                {notifLogs.length > 0 && (
+                  <div style={{ marginTop: 16, borderTop: '1px solid var(--line)', paddingTop: 12 }}>
+                    <strong style={{ fontSize: 12, color: 'var(--muted)' }}>Recent Reminder &amp; Motivation Dispatches</strong>
+                    <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
+                      {notifLogs.slice(0, 5).map((log) => (
+                        <div key={log.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, padding: '6px 10px', background: '#f8faf8', borderRadius: 8 }}>
+                          <span><strong>{log.channel?.toUpperCase()}</strong> → {log.recipient} ({log.status})</span>
+                          {log.launch_url && (
+                            <a href={log.launch_url} target="_blank" rel="noreferrer" style={{ color: 'var(--sage-dark)', fontWeight: 700 }}>
+                              Open {log.channel} ↗
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </article>
 
               <article className="privacy-action">
@@ -3558,7 +4722,7 @@ export default function App() {
                     showToast('Data exported successfully.')
                   } catch (err) { setDataError(err.message) }
                 }}>
-                  Download Export <ArrowUpRight size={15} />
+                  {t('priv_download_export')} <ArrowUpRight size={15} />
                 </button>
               </article>
 
@@ -3577,7 +4741,7 @@ export default function App() {
                     setAuthError('Your account and all associated data have been deleted.')
                   } catch (err) { setDataError(err.message) }
                 }}>
-                  Delete Account <X size={15} />
+                  {t('priv_delete_account')} <X size={15} />
                 </button>
               </article>
             </div>
@@ -3658,7 +4822,7 @@ export default function App() {
                       max="10"
                       value={cravingForm.intensity}
                       onChange={(e) => setCravingForm({ ...cravingForm, intensity: Number(e.target.value) })}
-                      style={{ width: '100%', accentColor: cravingForm.intensity >= 7 ? '#dc2626' : '#0d9488', marginTop: 4 }}
+                      style={{ width: '100%', accentColor: cravingForm.intensity >= 7 ? '#dc2626' : '#4e745e', marginTop: 4 }}
                     />
                   </div>
 
@@ -3796,21 +4960,21 @@ export default function App() {
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
                       {cravings.slice(0, 15).map((c) => (
-                        <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '12px 14px', background: '#fafcfc', border: '1px solid #e2e8f0', borderRadius: 10 }}>
+                        <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '12px 14px', background: '#fafcfc', border: '1px solid #e4e9e1', borderRadius: 10 }}>
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                               <span style={{ background: c.intensity >= 7 ? '#fef2f2' : '#f0fdf4', color: c.intensity >= 7 ? '#dc2626' : '#16a34a', border: `1px solid ${c.intensity >= 7 ? '#fecaca' : '#bbf7d0'}`, borderRadius: 6, padding: '2px 7px', fontSize: 11, fontWeight: 700 }}>
                                 Intensity {c.intensity}/10
                               </span>
-                              <span style={{ fontSize: 12, color: '#64748b' }}>
+                              <span style={{ fontSize: 12, color: '#65786d' }}>
                                 {new Date(c.occurred_at || c.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                               </span>
                             </div>
                             <p style={{ margin: '2px 0', fontSize: 13, fontWeight: 600 }}>{c.trigger ? `Trigger: ${c.trigger}` : 'General craving'}</p>
-                            {c.outcome && <span style={{ fontSize: 11.5, color: '#0d9488', fontWeight: 600 }}>✓ {c.outcome}</span>}
-                            {c.coping_strategy && <p style={{ margin: '2px 0 0', fontSize: 12, color: '#475569' }}>Coping: {c.coping_strategy}</p>}
+                            {c.outcome && <span style={{ fontSize: 11.5, color: '#4e745e', fontWeight: 600 }}>✓ {c.outcome}</span>}
+                            {c.coping_strategy && <p style={{ margin: '2px 0 0', fontSize: 12, color: '#52645a' }}>Coping: {c.coping_strategy}</p>}
                           </div>
-                          <button onClick={() => deleteCraving(c.id)} style={{ border: 0, background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: 4 }}>
+                          <button onClick={() => deleteCraving(c.id)} style={{ border: 0, background: 'transparent', color: '#8b9b91', cursor: 'pointer', padding: 4 }}>
                             <X size={15} />
                           </button>
                         </div>
@@ -3858,10 +5022,10 @@ export default function App() {
             {frameworkPillar === 'recognise' && (
               <div className="pillar-content-box">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <Eye size={24} color="#0d9488" />
+                  <Eye size={24} color="#4e745e" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 1: RECOGNISE — Self-Assessment &amp; Trigger Mapping</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Identify vulnerabilities, automatic thought loops, and the physiological sensations that precede cravings.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Identify vulnerabilities, automatic thought loops, and the physiological sensations that precede cravings.</p>
                   </div>
                 </div>
 
@@ -3939,10 +5103,10 @@ export default function App() {
                     </button>
 
                     {selfAssessments.length > 0 && (
-                      <div style={{ marginTop: 12, padding: 12, background: '#fafcfc', border: '1px solid #e2e8f0', borderRadius: 10 }}>
-                        <strong style={{ fontSize: 12, color: '#0d9488' }}>Saved Self-Assessments ({selfAssessments.length}):</strong>
+                      <div style={{ marginTop: 12, padding: 12, background: '#fafcfc', border: '1px solid #e4e9e1', borderRadius: 10 }}>
+                        <strong style={{ fontSize: 12, color: '#4e745e' }}>Saved Self-Assessments ({selfAssessments.length}):</strong>
                         {selfAssessments.slice(0, 2).map((a) => (
-                          <p key={a.id} style={{ margin: '4px 0 0', fontSize: 11.5, color: '#475569', lineHeight: 1.4 }}>
+                          <p key={a.id} style={{ margin: '4px 0 0', fontSize: 11.5, color: '#52645a', lineHeight: 1.4 }}>
                             • {a.summary || a.q1_trigger_situations}
                           </p>
                         ))}
@@ -3953,7 +5117,7 @@ export default function App() {
                   {/* Warning Signs Sub-Module */}
                   <div>
                     <h4 style={{ margin: '0 0 10px', font: '700 16px Manrope' }}>Relapse Warning Signs Checklist</h4>
-                    <p style={{ fontSize: 12.5, color: '#64748b', margin: '0 0 12px' }}>
+                    <p style={{ fontSize: 12.5, color: '#65786d', margin: '0 0 12px' }}>
                       Relapse begins mentally and emotionally days before physical use. Register your early warning signals and immediate countermeasures.
                     </p>
 
@@ -3995,9 +5159,9 @@ export default function App() {
                           <div>
                             <small>{w.category}</small>
                             <p style={{ margin: '3px 0', fontSize: 13, fontWeight: 600 }}>{w.sign_text}</p>
-                            {w.action_plan && <p style={{ margin: 0, fontSize: 12, color: '#0d9488' }}>Action: {w.action_plan}</p>}
+                            {w.action_plan && <p style={{ margin: 0, fontSize: 12, color: '#4e745e' }}>Action: {w.action_plan}</p>}
                           </div>
-                          <button onClick={() => deleteWarningSign(w.id)} style={{ alignSelf: 'flex-end', border: 0, background: 'transparent', color: '#94a3b8', cursor: 'pointer' }}>
+                          <button onClick={() => deleteWarningSign(w.id)} style={{ alignSelf: 'flex-end', border: 0, background: 'transparent', color: '#8b9b91', cursor: 'pointer' }}>
                             <X size={14} />
                           </button>
                         </div>
@@ -4015,7 +5179,7 @@ export default function App() {
                   <LifeBuoy size={24} color="#c85a49" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 2: INTERRUPT — Immediate Craving De-escalation</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Break the automatic stimulus-response loop using biological reflexes and somatic grounding tools.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Break the automatic stimulus-response loop using biological reflexes and somatic grounding tools.</p>
                   </div>
                 </div>
 
@@ -4033,12 +5197,12 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 20 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0d9488', marginBottom: 8 }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 20 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#4e745e', marginBottom: 8 }}>
                       <Wind size={20} />
                       <strong style={{ fontSize: 16 }}>Box Breathing (4-4-4-4)</strong>
                     </div>
-                    <p style={{ fontSize: 13, color: '#475569', margin: '0 0 16px' }}>
+                    <p style={{ fontSize: 13, color: '#52645a', margin: '0 0 16px' }}>
                       Force activation of your parasympathetic vagal nerve: Inhale 4s, Hold 4s, Exhale 4s, Hold 4s. Measurably drops pulse in 90 seconds.
                     </p>
                     <button className="hero-btn-secondary" style={{ width: '100%' }} onClick={() => { setSosTab('breathing'); setSosOpen(true) }}>
@@ -4046,12 +5210,12 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 20 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0f172a', marginBottom: 8 }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 20 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#1b2a23', marginBottom: 8 }}>
                       <Activity size={20} />
                       <strong style={{ fontSize: 16 }}>Urge Surfing (Alan Marlatt)</strong>
                     </div>
-                    <p style={{ fontSize: 13, color: '#475569', margin: '0 0 16px' }}>
+                    <p style={{ fontSize: 13, color: '#52645a', margin: '0 0 16px' }}>
                       Treat your craving like an ocean wave. Do not fight it; observe the physical tension crest and dissipate with non-judgmental awareness.
                     </p>
                     <button className="hero-btn-secondary" style={{ width: '100%' }} onClick={() => { setSosTab('surfing'); setSosOpen(true) }}>
@@ -4066,10 +5230,10 @@ export default function App() {
             {frameworkPillar === 'connect' && (
               <div className="pillar-content-box">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <Users size={24} color="#0d9488" />
+                  <Users size={24} color="#4e745e" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 3: CONNECT — Trusted People &amp; Professional Support</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Isolation is the fuel of addiction. Authentic human connection is its antidote.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Isolation is the fuel of addiction. Authentic human connection is its antidote.</p>
                   </div>
                 </div>
 
@@ -4086,10 +5250,10 @@ export default function App() {
                     ) : (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                         {contacts.map((c) => (
-                          <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: '#fafcfc', border: '1px solid #e2e8f0', borderRadius: 10 }}>
+                          <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', background: '#fafcfc', border: '1px solid #e4e9e1', borderRadius: 10 }}>
                             <div>
                               <strong>{c.name}</strong>
-                              <small style={{ display: 'block', color: '#64748b' }}>{c.relation} • {c.phone}</small>
+                              <small style={{ display: 'block', color: '#65786d' }}>{c.relation} • {c.phone}</small>
                             </div>
                             <div style={{ display: 'flex', gap: 6 }}>
                               <button onClick={() => sendPrecomposedSMS(c)} className="hero-btn-secondary" style={{ padding: '6px 10px', fontSize: 11 }}>
@@ -4109,19 +5273,19 @@ export default function App() {
 
                   <div>
                     <h4 style={{ margin: '0 0 12px', font: '700 16px Manrope' }}>Verified Professional Care &amp; Groups</h4>
-                    <p style={{ fontSize: 13, color: '#475569', marginBottom: 12 }}>
+                    <p style={{ fontSize: 13, color: '#52645a', marginBottom: 12 }}>
                       RECLAIM links directly to qualified healthcare, psychiatric evaluation, and evidence-based peer groups worldwide.
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                      <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff' }}>
+                      <div style={{ padding: 12, border: '1px solid #e4e9e1', borderRadius: 10, background: '#fff' }}>
                         <strong style={{ fontSize: 13.5 }}>Parirenyatwa Hospital Mental Health Annex</strong>
-                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#64748b' }}>Specialist psychiatric evaluation, acute crisis intervention, and substance rehabilitation in Harare.</p>
-                        <a href="tel:+263242701555" style={{ color: '#0d9488', fontWeight: 700, fontSize: 12 }}>Call +263 242 701555 →</a>
+                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#65786d' }}>Specialist psychiatric evaluation, acute crisis intervention, and substance rehabilitation in Harare.</p>
+                        <a href="tel:+263242701555" style={{ color: '#4e745e', fontWeight: 700, fontSize: 12 }}>Call +263 242 701555 →</a>
                       </div>
-                      <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff' }}>
+                      <div style={{ padding: 12, border: '1px solid #e4e9e1', borderRadius: 10, background: '#fff' }}>
                         <strong style={{ fontSize: 13.5 }}>Friendship Bench Zimbabwe</strong>
-                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#64748b' }}>Evidence-based community mental health counseling in Harare, Bulawayo, and nationwide.</p>
-                        <a href="tel:+263779500000" style={{ color: '#0d9488', fontWeight: 700, fontSize: 12 }}>Call +263 77 950 0000 →</a>
+                        <p style={{ margin: '2px 0 6px', fontSize: 12, color: '#65786d' }}>Evidence-based community mental health counseling in Harare, Bulawayo, and nationwide.</p>
+                        <a href="tel:+263779500000" style={{ color: '#4e745e', fontWeight: 700, fontSize: 12 }}>Call +263 77 950 0000 →</a>
                       </div>
                       <button className="hero-btn-secondary" style={{ width: '100%', marginTop: 6 }} onClick={() => setActiveNav('Support')}>
                         View Full Provider Directory →
@@ -4136,10 +5300,10 @@ export default function App() {
             {frameworkPillar === 'recover' && (
               <div className="pillar-content-box">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <Target size={24} color="#0d9488" />
+                  <Target size={24} color="#4e745e" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 4: RECOVER — Structured Recovery Plans</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Vague intentions fail. Concrete, weekly action steps executed with daily consistency rebuild self-efficacy.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Vague intentions fail. Concrete, weekly action steps executed with daily consistency rebuild self-efficacy.</p>
                   </div>
                 </div>
 
@@ -4159,11 +5323,11 @@ export default function App() {
                         <div key={plan.id} className="plan-card">
                           <div className="plan-header">
                             <div>
-                              <span style={{ fontSize: 11, fontWeight: 700, color: '#0d9488', textTransform: 'uppercase' }}>{plan.focus_area}</span>
+                              <span style={{ fontSize: 11, fontWeight: 700, color: '#4e745e', textTransform: 'uppercase' }}>{plan.focus_area}</span>
                               <h3 style={{ margin: '2px 0 4px', font: '700 18px Manrope' }}>{plan.title}</h3>
-                              {plan.goal && <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>{plan.goal}</p>}
+                              {plan.goal && <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>{plan.goal}</p>}
                             </div>
-                            <button onClick={() => deleteRecoveryPlan(plan.id)} style={{ border: 0, background: 'transparent', color: '#94a3b8', cursor: 'pointer' }}>
+                            <button onClick={() => deleteRecoveryPlan(plan.id)} style={{ border: 0, background: 'transparent', color: '#8b9b91', cursor: 'pointer' }}>
                               <X size={16} />
                             </button>
                           </div>
@@ -4171,7 +5335,7 @@ export default function App() {
                           <div className="plan-progress-bar">
                             <div className="plan-progress-fill" style={{ width: `${progressPct}%` }}></div>
                           </div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#64748b', marginBottom: 10 }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#65786d', marginBottom: 10 }}>
                             <span>{completedSteps} of {totalSteps} actions completed</span>
                             <strong>{progressPct}%</strong>
                           </div>
@@ -4187,10 +5351,10 @@ export default function App() {
                                   type="checkbox"
                                   checked={Boolean(step.completed)}
                                   readOnly
-                                  style={{ accentColor: '#0d9488' }}
+                                  style={{ accentColor: '#4e745e' }}
                                 />
                                 <span style={{ flex: 1 }}>{step.action}</span>
-                                <span style={{ fontSize: 11, background: '#f1f5f9', padding: '2px 8px', borderRadius: 4, color: '#475569' }}>
+                                <span style={{ fontSize: 11, background: '#f1f4ec', padding: '2px 8px', borderRadius: 4, color: '#52645a' }}>
                                   {step.frequency} • W{step.week_number}
                                 </span>
                               </div>
@@ -4202,7 +5366,7 @@ export default function App() {
                   )}
 
                   {/* Create New Plan Form */}
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 20, marginTop: 20, background: '#fff' }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 20, marginTop: 20, background: '#fff' }}>
                     <h4 style={{ margin: '0 0 12px', font: '700 16px Manrope' }}>Create New Recovery Plan</h4>
                     <form onSubmit={saveRecoveryPlan} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                       <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: 12 }}>
@@ -4236,13 +5400,13 @@ export default function App() {
                       />
 
                       {/* Steps adder */}
-                      <div style={{ background: '#fafcfc', border: '1px solid #e2e8f0', borderRadius: 10, padding: 12 }}>
-                        <p style={{ margin: '0 0 8px', fontSize: 12, fontWeight: 700, color: '#475569' }}>Action Steps in this Plan ({newPlanForm.steps.length}):</p>
+                      <div style={{ background: '#fafcfc', border: '1px solid #e4e9e1', borderRadius: 10, padding: 12 }}>
+                        <p style={{ margin: '0 0 8px', fontSize: 12, fontWeight: 700, color: '#52645a' }}>Action Steps in this Plan ({newPlanForm.steps.length}):</p>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 10 }}>
                           {newPlanForm.steps.map((st, i) => (
-                            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, padding: '4px 8px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: 6 }}>
+                            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, padding: '4px 8px', background: '#fff', border: '1px solid #e4e9e1', borderRadius: 6 }}>
                               <span>{st.action}</span>
-                              <span style={{ color: '#0d9488', fontWeight: 600 }}>{st.frequency} (Week {st.week_number})</span>
+                              <span style={{ color: '#4e745e', fontWeight: 600 }}>{st.frequency} (Week {st.week_number})</span>
                             </div>
                           ))}
                         </div>
@@ -4295,20 +5459,20 @@ export default function App() {
             {frameworkPillar === 'rebuild' && (
               <div className="pillar-content-box">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <Compass size={24} color="#0d9488" />
+                  <Compass size={24} color="#4e745e" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 5: REBUILD — Restoring Life, Health &amp; Purpose</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Stopping a habit leaves an empty vacuum. If left unfilled, the mind relapses. Rebuild with intentional anchors.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Stopping a habit leaves an empty vacuum. If left unfilled, the mind relapses. Rebuild with intentional anchors.</p>
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginTop: 18 }}>
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0d9488', marginBottom: 8 }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#4e745e', marginBottom: 8 }}>
                       <Activity size={18} />
                       <strong style={{ fontSize: 15 }}>Physical Health &amp; Sleep</strong>
                     </div>
-                    <p style={{ fontSize: 12.5, color: '#475569', margin: '0 0 12px' }}>
+                    <p style={{ fontSize: 12.5, color: '#52645a', margin: '0 0 12px' }}>
                       Restore natural dopamine through circadian light exposure, 30 minutes of cardiovascular movement, and fixed sleep schedules.
                     </p>
                     <button className="hero-btn-secondary" style={{ width: '100%', fontSize: 12 }} onClick={() => setActiveNav('My Life')}>
@@ -4316,12 +5480,12 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0f172a', marginBottom: 8 }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#1b2a23', marginBottom: 8 }}>
                       <Heart size={18} />
                       <strong style={{ fontSize: 15 }}>Relationships &amp; Boundaries</strong>
                     </div>
-                    <p style={{ fontSize: 12.5, color: '#475569', margin: '0 0 12px' }}>
+                    <p style={{ fontSize: 12.5, color: '#52645a', margin: '0 0 12px' }}>
                       Trust is not restored with apologies; it is rebuilt through predictable, quiet consistency over months. Establish firm protective boundaries.
                     </p>
                     <button className="hero-btn-secondary" style={{ width: '100%', fontSize: 12 }} onClick={() => setActiveNav('Family Support')}>
@@ -4329,12 +5493,12 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#16a34a', marginBottom: 8 }}>
                       <Award size={18} />
                       <strong style={{ fontSize: 15 }}>Financial Dignity</strong>
                     </div>
-                    <p style={{ fontSize: 12.5, color: '#475569', margin: '0 0 12px' }}>
+                    <p style={{ fontSize: 12.5, color: '#52645a', margin: '0 0 12px' }}>
                       You have saved approximately <strong>{profile.currency || '$'}{moneySaved}</strong> since beginning recovery. Direct avoided spending toward emergency reserves.
                     </p>
                     <button className="hero-btn-secondary" style={{ width: '100%', fontSize: 12 }} onClick={() => setActiveNav('My Progress')}>
@@ -4349,34 +5513,34 @@ export default function App() {
             {frameworkPillar === 'sustain' && (
               <div className="pillar-content-box">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                  <ShieldCheck size={24} color="#0d9488" />
+                  <ShieldCheck size={24} color="#4e745e" />
                   <div>
                     <h3 style={{ margin: 0, font: '700 20px Manrope' }}>Pillar 6: SUSTAIN — Relapse Prevention &amp; Safe Setback Response</h3>
-                    <p style={{ margin: 0, fontSize: 13, color: '#64748b' }}>Recovery is a lifelong path. When slips occur, treat them as biological data pointing to an unaddressed vulnerability, never moral defeat.</p>
+                    <p style={{ margin: 0, fontSize: 13, color: '#65786d' }}>Recovery is a lifelong path. When slips occur, treat them as biological data pointing to an unaddressed vulnerability, never moral defeat.</p>
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginTop: 18 }}>
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
                     <h4 style={{ margin: '0 0 8px', font: '700 16px Manrope' }}>Compassionate Setback Response</h4>
-                    <p style={{ fontSize: 13, color: '#475569', margin: '0 0 14px' }}>
+                    <p style={{ fontSize: 13, color: '#52645a', margin: '0 0 14px' }}>
                       A setback does not erase your neural healing or your past days. Log what happened calmly, discover the vulnerability, and protect your dignity.
                     </p>
-                    <button className="checkin-button" style={{ background: '#0f172a' }} onClick={() => setSetbackModalOpen(true)}>
+                    <button className="checkin-button" style={{ background: '#1b2a23' }} onClick={() => setSetbackModalOpen(true)}>
                       Record a Setback Reflection
                     </button>
                   </div>
 
-                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
+                  <div style={{ border: '1px solid #e4e9e1', borderRadius: 14, padding: 18, background: '#fafcfc' }}>
                     <h4 style={{ margin: '0 0 8px', font: '700 16px Manrope' }}>Past Setbacks &amp; Lessons Learned ({setbacks.length})</h4>
                     {setbacks.length === 0 ? (
-                      <p style={{ fontSize: 12.5, color: '#64748b' }}>No setbacks logged. Keep moving forward day by day.</p>
+                      <p style={{ fontSize: 12.5, color: '#65786d' }}>No setbacks logged. Keep moving forward day by day.</p>
                     ) : (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                         {setbacks.slice(0, 3).map((s) => (
-                          <div key={s.id} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8, padding: '10px 12px', fontSize: 12.5 }}>
+                          <div key={s.id} style={{ background: '#fff', border: '1px solid #e4e9e1', borderRadius: 8, padding: '10px 12px', fontSize: 12.5 }}>
                             <strong style={{ color: '#c85a49' }}>Trigger: {s.trigger}</strong>
-                            <p style={{ margin: '3px 0 0', color: '#334155' }}>Learning: {s.learning}</p>
+                            <p style={{ margin: '3px 0 0', color: '#3b4d43' }}>Learning: {s.learning}</p>
                           </div>
                         ))}
                       </div>
@@ -4395,47 +5559,47 @@ export default function App() {
           <section className="feature-page">
             <div className="framework-header" style={{ background: 'linear-gradient(135deg, #134e4a 0%, #115e59 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-                <Heart size={24} color="#5eead4" />
+                <Heart size={24} color="#a9cdb4" />
                 <h2>{t('family_title')}</h2>
               </div>
               <p>{t('family_sub')}</p>
             </div>
 
             <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: '12px 16px', marginBottom: 20, fontSize: 13, color: '#166534' }}>
-              <strong>Strict Privacy Safeguard:</strong> Family resources are psychoeducational. A family member never has access to someone else's private recovery journal, AI conversations, or check-ins.
+              {t('family_safeguard')}
             </div>
 
             {/* Educational Topic Cards */}
-            <h3 style={{ font: '700 18px Manrope', margin: '0 0 12px' }}>Family Educational Guides</h3>
+            <h3 style={{ font: '700 18px Manrope', margin: '0 0 12px' }}>{t('family_guides_heading')}</h3>
             <div className="family-topics-grid">
-              {familyResources.topics && familyResources.topics.map((t) => {
-                const isExpanded = activeFamilyTopic === t.id
+              {familyResources.topics && familyResources.topics.map((topic) => {
+                const isExpanded = activeFamilyTopic === topic.id
                 return (
                   <div
-                    key={t.id}
+                    key={topic.id}
                     className={`family-topic-card ${isExpanded ? 'expanded' : ''}`}
-                    onClick={() => setActiveFamilyTopic(isExpanded ? null : t.id)}
+                    onClick={() => setActiveFamilyTopic(isExpanded ? null : topic.id)}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                      <h4 style={{ margin: 0, font: '700 16px Manrope', color: '#0f172a' }}>{t.title}</h4>
-                      <span style={{ fontSize: 11, background: '#f1f5f9', padding: '2px 8px', borderRadius: 12, color: '#475569' }}>
-                        {t.read_time_mins} min
+                      <h4 style={{ margin: 0, font: '700 16px Manrope', color: '#1b2a23' }}>{topic.title}</h4>
+                      <span style={{ fontSize: 11, background: '#f1f4ec', padding: '2px 8px', borderRadius: 12, color: '#52645a' }}>
+                        {topic.read_time_mins} min
                       </span>
                     </div>
-                    <p style={{ fontSize: 13, color: '#475569', margin: '0 0 10px', lineHeight: 1.5 }}>{t.summary}</p>
+                    <p style={{ fontSize: 13, color: '#52645a', margin: '0 0 10px', lineHeight: 1.5 }}>{topic.summary}</p>
                     
-                    {isExpanded && t.key_points && (
-                      <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: 10, marginTop: 10 }}>
-                        <strong style={{ fontSize: 12, color: '#0d9488', textTransform: 'uppercase' }}>Key Recommendations:</strong>
-                        <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12.5, color: '#334155' }}>
-                          {t.key_points.map((pt, i) => (
+                    {isExpanded && topic.key_points && (
+                      <div style={{ borderTop: '1px solid #e4e9e1', paddingTop: 10, marginTop: 10 }}>
+                        <strong style={{ fontSize: 12, color: '#4e745e', textTransform: 'uppercase' }}>Key Recommendations:</strong>
+                        <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12.5, color: '#3b4d43' }}>
+                          {topic.key_points.map((pt, i) => (
                             <li key={i} style={{ marginBottom: 4 }}>{pt}</li>
                           ))}
                         </ul>
                       </div>
                     )}
-                    <span style={{ fontSize: 11.5, color: '#0d9488', fontWeight: 600 }}>
-                      {isExpanded ? 'Show less ▲' : 'Read full guide ▼'}
+                    <span style={{ fontSize: 11.5, color: '#4e745e', fontWeight: 600 }}>
+                      {isExpanded ? t('family_show_less') : t('family_read_guide')}
                     </span>
                   </div>
                 )
@@ -4443,20 +5607,20 @@ export default function App() {
             </div>
 
             {/* Family Communication Plan Builder */}
-            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16, padding: 24, marginTop: 28 }}>
+            <div style={{ background: '#fff', border: '1px solid #e4e9e1', borderRadius: 16, padding: 24, marginTop: 28 }}>
               <div className="card-heading">
                 <div>
-                  <p className="card-label">STRUCTURED BOUNDARIES</p>
-                  <h3>Family Communication &amp; Safety Plan</h3>
+                  <p className="card-label">{t('family_boundaries_kicker')}</p>
+                  <h3>{t('family_plan_heading')}</h3>
                 </div>
               </div>
-              <p style={{ fontSize: 13, color: '#64748b', margin: '0 0 16px' }}>
+              <p style={{ fontSize: 13, color: '#65786d', margin: '0 0 16px' }}>
                 Establish clear agreements about boundaries, financial autonomy, and emergency response in advance.
               </p>
 
               {familyPlan && familyPlan.boundaries && (
                 <div style={{ background: '#f5faf4', border: '1px solid #d4ebd2', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
-                  <p className="card-label" style={{ color: '#0d9488', margin: '0 0 3px' }}>SAVED BOUNDARY AGREEMENT ({familyPlan.focus_area || 'PARTNER'})</p>
+                  <p className="card-label" style={{ color: '#4e745e', margin: '0 0 3px' }}>SAVED BOUNDARY AGREEMENT ({familyPlan.focus_area || 'PARTNER'})</p>
                   <p style={{ margin: 0, fontSize: 13, color: '#314e3e' }}>"{familyPlan.boundaries}"</p>
                 </div>
               )}
@@ -4464,7 +5628,7 @@ export default function App() {
               <form onSubmit={saveFamilyPlan} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 12 }}>
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Relationship Focus
+                    {t('family_focus_label')}
                     <select
                       value={familyPlanForm.focus_area}
                       onChange={(e) => setFamilyPlanForm({ ...familyPlanForm, focus_area: e.target.value })}
@@ -4479,7 +5643,7 @@ export default function App() {
                   </label>
 
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Communication Agreement
+                    {t('family_comm_label')}
                     <input
                       type="text"
                       placeholder="e.g. Weekly calm check-in using 'I feel' statements, no discussions during emotional spirals"
@@ -4492,7 +5656,7 @@ export default function App() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Firm Personal Boundaries
+                    {t('family_boundaries_label')}
                     <textarea
                       rows={3}
                       placeholder="e.g. No substances in the home; I will not provide money for substances; separate accounts"
@@ -4503,7 +5667,7 @@ export default function App() {
                   </label>
 
                   <label style={{ fontSize: 12, fontWeight: 600 }}>
-                    Emergency Safety Plan
+                    {t('family_emergency_label')}
                     <textarea
                       rows={3}
                       placeholder="e.g. If acute danger or overdose occurs, call 999 (Police) or 994 (Ambulance) immediately; contact Friendship Bench at +263 77 950 0000"
@@ -4515,7 +5679,7 @@ export default function App() {
                 </div>
 
                 <button type="submit" className="checkin-button" disabled={busy}>
-                  {busy ? 'Saving...' : 'Save Family Support & Boundary Plan'}
+                  {busy ? 'Saving...' : t('family_save_plan')}
                 </button>
               </form>
             </div>
@@ -4527,7 +5691,7 @@ export default function App() {
         {/* ================================================================= */}
         {activeNav === 'Workplace' && (
           <section className="feature-page">
-            <div className="framework-header" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>
+            <div className="framework-header" style={{ background: 'linear-gradient(135deg, #1b2a23 0%, #2f4238 100%)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                 <Globe size={24} color="#38bdf8" />
                 <h2>{t('workplace_title')}</h2>
@@ -4538,17 +5702,17 @@ export default function App() {
             <div className="workplace-disclaimer">
               <ShieldCheck size={20} />
               <div>
-                <strong>Zero Surveillance Guarantee:</strong> All workplace modules are 100% voluntary and anonymous. No personal usage, addiction category, or employee identifiers are ever transmitted to employers.
+                {t('work_guarantee')}
               </div>
             </div>
 
             {/* Audience Filter Bar */}
             <div className="workplace-filter-bar">
               {[
-                { id: 'all', label: 'All Resources' },
-                { id: 'general', label: 'For Employees' },
-                { id: 'management', label: 'For Managers & HR' },
-                { id: 'leadership', label: 'For Leadership' },
+                { id: 'all', label: t('work_tab_all') },
+                { id: 'general', label: t('work_tab_emp') },
+                { id: 'management', label: t('work_tab_mgr') },
+                { id: 'leadership', label: t('work_tab_lead') },
               ].map((f) => (
                 <button
                   key={f.id}
@@ -4568,10 +5732,10 @@ export default function App() {
                   <div key={m.id} className="workplace-module-card">
                     <span className={`audience-tag ${m.audience_tag}`}>{m.audience}</span>
                     <h3 style={{ margin: '0 0 8px', font: '700 17px Manrope' }}>{m.title}</h3>
-                    <p style={{ fontSize: 13, color: '#475569', margin: '0 0 12px', lineHeight: 1.5 }}>{m.summary}</p>
+                    <p style={{ fontSize: 13, color: '#52645a', margin: '0 0 12px', lineHeight: 1.5 }}>{m.summary}</p>
                     
                     {m.content_points && (
-                      <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: '#334155' }}>
+                      <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: '#3b4d43' }}>
                         {m.content_points.map((pt, i) => (
                           <li key={i} style={{ marginBottom: 4 }}>{pt}</li>
                         ))}
@@ -4582,18 +5746,18 @@ export default function App() {
             </div>
 
             {/* Referral Resources */}
-            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 20, marginTop: 24 }}>
-              <h4 style={{ margin: '0 0 10px', font: '700 16px Manrope' }}>Confidential Workplace Referral Pathways</h4>
+            <div style={{ background: '#fff', border: '1px solid #e4e9e1', borderRadius: 14, padding: 20, marginTop: 24 }}>
+              <h4 style={{ margin: '0 0 10px', font: '700 16px Manrope' }}>{t('work_referrals')}</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
-                <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10 }}>
+                <div style={{ padding: 12, border: '1px solid #e4e9e1', borderRadius: 10 }}>
                   <strong>Zimbabwe Ministry of Health Mental Health Directorate</strong>
-                  <p style={{ margin: '4px 0', fontSize: 12, color: '#64748b' }}>National regulatory authority and workplace psychological support helpline in Zimbabwe.</p>
-                  <a href="tel:+263242798537" style={{ color: '#0d9488', fontSize: 12, fontWeight: 700 }}>+263 242 798537 →</a>
+                  <p style={{ margin: '4px 0', fontSize: 12, color: '#65786d' }}>National regulatory authority and workplace psychological support helpline in Zimbabwe.</p>
+                  <a href="tel:+263242798537" style={{ color: '#4e745e', fontSize: 12, fontWeight: 700 }}>+263 242 798537 →</a>
                 </div>
-                <div style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 10 }}>
+                <div style={{ padding: 12, border: '1px solid #e4e9e1', borderRadius: 10 }}>
                   <strong>Employee Assistance Professionals Association (EAPA)</strong>
-                  <p style={{ margin: '4px 0', fontSize: 12, color: '#64748b' }}>Global standards for confidential corporate counselling and mental health.</p>
-                  <a href="https://www.eapassn.org" target="_blank" rel="noreferrer" style={{ color: '#0d9488', fontSize: 12, fontWeight: 700 }}>eapassn.org →</a>
+                  <p style={{ margin: '4px 0', fontSize: 12, color: '#65786d' }}>Global standards for confidential corporate counselling and mental health.</p>
+                  <a href="https://www.eapassn.org" target="_blank" rel="noreferrer" style={{ color: '#4e745e', fontSize: 12, fontWeight: 700 }}>eapassn.org →</a>
                 </div>
               </div>
             </div>
@@ -4607,8 +5771,8 @@ export default function App() {
       {/* COMPASSIONATE SETBACK MODAL */}
       {setbackModalOpen && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setSetbackModalOpen(false)}>
-          <section className="onboarding-modal" style={{ maxWidth: 560 }} role="dialog" aria-modal="true">
-            <button className="modal-close" onClick={() => setSetbackModalOpen(false)}><X size={18} /></button>
+          <section className="onboarding-modal" style={{ maxWidth: 560 }} role="dialog" aria-modal="true" aria-label="A setback is data, not defeat">
+            <button className="modal-close" aria-label="Close" onClick={() => setSetbackModalOpen(false)}><X size={18} /></button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
               <div className="brand-mark" style={{ background: '#fdf0e6', color: '#b96644' }}><ShieldCheck size={20} /></div>
               <p className="card-label" style={{ color: '#b96644', margin: 0 }}>COMPASSIONATE REFLECTION</p>
@@ -4685,7 +5849,7 @@ export default function App() {
       {/* ONBOARDING MODAL (8 STEPS) */}
       {onboardingOpen && (
         <div className="modal-backdrop onboarding-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setOnboardingOpen(false)}>
-          <section className="onboarding-modal" role="dialog" aria-modal="true">
+          <section className="onboarding-modal" role="dialog" aria-modal="true" aria-label="Recovery plan setup">
             <button className="modal-close" aria-label="Close" onClick={() => setOnboardingOpen(false)}><X size={20} /></button>
             <div className="onboarding-progress"><span style={{ width: `${(onboardingStep + 1) * 12.5}%` }} /></div>
 

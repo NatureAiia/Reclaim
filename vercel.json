@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
-      "includeFiles": ["backend.py", "sqlite_compat.py"]
+      "includeFiles": "{backend.py,sqlite_compat.py}"
     }
   },
   "rewrites": [

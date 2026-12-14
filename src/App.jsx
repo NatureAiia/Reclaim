@@ -351,6 +351,47 @@ const calculateDays = (dateStr) => {
   return Math.max(0, Math.floor((now.getTime() - start.getTime()) / 86400000))
 }
 
+const toList = (value) => (Array.isArray(value) ? value : [])
+const toObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null)
+
+const normalizeCheckinAnalytics = (value) => {
+  const o = toObject(value)
+  if (!o) return null
+  return {
+    ...o,
+    total_checkins: o.total_checkins ?? o.total ?? 0,
+    every_time: toList(o.every_time),
+    daily: toList(o.daily),
+    weekly: toList(o.weekly),
+    monthly: toList(o.monthly),
+    mood_distribution: toObject(o.mood_distribution) || {},
+  }
+}
+
+const normalizeDashboardAnalytics = (value) => {
+  const o = toObject(value)
+  if (!o) return null
+  return {
+    ...o,
+    checkin_trend: toList(o.checkin_trend),
+    goals: toObject(o.goals) || { completed: 0, total: 0 },
+    craving_summary: toObject(o.craving_summary) || { total: 0, avg_intensity: 0 },
+    recovery_plans: toList(o.recovery_plans),
+  }
+}
+
+const normalizeCravingAnalytics = (value) => {
+  const o = toObject(value)
+  if (!o) return null
+  return {
+    ...o,
+    top_triggers: toList(o.top_triggers),
+    top_emotions: toList(o.top_emotions),
+    top_coping: toList(o.top_coping),
+    outcome_breakdown: toObject(o.outcome_breakdown) || {},
+  }
+}
+
 export default function App() {
   // ── Language / i18n ─────────────────────────────────────────────────────
   const [lang, setLang] = useState(() => localStorage.getItem('rcl_lang') || 'en')
@@ -603,10 +644,10 @@ export default function App() {
       .finally(() => setAuthReady(true))
 
     // Load public stats and providers
-    api('/public/stats').then(setPublicStats).catch(() => {})
-    api('/providers').then(setProviders).catch(() => {})
-    api('/family/resources').then(setFamilyResources).catch(() => {})
-    api('/workplace/resources').then(setWorkplaceResources).catch(() => {})
+    api('/public/stats').then((d) => { const o = toObject(d); if (o) setPublicStats((prev) => ({ ...prev, ...o })) }).catch(() => {})
+    api('/providers').then((d) => setProviders(toList(d))).catch(() => {})
+    api('/family/resources').then((d) => { const o = toObject(d); if (o) setFamilyResources({ topics: toList(o.topics) }) }).catch(() => {})
+    api('/workplace/resources').then((d) => { const o = toObject(d); if (o) setWorkplaceResources({ ...o, modules: toList(o.modules), referral_resources: toList(o.referral_resources) }) }).catch(() => {})
 
     return () => window.removeEventListener('reclaim:session-expired', handleExpired)
   }, [])
@@ -642,13 +683,13 @@ export default function App() {
       setContacts(asList(savedContacts))
       setPosts(asList(savedPosts))
       const profileData = asObject(savedProfile)
-      if (profileData) setProfile(profileData)
+      if (profileData) setProfile((prev) => ({ ...prev, ...profileData, categories: toList(profileData.categories), triggers: toList(profileData.triggers) }))
       setHabits(asList(savedHabits))
       setSetbacks(asList(savedSetbacks))
       setAiMessages(asList(savedAiHistory))
       setLearningCompleted(asList(savedLearning).map((l) => l.lesson_id))
       const prefsData = asObject(savedPrefs)
-      if (prefsData) setNotificationPrefs(prefsData)
+      if (prefsData) setNotificationPrefs((prev) => ({ ...prev, ...prefsData }))
 
       const todayStr = new Date().toDateString()
       const todaysCheckin = checkinList.find((c) => new Date(c.created_at).toDateString() === todayStr)
@@ -662,13 +703,13 @@ export default function App() {
 
       // Extension modules data
       api('/cravings').then((data) => { if (active && Array.isArray(data)) setCravings(data) }).catch(() => {})
-      api('/cravings/analytics').then((data) => { if (active) setCravingAnalytics(data) }).catch(() => {})
+      api('/cravings/analytics').then((data) => { if (active) setCravingAnalytics(normalizeCravingAnalytics(data)) }).catch(() => {})
       api('/recovery/plans').then((data) => { if (active && Array.isArray(data)) setRecoveryPlans(data) }).catch(() => {})
       api('/recovery/self-assessment').then((data) => { if (active && Array.isArray(data)) setSelfAssessments(data) }).catch(() => {})
       api('/recovery/warning-signs').then((data) => { if (active && Array.isArray(data)) setWarningSigns(data) }).catch(() => {})
       api('/family/plan').then((p) => { if (active && p && p.focus_area) { setFamilyPlan(p); setFamilyPlanForm(p) } }).catch(() => {})
-      api('/analytics/dashboard').then((data) => { if (active) setDashboardAnalytics(data) }).catch(() => {})
-      api('/checkins/analytics').then((data) => { if (active) setCheckinAnalytics(data) }).catch(() => {})
+      api('/analytics/dashboard').then((data) => { if (active) setDashboardAnalytics(normalizeDashboardAnalytics(data)) }).catch(() => {})
+      api('/checkins/analytics').then((data) => { if (active) setCheckinAnalytics(normalizeCheckinAnalytics(data)) }).catch(() => {})
       api('/appointments').then((data) => { if (active && Array.isArray(data)) setAppointments(data) }).catch(() => {})
       api('/notifications/logs').then((data) => { if (active && Array.isArray(data)) setNotifLogs(data) }).catch(() => {})
     }).catch((err) => {
@@ -701,7 +742,7 @@ export default function App() {
         if (cancelled) return
         const list = await api(`/providers/live?lat=${userCoords.lat}&lng=${userCoords.lng}`)
         if (cancelled) return
-        setLiveProviders(list || [])
+        setLiveProviders(toList(list))
         if (!mapContainerRef.current) return
         if (leafletMapRef.current) {
           leafletMapRef.current.remove()
@@ -723,11 +764,11 @@ export default function App() {
           fillOpacity: 0.95
         }).addTo(map).bindPopup('<strong>You are here</strong>')
 
-        ;(list || []).forEach((prov) => {
+        toList(list).forEach((prov) => {
           if (prov.lat == null || prov.lng == null) return
           const markerIcon = L.divIcon({
             className: 'custom-counsellor-pin',
-            html: `<div style="background:${prov.online_now ? '#16a34a' : '#65786d'};color:#fff;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.28);border:2px solid #fff;">${prov.online_now ? '● ' : ''}${prov.name.split(' ')[0]} · ${prov.eta_mins || 10}m</div>`,
+            html: `<div style="background:${prov.online_now ? '#16a34a' : '#65786d'};color:#fff;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,0.28);border:2px solid #fff;">${prov.online_now ? '● ' : ''}${(prov.name || '').split(' ')[0]} · ${prov.eta_mins || 10}m</div>`,
             iconSize: [110, 28],
             iconAnchor: [55, 14]
           })
@@ -823,12 +864,12 @@ export default function App() {
   // Load admin data when switching to admin view
   useEffect(() => {
     if (viewMode !== 'admin' || !user || user.role !== 'admin') return
-    api('/admin/overview').then(setAdminOverview).catch(() => {})
-    api('/admin/reports').then(setAdminReports).catch(() => {})
-    api('/admin/users').then(setAdminUsers).catch(() => {})
-    api('/admin/audit-logs').then(setAdminAuditLogs).catch(() => {})
-    api('/admin/settings').then(setAdminSettings).catch(() => {})
-    api('/admin/providers').then(setAdminProviders).catch(() => {})
+    api('/admin/overview').then((d) => { const o = toObject(d); if (o) setAdminOverview(o) }).catch(() => {})
+    api('/admin/reports').then((d) => setAdminReports(toList(d))).catch(() => {})
+    api('/admin/users').then((d) => setAdminUsers(toList(d))).catch(() => {})
+    api('/admin/audit-logs').then((d) => setAdminAuditLogs(toList(d))).catch(() => {})
+    api('/admin/settings').then((d) => { const o = toObject(d); if (o) setAdminSettings(o) }).catch(() => {})
+    api('/admin/providers').then((d) => setAdminProviders(toList(d))).catch(() => {})
   }, [viewMode, user])
 
   // Trap keyboard focus inside the open modal dialog
@@ -1029,7 +1070,7 @@ export default function App() {
       setStaffModalOpen(false)
       setEditingStaffId(null)
       showToast(editingStaffId ? 'Staff member updated.' : 'Staff member added.')
-      api('/providers').then(setProviders).catch(() => {})
+      api('/providers').then((d) => setProviders(toList(d))).catch(() => {})
     } catch (err) {
       setDataError(err.message)
     } finally {
@@ -1046,7 +1087,7 @@ export default function App() {
       setVolunteerModalOpen(false)
       setVolunteerForm({ name: '', category: 'Volunteer Supporter', location: 'Harare, Zimbabwe', phone: '', website: '', hours: 'Available on request', notes: '' })
       showToast('Support profile submitted! It will appear in the directory.')
-      api('/providers').then(setProviders).catch(() => {})
+      api('/providers').then((d) => setProviders(toList(d))).catch(() => {})
     } catch (err) {
       setDataError(err.message)
     } finally {
@@ -1120,7 +1161,7 @@ export default function App() {
         { ...saved, mood: selectedMood, craving, stress, sleep, triggers: checkinTriggers.join(','), note: checkinNote, created_at: new Date().toISOString() },
         ...items,
       ])
-      api('/checkins/analytics').then(setCheckinAnalytics).catch(() => {})
+      api('/checkins/analytics').then((d) => setCheckinAnalytics(normalizeCheckinAnalytics(d))).catch(() => {})
       showToast('How you feel has been logged! You can update it anytime.')
     } catch (err) {
       setDataError(err.message)
@@ -1233,7 +1274,7 @@ export default function App() {
     setOpenCommentsPostId(postId)
     try {
       const comments = await api(`/community/posts/${postId}/comments`)
-      setPostCommentsMap((prev) => ({ ...prev, [postId]: comments }))
+      setPostCommentsMap((prev) => ({ ...prev, [postId]: toList(comments) }))
     } catch (err) {
       setDataError(err.message)
     }
@@ -1243,7 +1284,7 @@ export default function App() {
     if (!commentInput.trim()) return
     try {
       const newC = await api(`/community/posts/${postId}/comments`, { method: 'POST', body: { body: commentInput.trim() } })
-      setPostCommentsMap((prev) => ({ ...prev, [postId]: [...(prev[postId] || []), newC] }))
+      setPostCommentsMap((prev) => ({ ...prev, [postId]: [...toList(prev[postId]), newC] }))
       setPosts((list) => list.map((p) => p.id === postId ? { ...p, comments_count: (p.comments_count || 0) + 1 } : p))
       setCommentInput('')
       showToast('Supportive response sent.')
@@ -1325,7 +1366,7 @@ export default function App() {
         addiction_category: profile.categories[0] || '', intensity: 5, duration_mins: 15,
         trigger: '', location_context: '', emotion: '', coping_strategy: '', outcome: 'Urge passed', notes: ''
       })
-      api('/cravings/analytics').then(setCravingAnalytics).catch(() => {})
+      api('/cravings/analytics').then((d) => setCravingAnalytics(normalizeCravingAnalytics(d))).catch(() => {})
     } catch (err) {
       setDataError(err.message)
     } finally {
@@ -1337,7 +1378,7 @@ export default function App() {
     try {
       await api(`/cravings/${id}`, { method: 'DELETE' })
       setCravings((prev) => prev.filter((c) => c.id !== id))
-      api('/cravings/analytics').then(setCravingAnalytics).catch(() => {})
+      api('/cravings/analytics').then((d) => setCravingAnalytics(normalizeCravingAnalytics(d))).catch(() => {})
       showToast('Craving log removed.')
     } catch (err) {
       setDataError(err.message)
@@ -1388,7 +1429,7 @@ export default function App() {
     try {
       await api('/recovery/plans', { method: 'POST', body: newPlanForm })
       showToast('Structured recovery plan activated!')
-      api('/recovery/plans').then(setRecoveryPlans).catch(() => {})
+      api('/recovery/plans').then((d) => setRecoveryPlans(toList(d))).catch(() => {})
       setNewPlanForm({
         title: '', goal: '', focus_area: 'Sobriety/Abstinence',
         steps: [
@@ -1410,7 +1451,7 @@ export default function App() {
         if (p.id !== planId) return p
         return {
           ...p,
-          steps: p.steps.map((s) => s.id === stepId ? { ...s, completed: res.completed ? 1 : 0 } : s)
+          steps: toList(p.steps).map((s) => s.id === stepId ? { ...s, completed: res.completed ? 1 : 0 } : s)
         }
       }))
       showToast(res.completed ? 'Action step completed!' : 'Action step reopened.')
@@ -1451,7 +1492,7 @@ export default function App() {
       if (providerCategoryFilter) queryParams.set('category', providerCategoryFilter)
       if (providerLocationFilter) queryParams.set('location', providerLocationFilter)
       const results = await api(`/providers/search?${queryParams.toString()}`)
-      setProviders(results)
+      setProviders(toList(results))
     } catch (err) {
       setDataError(err.message)
     }
@@ -2581,7 +2622,7 @@ export default function App() {
                 value={adminUserSearch}
                 onChange={(e) => {
                   setAdminUserSearch(e.target.value)
-                  api(`/admin/users?search=${encodeURIComponent(e.target.value)}`).then(setAdminUsers).catch(() => {})
+                  api(`/admin/users?search=${encodeURIComponent(e.target.value)}`).then((d) => setAdminUsers(toList(d))).catch(() => {})
                 }}
                 style={{ height: 36, padding: '0 12px', border: '1px solid #d6dfd2', borderRadius: 8, fontSize: 12 }}
               />
@@ -2686,7 +2727,7 @@ export default function App() {
                             try {
                               const res = await api(`/admin/providers/${staff.id}/status`, { method: 'POST' })
                               setAdminProviders((list) => list.map((item) => item.id === staff.id ? { ...item, status: res.status } : item))
-                              api('/providers').then(setProviders).catch(() => {})
+                              api('/providers').then((d) => setProviders(toList(d))).catch(() => {})
                               showToast(`Staff member ${res.status === 'active' ? 'activated' : 'deactivated'}.`)
                             } catch (err) { setDataError(err.message) }
                           }}
@@ -2701,7 +2742,7 @@ export default function App() {
                             try {
                               await api(`/admin/providers/${staff.id}`, { method: 'DELETE' })
                               setAdminProviders((list) => list.filter((item) => item.id !== staff.id))
-                              api('/providers').then(setProviders).catch(() => {})
+                              api('/providers').then((d) => setProviders(toList(d))).catch(() => {})
                               showToast('Staff member deleted.')
                             } catch (err) { setDataError(err.message) }
                           }}
@@ -4240,7 +4281,7 @@ export default function App() {
                     style={{ width: 'auto', height: 36, padding: '0 14px', fontSize: 12 }}
                     onClick={() => {
                       api(`/providers/live?lat=${userCoords.lat}&lng=${userCoords.lng}`)
-                        .then((list) => { setLiveProviders(list || []); showToast('Live counsellor positions refreshed.') })
+                        .then((list) => { setLiveProviders(toList(list)); showToast('Live counsellor positions refreshed.') })
                         .catch(() => {})
                     }}
                   >
@@ -4721,7 +4762,7 @@ export default function App() {
                             language: lang
                           }
                         })
-                        api('/notifications/logs').then(setNotifLogs).catch(() => {})
+                        api('/notifications/logs').then((d) => setNotifLogs(toList(d))).catch(() => {})
                         showToast(`Daily motivation queued for ${res.dispatched?.length || 3} channel(s)!`)
                       } catch (err) { setDataError(err.message) }
                     }}

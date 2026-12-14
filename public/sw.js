@@ -1,4 +1,4 @@
-const CACHE = 'reclaim-shell-v2'
+const CACHE = 'reclaim-shell-v3'
 const SHELL = ['/', '/manifest.webmanifest', '/reclaim.svg', '/reclaim-logo.jpg', '/reclaim-logo-256.webp']
 
 self.addEventListener('install', (event) => {

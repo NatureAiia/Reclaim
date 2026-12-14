@@ -54,8 +54,9 @@ _INSERT_RE = re.compile(r"^\s*INSERT\s+(?:OR\s+\w+\s+)?INTO\s+([A-Za-z_][\w]*)",
 def database_url() -> str | None:
     for name in _URL_ENV_VARS:
         value = os.environ.get(name)
-        if value:
-            return value
+        if value and value.strip():
+            # Tolerate values pasted with surrounding whitespace/newlines.
+            return value.strip()
     return None
 
 

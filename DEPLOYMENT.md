@@ -243,3 +243,45 @@ vercel --prod
 After the first deploy, open the deployment URL: the public site loads, and
 "Enter Demo" signs in to the shared admin demo account.
 
+## 7. Split Deployment: Frontend on Vercel + API on Railway
+
+The frontend can stay on Vercel while the FastAPI backend runs on Railway
+(`railway.toml` + `Dockerfile`). In that topology the two are different
+origins, so three things must line up:
+
+1. **The Railway service needs a public domain.**
+   Railway dashboard → the Reclaim service → Settings → Networking →
+   *Generate Domain*. Without it the service is "Unexposed" and every API
+   call from the browser fails (the UI shows its generic error message).
+
+2. **The frontend must know the API URL.**
+   Set this in Vercel → Settings → Environment Variables, then redeploy:
+   ```
+   VITE_API_BASE_URL=https://<your-service>.up.railway.app
+   ```
+   Never leave it at `http://127.0.0.1:8000` for a deployed site.
+
+3. **The backend must accept the Vercel origin and cross-site cookies.**
+   Set these on the Railway service:
+   ```
+   FRONTEND_ORIGINS=https://<your-app>.vercel.app
+   RECLAIM_COOKIE_SECURE=true
+   RECLAIM_COOKIE_SAMESITE=none
+   SUPABASE_DB_URL=postgresql://...
+   ```
+   `SameSite=None` (with `Secure`) is required for the session cookie to be
+   sent between two different domains. Requests from origins not listed in
+   `FRONTEND_ORIGINS` are rejected with 403.
+
+4. **The database URL must be IPv4-reachable.**
+   Supabase's direct host (`db.<project-ref>.supabase.co`) can resolve to an
+   IPv6 address only, which Railway and other IPv4-only hosts cannot reach
+   ("Network is unreachable"). Use the **Session Pooler** connection string
+   (Supabase dashboard → Connect → Session pooler):
+   ```
+   SUPABASE_DB_URL=postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+   ```
+
+After changing them, redeploy both services and check the browser console:
+the app logs the exact API URL and HTTP status of any failure.
+

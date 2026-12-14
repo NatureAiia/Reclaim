@@ -351,11 +351,20 @@ def connect(database, timeout: int = 10, **kwargs):
     from psycopg.rows import dict_row
 
     hostaddr = _ipv4_hostaddr(url)
-    connection = psycopg.connect(
-        url,
-        row_factory=dict_row,
-        prepare_threshold=None,  # safe behind Supabase/pgBouncer poolers
-        connect_timeout=max(1, min(int(timeout), 15)),
-        **({"hostaddr": hostaddr} if hostaddr else {}),
-    )
+    try:
+        connection = psycopg.connect(
+            url,
+            row_factory=dict_row,
+            prepare_threshold=None,  # safe behind Supabase/pgBouncer poolers
+            connect_timeout=max(1, min(int(timeout), 15)),
+            **({"hostaddr": hostaddr} if hostaddr else {}),
+        )
+    except psycopg.OperationalError as exc:
+        host = urlsplit(url).hostname or "the configured host"
+        raise RuntimeError(
+            f"Could not connect to the Postgres database at {host}: {exc}. "
+            "If this host resolves to IPv6 only (e.g. Supabase's direct db.<ref>.supabase.co), "
+            "use the Session Pooler connection string instead - it is IPv4 reachable: "
+            "postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres"
+        ) from exc
     return CompatConnection(connection)

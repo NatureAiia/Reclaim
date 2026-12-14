@@ -590,8 +590,12 @@ export default function App() {
     window.addEventListener('reclaim:session-expired', handleExpired)
     api('/auth/me')
       .then((u) => {
-        setUser(u)
-        setViewMode('app')
+        if (u && u.id) {
+          setUser(u)
+          setViewMode('app')
+        } else {
+          setViewMode('public')
+        }
       })
       .catch(() => {
         setViewMode('public')
@@ -629,20 +633,25 @@ export default function App() {
       savedAiHistory, savedLearning, savedPrefs
     ]) => {
       if (!active) return
-      setCheckins(savedCheckins)
-      setJournals(savedJournals)
-      setGoals(savedGoals)
-      setContacts(savedContacts)
-      setPosts(savedPosts)
-      setProfile(savedProfile)
-      setHabits(savedHabits)
-      setSetbacks(savedSetbacks)
-      setAiMessages(savedAiHistory)
-      setLearningCompleted(savedLearning.map((l) => l.lesson_id))
-      if (savedPrefs) setNotificationPrefs(savedPrefs)
+      const asList = (value) => (Array.isArray(value) ? value : [])
+      const asObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null)
+      const checkinList = asList(savedCheckins)
+      setCheckins(checkinList)
+      setJournals(asList(savedJournals))
+      setGoals(asList(savedGoals))
+      setContacts(asList(savedContacts))
+      setPosts(asList(savedPosts))
+      const profileData = asObject(savedProfile)
+      if (profileData) setProfile(profileData)
+      setHabits(asList(savedHabits))
+      setSetbacks(asList(savedSetbacks))
+      setAiMessages(asList(savedAiHistory))
+      setLearningCompleted(asList(savedLearning).map((l) => l.lesson_id))
+      const prefsData = asObject(savedPrefs)
+      if (prefsData) setNotificationPrefs(prefsData)
 
       const todayStr = new Date().toDateString()
-      const todaysCheckin = savedCheckins.find((c) => new Date(c.created_at).toDateString() === todayStr)
+      const todaysCheckin = checkinList.find((c) => new Date(c.created_at).toDateString() === todayStr)
       if (todaysCheckin) {
         setSelectedMood(todaysCheckin.mood)
         setCraving(todaysCheckin.craving)
@@ -652,16 +661,16 @@ export default function App() {
       }
 
       // Extension modules data
-      api('/cravings').then((data) => { if (active) setCravings(data) }).catch(() => {})
+      api('/cravings').then((data) => { if (active && Array.isArray(data)) setCravings(data) }).catch(() => {})
       api('/cravings/analytics').then((data) => { if (active) setCravingAnalytics(data) }).catch(() => {})
-      api('/recovery/plans').then((data) => { if (active) setRecoveryPlans(data) }).catch(() => {})
-      api('/recovery/self-assessment').then((data) => { if (active) setSelfAssessments(data) }).catch(() => {})
-      api('/recovery/warning-signs').then((data) => { if (active) setWarningSigns(data) }).catch(() => {})
+      api('/recovery/plans').then((data) => { if (active && Array.isArray(data)) setRecoveryPlans(data) }).catch(() => {})
+      api('/recovery/self-assessment').then((data) => { if (active && Array.isArray(data)) setSelfAssessments(data) }).catch(() => {})
+      api('/recovery/warning-signs').then((data) => { if (active && Array.isArray(data)) setWarningSigns(data) }).catch(() => {})
       api('/family/plan').then((p) => { if (active && p && p.focus_area) { setFamilyPlan(p); setFamilyPlanForm(p) } }).catch(() => {})
       api('/analytics/dashboard').then((data) => { if (active) setDashboardAnalytics(data) }).catch(() => {})
       api('/checkins/analytics').then((data) => { if (active) setCheckinAnalytics(data) }).catch(() => {})
-      api('/appointments').then((data) => { if (active) setAppointments(data) }).catch(() => {})
-      api('/notifications/logs').then((data) => { if (active) setNotifLogs(data) }).catch(() => {})
+      api('/appointments').then((data) => { if (active && Array.isArray(data)) setAppointments(data) }).catch(() => {})
+      api('/notifications/logs').then((data) => { if (active && Array.isArray(data)) setNotifLogs(data) }).catch(() => {})
     }).catch((err) => {
       if (active) setDataError(err.message)
     })
@@ -1285,9 +1294,11 @@ export default function App() {
   const recoveryDays = calculateDays(profile.recovery_start)
   const moneySaved = recoveryDays !== null ? (recoveryDays * (profile.daily_cost || 0)).toFixed(2) : 0
   const hoursReclaimed = recoveryDays !== null ? (recoveryDays * (profile.daily_hours || 0)).toFixed(1) : 0
-  const nextMilestone = recoveryDays === null ? null : milestones.find((m) => m.days > recoveryDays) || null
+  const milestoneList = Array.isArray(milestones) ? milestones : []
+  const checkinList = Array.isArray(checkins) ? checkins : []
+  const nextMilestone = recoveryDays === null ? null : milestoneList.find((m) => m.days > recoveryDays) || null
   const daysToNextMilestone = nextMilestone && recoveryDays !== null ? nextMilestone.days - recoveryDays : null
-  const todayCheckin = checkins.find((c) => new Date(c.created_at).toDateString() === new Date().toDateString())
+  const todayCheckin = checkinList.find((c) => new Date(c.created_at).toDateString() === new Date().toDateString())
 
   // Dynamic motivational anchor
   const getMotivationalMessage = () => {
@@ -3307,7 +3318,7 @@ export default function App() {
                     aria-label="Message your recovery companion"
                     value={aiInput}
                     onChange={(e) => setAiInput(e.target.value)}
-                    placeholder={`${t('ai_input_prefix')} ${aiModes.find((m) => m.id === aiMode)?.label || ''} ${t('ai_input_suffix')}`}
+                    placeholder={`${t('ai_input_prefix')} ${(Array.isArray(aiModes) ? aiModes : []).find((m) => m.id === aiMode)?.label || ''} ${t('ai_input_suffix')}`}
                   />
                   <button type="submit" disabled={!aiInput.trim() || aiThinking}>
                     <Send size={18} />

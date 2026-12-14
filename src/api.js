@@ -21,18 +21,26 @@ export async function api(path, options = {}) {
     throw new Error('Can’t reach RECLAIM right now. Check your connection and try again.')
   }
   if (response.status === 204) return null
-  const data = await response.json().catch(() => ({}))
+  const contentType = response.headers.get('content-type') || ''
+  const isJson = contentType.includes('application/json')
+  const data = isJson ? await response.json().catch(() => ({})) : await response.text()
   if (!response.ok) {
     if (response.status === 401 && path !== '/auth/me') {
       window.dispatchEvent(new CustomEvent('reclaim:session-expired'))
     }
     console.error('RECLAIM API error:', response.status, `${API_BASE}/api/v1${path}`, data)
-    const message = typeof data.detail === 'string'
-      ? data.detail
-      : Array.isArray(data.detail)
-        ? data.detail.map((e) => e.msg || e.type || 'Invalid input').join(', ')
-        : 'Something went wrong. Please try again.'
+    const detail = isJson && data ? data.detail : undefined
+    const message = typeof detail === 'string'
+      ? detail
+      : Array.isArray(detail)
+        ? detail.map((e) => e.msg || e.type || 'Invalid input').join(', ')
+        : `Something went wrong (${response.status}). Please try again.`
     throw new Error(message)
+  }
+  if (!isJson) {
+    // The API answered with HTML (e.g. the SPA fallback) instead of data.
+    console.error('RECLAIM API returned a non-JSON response:', `${API_BASE}/api/v1${path}`, contentType)
+    throw new Error('Unexpected response from RECLAIM. Please try again.')
   }
   return data
 }

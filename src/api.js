@@ -1,5 +1,9 @@
 // Empty base means same-origin (e.g. the Vercel Python function at /api).
-const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
+const configuredBase = import.meta.env.VITE_API_BASE_URL || ''
+const pointsAtLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/i.test(configuredBase)
+const pageIsLocal = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
+// Never send a deployed site to localhost: ignore a stale localhost base on a real domain.
+const API_BASE = pointsAtLocalhost && !pageIsLocal ? '' : configuredBase
 
 export async function api(path, options = {}) {
   const headers = new Headers(options.headers || {})
@@ -12,7 +16,8 @@ export async function api(path, options = {}) {
       credentials: 'include',
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     })
-  } catch {
+  } catch (err) {
+    console.error('RECLAIM API request failed:', `${API_BASE}/api/v1${path}`, err)
     throw new Error('Can’t reach RECLAIM right now. Check your connection and try again.')
   }
   if (response.status === 204) return null

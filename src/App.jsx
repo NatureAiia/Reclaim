@@ -1840,10 +1840,18 @@ export default function App() {
     )
   }
 
+  // The landing page is the entry point: only a signed-in user (or demo
+  // session) may enter the app or admin views.
+  const showPublicSite =
+    viewMode === 'public' ||
+    viewMode === 'login_modal' ||
+    !user ||
+    (viewMode === 'admin' && user.role !== 'admin')
+
   // =========================================================================
   // VIEW 1: PUBLIC-FACING WEBSITE
   // =========================================================================
-  if (viewMode === 'public' || viewMode === 'login_modal') {
+  if (showPublicSite) {
     return (
       <div className="public-shell">
         {/* Public Header Navigation */}

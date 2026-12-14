@@ -1,5 +1,11 @@
 // Empty base means same-origin (e.g. the Vercel Python function at /api).
-const configuredBase = import.meta.env.VITE_API_BASE_URL || ''
+const rawBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
+// Tolerate a scheme-less host (e.g. "my-service.up.railway.app" pasted into the
+// Vercel dashboard): without a scheme the browser treats it as a same-origin
+// path, so API calls hit the SPA fallback (POSTs then fail with 405).
+const configuredBase = rawBase && !rawBase.startsWith('/') && !/^https?:\/\//i.test(rawBase)
+  ? `https://${rawBase}`
+  : rawBase
 const pointsAtLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/i.test(configuredBase)
 const pageIsLocal = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
 // Never send a deployed site to localhost: ignore a stale localhost base on a real domain.

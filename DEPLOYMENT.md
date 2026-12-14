@@ -212,15 +212,17 @@ AI_MODEL_NAME=default
 
 ## 6. Vercel Full-Stack Deployment (Frontend + API on one origin)
 
-The FastAPI backend also runs as a Vercel Python function, so the whole system
-can live on a single domain (no CORS, cookies work normally).
+This is the supported single-deployment setup: both the Vite frontend and the
+FastAPI backend run on Vercel, so there is no CORS and cookies work normally.
 
 - **Entry point:** `api/index.py` exports the ASGI `app` from `backend.py`.
 - **Routing:** `vercel.json` sends `/api/*` to the function and everything else
-  to the Vite SPA.
+  to the Vite SPA. Rewrites preserve the original path, so FastAPI still sees
+  `/api/v1/...`.
 - **Frontend API base:** `.env.production` sets `VITE_API_BASE_URL=` (empty),
   which makes the client call `/api/v1/...` on its own origin. Do **not** set
-  `VITE_API_BASE_URL` to `http://127.0.0.1:8000` in Vercel.
+  `VITE_API_BASE_URL` to an external host in Vercel - if it is set in the
+  dashboard it overrides `.env.production`.
 
 ### Required Vercel environment variables
 

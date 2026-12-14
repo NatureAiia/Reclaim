@@ -26,6 +26,7 @@ export async function api(path, options = {}) {
     if (response.status === 401 && path !== '/auth/me') {
       window.dispatchEvent(new CustomEvent('reclaim:session-expired'))
     }
+    console.error('RECLAIM API error:', response.status, `${API_BASE}/api/v1${path}`, data)
     const message = typeof data.detail === 'string'
       ? data.detail
       : Array.isArray(data.detail)

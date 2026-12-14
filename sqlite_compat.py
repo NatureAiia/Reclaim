@@ -23,7 +23,9 @@ from __future__ import annotations
 
 import os
 import re
+import socket
 import sqlite3 as _sqlite3
+from urllib.parse import urlsplit
 
 IntegrityError = _sqlite3.IntegrityError
 Row = _sqlite3.Row
@@ -315,6 +317,27 @@ def _is_pg_integrity_error(exc: Exception) -> bool:
     return isinstance(exc, psycopg.errors.IntegrityError)
 
 
+def _ipv4_hostaddr(url: str) -> str | None:
+    """Return the first IPv4 address for the URL host, if the host has one.
+
+    Many hosts (e.g. Supabase) publish both A and AAAA records. Containers
+    without an IPv6 route fail with 'Network is unreachable' when libpq picks
+    the IPv6 address, so pin the connection to IPv4 via libpq's ``hostaddr``.
+    The hostname is still used for TLS verification and SNI.
+    """
+    try:
+        host = urlsplit(url).hostname
+    except ValueError:
+        return None
+    if not host:
+        return None
+    try:
+        infos = socket.getaddrinfo(host, None, socket.AF_INET, socket.SOCK_STREAM)
+    except OSError:
+        return None
+    return infos[0][4][0] if infos else None
+
+
 def connect(database, timeout: int = 10, **kwargs):
     """sqlite3.connect-compatible entry point.
 
@@ -327,10 +350,12 @@ def connect(database, timeout: int = 10, **kwargs):
     import psycopg
     from psycopg.rows import dict_row
 
+    hostaddr = _ipv4_hostaddr(url)
     connection = psycopg.connect(
         url,
         row_factory=dict_row,
         prepare_threshold=None,  # safe behind Supabase/pgBouncer poolers
         connect_timeout=max(1, min(int(timeout), 15)),
+        **({"hostaddr": hostaddr} if hostaddr else {}),
     )
     return CompatConnection(connection)

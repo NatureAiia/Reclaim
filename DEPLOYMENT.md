@@ -209,3 +209,37 @@ AI_MODEL_NAME=default
    npm run dev
    ```
 3. Open `http://127.0.0.1:5173` in your browser.
+
+## 6. Vercel Full-Stack Deployment (Frontend + API on one origin)
+
+The FastAPI backend also runs as a Vercel Python function, so the whole system
+can live on a single domain (no CORS, cookies work normally).
+
+- **Entry point:** `api/index.py` exports the ASGI `app` from `backend.py`.
+- **Routing:** `vercel.json` sends `/api/*` to the function and everything else
+  to the Vite SPA.
+- **Frontend API base:** `.env.production` sets `VITE_API_BASE_URL=` (empty),
+  which makes the client call `/api/v1/...` on its own origin. Do **not** set
+  `VITE_API_BASE_URL` to `http://127.0.0.1:8000` in Vercel.
+
+### Required Vercel environment variables
+
+| Variable | Value | Notes |
+| --- | --- | --- |
+| `SUPABASE_DB_URL` | `postgresql://...` | Persistent storage; the function filesystem is read-only |
+| `RECLAIM_COOKIE_SECURE` | `true` | Session cookie over HTTPS |
+| `RECLAIM_COOKIE_SAMESITE` | `strict` | Default is fine for same-origin |
+| `FRONTEND_ORIGINS` | *(optional)* | Only needed for extra origins; same-origin requests are already allowed |
+
+Vercel does not read the repository `.env` for the Python function, so set
+these in the project dashboard (Settings → Environment Variables) and redeploy.
+
+### Deploy
+
+```bash
+vercel --prod
+```
+
+After the first deploy, open the deployment URL: the public site loads, and
+"Enter Demo" signs in to the shared admin demo account.
+

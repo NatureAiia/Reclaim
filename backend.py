@@ -34,6 +34,18 @@ ALLOWED_ORIGINS += [
 ]
 COOKIE_SECURE = os.environ.get("RECLAIM_COOKIE_SECURE", "false").lower() == "true"
 COOKIE_SAMESITE = os.environ.get("RECLAIM_COOKIE_SAMESITE", "strict").lower()
+
+
+def origin_is_allowed(request: Request) -> bool:
+    """Allow configured origins plus same-origin requests (frontend and API on one host)."""
+    origin = request.headers.get("origin")
+    if not origin:
+        return True
+    origin = origin.rstrip("/")
+    if origin in ALLOWED_ORIGINS:
+        return True
+    host = request.headers.get("host", "").rstrip("/")
+    return bool(host) and origin.split("://", 1)[-1] == host
 app = FastAPI(title="RECLAIM Platform API", version="3.0")
 app.add_middleware(
     CORSMiddleware,
@@ -48,7 +60,7 @@ AUTH_ATTEMPTS = {}
 @app.middleware("http")
 async def protect_browser_mutations(request: Request, call_next):
     origin = request.headers.get("origin")
-    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and origin and origin not in ALLOWED_ORIGINS:
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and origin and not origin_is_allowed(request):
         return Response("Request origin is not allowed.", status_code=403)
     if request.url.path in {"/api/v1/auth/login", "/api/v1/auth/register"} and request.method == "POST":
         now = time.monotonic()
@@ -738,8 +750,7 @@ def current_admin_user(user=Depends(current_user)):
 
 
 def verify_request_origin(request: Request):
-    origin = request.headers.get("origin")
-    if origin and origin not in ALLOWED_ORIGINS:
+    if not origin_is_allowed(request):
         raise HTTPException(status_code=403, detail="Request origin is not allowed.")
 
 

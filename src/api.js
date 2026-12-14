@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+// Empty base means same-origin (e.g. the Vercel Python function at /api).
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 export async function api(path, options = {}) {
   const headers = new Headers(options.headers || {})

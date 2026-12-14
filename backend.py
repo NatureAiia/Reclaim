@@ -96,9 +96,16 @@ def utcnow():
     return datetime.now(timezone.utc).isoformat()
 
 
-def init_db():
+def _init_db_once():
     DB.parent.mkdir(parents=True, exist_ok=True)
     with connect() as db:
+        if sqlite3.database_url():
+            # Serialize schema init across concurrent serverless cold starts;
+            # without this, parallel lambdas deadlock on the seed UPDATEs.
+            # lock_timeout bounds the wait: if another instance is already
+            # initializing, fail fast and let init_db() skip (schema exists).
+            db.execute("SET LOCAL lock_timeout = '5s'")
+            db.execute("SELECT pg_advisory_xact_lock(727272727272)")
         db.executescript("""
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY,
@@ -510,6 +517,47 @@ def init_db():
             db.execute("ALTER TABLE users ADD COLUMN phone_number TEXT")
         except Exception:
             pass
+
+
+def _schema_ready():
+    try:
+        with connect() as db:
+            db.execute("SELECT 1 FROM users LIMIT 1").fetchone()
+            return True
+    except Exception:
+        return False
+
+
+_LOCK_CONTENTION_CODES = {"40P01", "40001", "55P03", "57014"}
+_LOCK_CONTENTION_NAMES = {"DeadlockDetected", "SerializationFailure", "LockNotAvailable", "QueryCanceled"}
+
+
+def init_db():
+    # Concurrent cold starts previously deadlocked here (Postgres 40P01) and
+    # crashed the whole invocation at import time (HTTP 500). The advisory
+    # lock in _init_db_once serializes init; this wrapper retries transient
+    # lock contention, and skips init when another instance already did it
+    # (lock busy but schema present) instead of failing startup.
+    last_exc = None
+    for attempt in range(1, 7):
+        try:
+            _init_db_once()
+            return
+        except Exception as exc:
+            last_exc = exc
+            sqlstate = getattr(exc, "sqlstate", None) or getattr(getattr(exc, "diag", None), "sqlstate", None)
+            name = type(exc).__name__
+            if sqlstate not in _LOCK_CONTENTION_CODES and name not in _LOCK_CONTENTION_NAMES:
+                raise
+            if _schema_ready():
+                print(f"[init_db] attempt {attempt}: lock busy ({name}), schema already initialized — skipping")
+                return
+            print(f"[init_db] attempt {attempt} failed ({name} {sqlstate or ''}): {exc}")
+            time.sleep(min(2.0, 0.25 * attempt) + secrets.randbelow(250) / 1000.0)
+    if _schema_ready():
+        print("[init_db] lock contention persisted; schema present — continuing startup")
+        return
+    raise last_exc
 
 
 init_db()
